@@ -36,7 +36,7 @@ def check(integrity=False):
     errors = []
     def require(condition, message):
         if not condition: errors.append(message)
-    pages = {str(p.relative_to(ROOT)): Page(p.read_text()) for p in ROOT.rglob('*.html') if not any(part in p.parts for part in ['docs', 'node_modules', '.git'])}
+    pages = {str(p.relative_to(ROOT)): Page(p.read_text()) for p in ROOT.rglob('*.html') if not any(part in p.parts for part in ['docs', 'node_modules', '.git', '_site'])}
     def target(url):
         p = ROOT / unquote(urlsplit(url).path).lstrip('/')
         return p / 'index.html' if p.is_dir() else p
@@ -78,6 +78,12 @@ def check(integrity=False):
     contact = (ROOT/'contact/index.html').read_text()
     for fragment in ['action="https://formspree.io/f/xykjzoyz"','method="POST"','id="inquiry-form"','id="review-form"','name="_gotcha"','name="_next"','https://brooks-photonics.com/thanks/','within one business day','Do not include export-controlled, classified, or sensitive proprietary information']:
         require(fragment in contact, f'Contact contract lost: {fragment}')
+    provenance=json.loads((ROOT/'docs/refinement/evidence/wfc3-provenance.json').read_text())
+    residual=provenance['derived_data']['flt_reconstruction_metrics.json']['data']['clean_read_vs_flt']['median_residual_e_s']
+    require(residual < 0 and f'{residual:.5f}' == '-0.11108', 'Pinned WFC3 signed residual changed')
+    for file in ['case-studies/wfc3-ir-ramp/index.html','services/index.html']:
+        copy=(ROOT/file).read_text()
+        require('−0.11108' in copy and 'Median fit − FLT residual, e−/s/pixel' in copy, f'WFC3 sign, statistic or units lost: {file}')
     home = (ROOT/'index.html').read_text()
     require('<h1>Find what is limiting your infrared detector.</h1>' in home, 'Existing homepage headline changed')
     require('fetch(' not in directory, 'Article directory should not require a client fetch')
@@ -90,7 +96,11 @@ def check(integrity=False):
         for name, expected in manifest['article_bodies'].items():
             body=re.search(r'<body\b[^>]*>.*</body>',(ROOT/name).read_text(),re.S).group()
             for added, original in manifest.get('body_normalizations', {}).get(name, {}).items(): body=body.replace(added, original)
-            require(hashlib.sha256(body.encode()).hexdigest()==expected, f'Article/case body changed: {name}')
+            revision=manifest.get('verified_body_revisions', {}).get(name)
+            if revision:
+                require((ROOT/revision['evidence']).is_file(), f'Missing scientific change evidence: {name}')
+                expected=revision['sha256']
+            require(hashlib.sha256(body.encode()).hexdigest()==expected, f'Article/case body changed without reviewed provenance: {name}')
     if errors: raise SystemExit('\n'.join(errors))
     print(f'PASS: {len(pages)} HTML documents, all internal targets/fragments, {len(posts)} static articles, {len(urls)} canonical sitemap entries, legacy URLs, contact and sync contracts'+(', scientific hashes' if integrity else ''))
 

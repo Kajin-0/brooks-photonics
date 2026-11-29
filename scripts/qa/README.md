@@ -40,3 +40,5 @@ node scripts/qa/smoke.mjs http://127.0.0.1:8766 /path/to/functional-smoke.json /
 ```
 
 A `.invalid` test address is used only in a locally intercepted request. The generated model is compared at 77/298/300 K, 0/0.5/1/1.5/3.5/4 V, covered/uncovered, with a seeded random stream. Burnout returns an empty scope array by design. This establishes baseline parity, not physical accuracy. The no-JavaScript click test enables reduced motion to avoid a browser automation race with CSS smooth scrolling.
+
+Production exclusions are verified using `python3 scripts/verify_public_build.py _site` after the official GitHub Pages Jekyll passthrough build. The build must preserve every public file byte for byte, including reports under `assets/docs`, and must emit no QA/docs/archive/dependency files. This is static deployment filtering, not a frontend framework migration.

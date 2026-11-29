@@ -551,3 +551,15 @@ h3 {
 @media (max-width: 640px) {
   .commercial-page .section { padding-block: 48px; }
 }
+
+/* Three readable tool columns only once the existing container is wide enough. */
+@media (min-width: 1200px) {
+  .utilities-page .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .utilities-page .tool-card { padding: 26px; }
+  .utilities-page .tool-card h2 { font-size: 2rem; }
+}
+/* Branded resource links stay identifiable without relying on hover or color. */
+.hero-home + .section + .section-muted .process-list .text-link {
+  text-decoration: underline !important;
+  text-underline-offset: .18em;
+}

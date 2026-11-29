@@ -1,0 +1,11 @@
+# GitHub Pages branch publishing: static HTML/assets are copied unchanged.
+# Exclusions are rooted at the repository, so assets/docs stays public.
+exclude:
+  - docs
+  - scripts
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

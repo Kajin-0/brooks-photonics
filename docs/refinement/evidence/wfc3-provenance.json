@@ -1,0 +1,279 @@
+{
+  "analysis_build_source": "cb6e1ff3c151d8aa5b3d58947f5cdd3d88c2b1d7",
+  "published_products_revision": "e5da197f006004cd5c362219758d8299d591ec0f",
+  "reports": [
+    {
+      "path": "cases/001_wfc3_ir_ramp_anomaly/report/Brooks_Photonics_Case_001.pdf",
+      "website_path": "assets/docs/case-studies/Brooks_Photonics_Case_001.pdf",
+      "old_sha256": "acf3e70c2c7bc0ac8e3400f373550c8d2ac996544ea4c96de26c9f74a7c12352",
+      "current_sha256": "5c286af05ac4f67b283c6b7dcf35500059ca1c0ca62a8787b861a0b2aac5165e",
+      "matches_published_products": true,
+      "bytes": 3738403,
+      "pages": 6,
+      "embedded_source_ref_present": false,
+      "source_lines": [
+        "limit is 4.28 times the robust late-ramp residual scale (0.01167 electrons s-1 pixel-1) and is not an official WFC3 pipeline threshold.",
+        "A free-intercept, DQ-aware ordinary-least-squares fit begins at 702.934 s, after interval 6. Early",
+        "Figure 4. Archived CALWF3 FLT, independent all-read slope, independent post-transient slope, and post-transient-minus-FLT residual.",
+        "6.32% to 0.40%Left-right asymmetry after transient exclusion 0.11108 Lower than archived FLT in electrons s-1 pixel-1",
+        "Compare slope, residual structure, and operational",
+        "residual scale (0.01167 electrons s-1 pixel-1). It is a transparent engineering operating limit, not an official WFC3 pipeline threshold."
+      ]
+    },
+    {
+      "path": "cases/001_wfc3_ir_ramp_anomaly/report/Brooks_Photonics_Case_001_Technical.pdf",
+      "website_path": "assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf",
+      "old_sha256": "65f928ca5e6ab55c0929e8a920b99e9426dbb76cdb8e09c2c8f2d092ebe0134d",
+      "current_sha256": "5c8963fb4a45b5b6abffa1b1453ed2ca1054899383c7fc35cb4801ac5e964562",
+      "matches_published_products": true,
+      "bytes": 6597917,
+      "pages": 9,
+      "embedded_source_ref_present": false,
+      "source_lines": [
+        "limit is 4.28 times the robust late-ramp residual scale (0.01167 electrons s-1 pixel-1) and is not an official WFC3 pipeline threshold.",
+        "A free-intercept, DQ-aware ordinary-least-squares fit begins at 702.934 s, after interval 6. Early",
+        "Figure 4. Archived CALWF3 FLT, independent all-read slope, independent post-transient slope, and post-transient-minus-FLT residual.",
+        "6.32% to 0.40%Left-right asymmetry after transient exclusion 0.11108 Lower than archived FLT in electrons s-1 pixel-1",
+        "Compare slope, residual structure, and operational",
+        "residual scale (0.01167 electrons s-1 pixel-1). It is a transparent engineering operating limit, not an official WFC3 pipeline threshold.",
+        "Repository commit cb6e1ff3c151",
+        "Source code pinned to cb6e1ff3c151, with the product manifest, derived tables, figures, tests, and report workflow."
+      ],
+      "embedded_source_short_ref_present": true
+    }
+  ],
+  "figures": [
+    {
+      "source_path": "cases/001_wfc3_ir_ramp_anomaly/figures/client_spatial_sequence.png",
+      "sha256": "0e7c26d94e727b25655b291aa3007dc670a5f34ac9f2985fd5b71c6668daa6b4",
+      "identical_at_both_revisions": true
+    },
+    {
+      "source_path": "cases/001_wfc3_ir_ramp_anomaly/figures/temporal_diagnosis.png",
+      "sha256": "44213ae4c79847e3db8fc411fe675b1c6bb1a0cbdc7fd31f9c6a63825252a119",
+      "identical_at_both_revisions": true
+    }
+  ],
+  "derived_data": {
+    "case_summary.json": {
+      "source_path": "cases/001_wfc3_ir_ramp_anomaly/data/derived/case_summary.json",
+      "sha256": "74617fff80fab9494166b461f4bae6e46369a370dc660859d593df5959586129",
+      "identical_at_both_revisions": true,
+      "data": {
+        "scattered": {
+          "filename": "icqtbbbxq_ima.fits",
+          "n_reads": 16,
+          "n_intervals": 14,
+          "flagged_intervals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "maximum_absolute_asymmetry": 0.5384901184164694,
+          "median_interval_rate_e_s": 0.9444313999010857,
+          "peak_datareject_fraction": 0.3485071025655441
+        },
+        "nominal": {
+          "filename": "icqtbbc0q_ima.fits",
+          "n_reads": 16,
+          "n_intervals": 14,
+          "flagged_intervals": [],
+          "maximum_absolute_asymmetry": 0.018338829503173663,
+          "median_interval_rate_e_s": 0.8685875267562557,
+          "peak_datareject_fraction": 0.010676102396881618
+        },
+        "comparison": {
+          "common_mode_flagged_intervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "spatial_flagged_intervals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "common_mode_flagged_duration_s": 700.002157,
+          "late_time_offset_e_s": 0.020955235960260665,
+          "peak_transient_excess_e_s": 0.4958443715366004,
+          "integrated_transient_excess_e_per_pixel": 197.25986827139528,
+          "transient_excess_fraction_of_control_charge": 0.1609584461094599
+        },
+        "source_free": {
+          "source_free_late_time_offset_e_s": 0.021544734098001173,
+          "source_free_integrated_excess_e_per_pixel": 196.59586625300346,
+          "maximum_source_mask_effect_e_s": 0.0031339354464139935,
+          "median_source_mask_effect_e_s": 7.36585091659081e-05,
+          "source_free_flag_agreement_fraction": 1.0,
+          "retained_fraction": 0.9425036543543037,
+          "background_median_e_s": 0.8654934501476175,
+          "background_scale_e_s": 0.09759989134810514
+        },
+        "bootstrap": {
+          "n_spatial_tiles": 779,
+          "n_bootstrap": 2000,
+          "tile_size_pixels": 32,
+          "late_time_offset_point_e_s": 0.02219343266304724,
+          "late_time_offset_ci95_low_e_s": 0.02128147004715643,
+          "late_time_offset_ci95_high_e_s": 0.022881242221846114,
+          "integrated_excess_point_e_per_pixel": 150.02748355923927,
+          "integrated_excess_ci95_low_e_per_pixel": 144.61192627156194,
+          "integrated_excess_ci95_high_e_per_pixel": 159.50179338774038,
+          "peak_excess_ci95_low_e_s": 0.30892494251541264,
+          "peak_excess_ci95_high_e_s": 0.3680022143106397,
+          "flagged_duration_ci95_low_s": 700.002157,
+          "flagged_duration_ci95_high_s": 700.002157,
+          "high_confidence_flagged_intervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "flt_reconstruction": {
+          "flt_filename": "icqtbbbxq_flt.fits",
+          "flt_bunit": "ELECTRONS/S",
+          "clean_start_positive_read": 7,
+          "clean_start_time_s": 702.934448,
+          "archived_flt_source_free_median_e_s": 1.00295889377594,
+          "all_read_fit_source_free_median_e_s": 0.9999221264637213,
+          "clean_read_fit_source_free_median_e_s": 0.8933724312079501,
+          "archived_flt_left_right_asymmetry": 0.06322293933251634,
+          "all_read_fit_left_right_asymmetry": 0.09547320518118511,
+          "clean_read_fit_left_right_asymmetry": 0.004021944345077433,
+          "all_read_vs_flt": {
+            "median_residual_e_s": -0.002678686124656826,
+            "residual_nmad_e_s": 0.0178587142636,
+            "valid_pixel_fraction": 0.781867464958043
+          },
+          "clean_read_vs_flt": {
+            "median_residual_e_s": -0.11108159197966738,
+            "residual_nmad_e_s": 0.052430201753842436,
+            "valid_pixel_fraction": 0.781867464958043
+          },
+          "median_valid_reads_all_fit": 15.0,
+          "median_valid_reads_clean_fit": 8.0,
+          "ima_datareject_any_fraction": 0.35804176330566406
+        },
+        "analysis_settings": {
+          "common_mode_threshold_e_s": 0.05,
+          "late_intervals": 4,
+          "source_sigma": 5.0,
+          "source_dilation_pixels": 3,
+          "bootstrap_tile_size_pixels": 32,
+          "bootstrap_replicates": 2000
+        }
+      }
+    },
+    "flt_reconstruction_metrics.json": {
+      "source_path": "cases/001_wfc3_ir_ramp_anomaly/data/derived/flt_reconstruction_metrics.json",
+      "sha256": "da07efd420cda88bb23a6a996e373676d93fd512e5fd321536698ee248dd9d24",
+      "identical_at_both_revisions": true,
+      "data": {
+        "flt_filename": "icqtbbbxq_flt.fits",
+        "flt_bunit": "ELECTRONS/S",
+        "clean_start_positive_read": 7,
+        "clean_start_time_s": 702.934448,
+        "archived_flt_source_free_median_e_s": 1.00295889377594,
+        "all_read_fit_source_free_median_e_s": 0.9999221264637213,
+        "clean_read_fit_source_free_median_e_s": 0.8933724312079501,
+        "archived_flt_left_right_asymmetry": 0.06322293933251634,
+        "all_read_fit_left_right_asymmetry": 0.09547320518118511,
+        "clean_read_fit_left_right_asymmetry": 0.004021944345077433,
+        "all_read_vs_flt": {
+          "median_residual_e_s": -0.002678686124656826,
+          "residual_nmad_e_s": 0.0178587142636,
+          "valid_pixel_fraction": 0.781867464958043
+        },
+        "clean_read_vs_flt": {
+          "median_residual_e_s": -0.11108159197966738,
+          "residual_nmad_e_s": 0.052430201753842436,
+          "valid_pixel_fraction": 0.781867464958043
+        },
+        "median_valid_reads_all_fit": 15.0,
+        "median_valid_reads_clean_fit": 8.0,
+        "ima_datareject_any_fraction": 0.35804176330566406
+      }
+    }
+  },
+  "verified_at": "2026-11-29",
+  "limitations": [
+    "Archived FITS checksums are source-reported; this website refinement did not redownload FITS data or rerun the scientific analysis.",
+    "Lossy website WebP conversions remain hash-identical to the existing website baseline; their PNG inputs and conversion workflow provenance are verified."
+  ],
+  "raw_inventory": [
+    {
+      "filename": "icqtbbbxq_ima.fits",
+      "bytes": 168261120,
+      "sha256": "7b8ff356c5c00a35e2576f2c81dc14ebb1c735f0cee343918b8bbf4f26494a0c",
+      "role": "contaminated calibrated nondestructive reads",
+      "data_uri": "mast:HST/product/icqtbbbxq_ima.fits",
+      "download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/icqtbbbxq_ima.fits"
+    },
+    {
+      "filename": "icqtbbc0q_ima.fits",
+      "bytes": 168261120,
+      "sha256": "4d9db90cdb11f2c7934c412c02102528d9d184711081e706733d3b37280fd9b5",
+      "role": "nominal comparison calibrated nondestructive reads",
+      "data_uri": "mast:HST/product/icqtbbc0q_ima.fits",
+      "download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/icqtbbc0q_ima.fits"
+    },
+    {
+      "filename": "icqtbbbxq_flt.fits",
+      "bytes": 16583040,
+      "sha256": "8b848b19ffac43857b413a2513e97194ea3a17a4899cb09292f293912c11c9d5",
+      "role": "pipeline ramp-fit comparison",
+      "data_uri": "mast:HST/product/icqtbbbxq_flt.fits",
+      "download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/icqtbbbxq_flt.fits"
+    },
+    {
+      "filename": "icqtbbc0q_flt.fits",
+      "bytes": 16583040,
+      "sha256": "21b2876584378b9ccaa6fcc012c2a724d26f4a4c87aa68df74a5d52719824ace",
+      "role": "nominal pipeline ramp-fit comparison",
+      "data_uri": "mast:HST/product/icqtbbc0q_flt.fits",
+      "download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/icqtbbc0q_flt.fits"
+    }
+  ],
+  "changed_paths_between_revisions": [
+    "cases/001_wfc3_ir_ramp_anomaly/figures/bootstrap_uncertainty.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/control_comparison.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/datareject_fraction.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/nominal_interval_rates.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/nominal_left_right_asymmetry.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/scattered_interval_rates.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/scattered_left_right_asymmetry.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/source_free_validation.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/threshold_sensitivity.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/figures/transient_excess.svg",
+    "cases/001_wfc3_ir_ramp_anomaly/report/Brooks_Photonics_Case_001.pdf",
+    "cases/001_wfc3_ir_ramp_anomaly/report/Brooks_Photonics_Case_001_Technical.pdf"
+  ],
+  "analysis_code_and_data_unchanged": true,
+  "canonical_source_repository": "https://github.com/BrooksPhotonics/brooks_photonics_cases",
+  "products_parent_commit": "cb6e1ff3c151d8aa5b3d58947f5cdd3d88c2b1d7",
+  "technical_report_embedded_short_build_source": "cb6e1ff3c151",
+  "statistic": {
+    "key": "clean_read_vs_flt.median_residual_e_s",
+    "value": -0.11108159197966738,
+    "display_value": "\u22120.11108",
+    "units": "electrons s^-1 pixel^-1",
+    "definition": "robust location of candidate[valid] - reference[valid], where candidate is the post-transient ramp fit and reference the archived FLT",
+    "not_difference_of_medians": true,
+    "clean_start_positive_read": 7,
+    "clean_start_time_s": 702.934448,
+    "source_code": "src/brooks_cases/advanced.py:_robust_map_residual and flt_reconstruction_metrics",
+    "source_mask": "source-free, FLT DQ==0, finite archived/all-read/clean-read values",
+    "residual_nmad_e_s": 0.052430201753842436,
+    "limitation": "NMAD is residual scatter, not a confidence interval or calibrated detector-accuracy claim."
+  }
+}

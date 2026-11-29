@@ -29,4 +29,4 @@ After a release, review observed Search Console discovery and query changes at r
 - **Form delivery:** Formspree dashboard read access or owner-supplied delivery/configuration evidence is required to verify downstream delivery without sending an unauthorized live inquiry. The PR checks the client submission contract using an intercepted request.
 - **LinkedIn/backlinks:** separate approval of concrete drafts and recipient/destination lists before publication or outreach.
 
-Request for the owner when starting this follow-up: authorize the read-only Search Console reporting scope above (or provide those exports), and identify any existing analytics property. None of these permissions blocks reviewing this website refinement. Visual approval remains required before merge/deployment.
+Request for the owner when starting this follow-up: authorize the read-only Search Console reporting scope above (or provide those exports), and identify any existing analytics property. None of these permissions blocks reviewing this website refinement. Routine verified improvements are continuously deployed under `AGENTS.md`; visual review follows deployment.

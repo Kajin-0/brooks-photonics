@@ -92,5 +92,13 @@
     "posts/radiometry-source-radiance-to-detector-signal/index.html": {
       "<table class=\"radiometry-table\" tabindex=\"0\">": "<table class=\"radiometry-table\">"
     }
+  },
+  "verified_body_revisions": {
+    "case-studies/wfc3-ir-ramp/index.html": {
+      "sha256": "24299938565afec1f59b7b982cb4dda5bddd59b547e12220228887cf848e3d68",
+      "reason": "Traceable source/build versus products provenance and signed pixelwise residual correction; no reports, figures, data or numerical code regenerated.",
+      "evidence": "docs/refinement/evidence/wfc3-provenance.json",
+      "published_products_revision": "e5da197f006004cd5c362219758d8299d591ec0f"
+    }
   }
 }

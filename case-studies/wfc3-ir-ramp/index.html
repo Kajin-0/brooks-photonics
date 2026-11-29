@@ -82,7 +82,7 @@
         <a class="button button-light" href="/assets/docs/case-studies/Brooks_Photonics_Case_001.pdf" rel="noopener" target="_blank">Client report</a>
         <a class="button button-ghost" href="/assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf" rel="noopener" target="_blank">Technical report</a>
       </div>
-      <a class="case-source-link" href="https://github.com/Kajin-0/brooks_photonics_cases/tree/cb6e1ff3c151d8aa5b3d58947f5cdd3d88c2b1d7/cases/001_wfc3_ir_ramp_anomaly" rel="noopener noreferrer" target="_blank">View the pinned analysis source and data manifest</a>
+      <a class="case-source-link" href="https://github.com/BrooksPhotonics/brooks_photonics_cases/tree/e5da197f006004cd5c362219758d8299d591ec0f/cases/001_wfc3_ir_ramp_anomaly" rel="noopener noreferrer" target="_blank">View pinned source and published products</a>
     </div>
     <div class="case-hero-cover" aria-hidden="true"><img src="/assets/images/case-studies/case-001-cover.webp" width="1000" height="1294" alt=""/></div>
   </div>
@@ -92,7 +92,7 @@
     <dl>
       <div><dt>53.85%</dt><dd>Peak left-right asymmetry</dd></div>
       <div><dt>700 s</dt><dd>Background transient duration</dd></div>
-      <div><dt>0.111</dt><dd>Count-rate correction</dd></div>
+      <div><dt>−0.11108</dt><dd>Median fit − FLT residual, e−/s/pixel</dd></div>
     </dl>
   </div>
 </section>
@@ -135,7 +135,7 @@
   <div class="container case-conclusion">
     <p class="eyebrow">Engineering conclusion</p>
     <h2>The image looked stable before the background transient ended.</h2>
-    <p>Removing the transient reduced the reconstructed left-right asymmetry from 6.32% in the archived product to 0.40% in the post-transient fit. The post-transient source-free median was 0.11108 e-/s/pixel below the archived FLT median.</p>
+    <p>Removing the transient reduced the reconstructed left-right asymmetry from 6.32% in the archived product to 0.40% in the post-transient fit. For public exposure icqtbbbxq, a free-intercept, DQ-aware ramp fit from positive-time read index 7 (702.934448 s) gave a robust median pixelwise residual of −0.11108 e−/s/pixel over valid source-free pixels (post-transient fit minus archived FLT). The residual NMAD was 0.05243 e−/s/pixel; this describes residual scatter, not a confidence interval. The residual statistic is not the difference between the separately computed image medians.</p>
     <p>The combined temporal, spatial, control-relative, source-free, bootstrap, and refitting evidence supported a time-variable external background. An intrinsic HgCdTe material explanation was not required.</p>
   </div>
 </section>
@@ -144,12 +144,12 @@
     <div>
       <p class="eyebrow eyebrow-dark">Reports and reproducibility</p>
       <h2>Review the concise result or the complete technical record.</h2>
-      <p class="section-lead">Both reports are generated from the same pinned analysis source. The technical edition adds method, data-quality, full spatial-sequence, and provenance appendices.</p>
+      <p class="section-lead">Both PDFs match published products at revision e5da197f0060. The technical report identifies analysis/build source cb6e1ff3c151; the later products revision preserves that analysis code and numerical data. The technical edition adds method, data-quality, full spatial-sequence, and provenance appendices.</p>
     </div>
     <div class="case-download-actions">
       <a class="case-download-card" href="/assets/docs/case-studies/Brooks_Photonics_Case_001.pdf" rel="noopener" target="_blank"><strong>Client report</strong><span>6-page outcome-focused case study</span></a>
       <a class="case-download-card" href="/assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf" rel="noopener" target="_blank"><strong>Technical report</strong><span>9-page report with method and provenance</span></a>
-      <a class="case-download-card" href="https://github.com/Kajin-0/brooks_photonics_cases/tree/cb6e1ff3c151d8aa5b3d58947f5cdd3d88c2b1d7/cases/001_wfc3_ir_ramp_anomaly" rel="noopener noreferrer" target="_blank"><strong>Reproducible source</strong><span>Pinned code, manifest, figures, and derived results</span></a>
+      <a class="case-download-card" href="https://github.com/BrooksPhotonics/brooks_photonics_cases/tree/e5da197f006004cd5c362219758d8299d591ec0f/cases/001_wfc3_ir_ramp_anomaly" rel="noopener noreferrer" target="_blank"><strong>Reproducible source</strong><span>Published products, analysis code, manifest, and derived results</span></a>
     </div>
   </div>
 </section>

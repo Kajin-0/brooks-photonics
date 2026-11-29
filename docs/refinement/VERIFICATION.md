@@ -1,6 +1,8 @@
 # Before/after verification
 
-Candidate compared with exact-source baseline `dc1f01536deb2a791f780765ed8111e6c6b6e37c`. All measurements are dated 29 November 2026. [Baseline methods](BASELINE.md), [capture data](evidence/after/audit.json), [functional checks](evidence/functional-smoke.json), [brand comparison](evidence/brand-comparison.json) and [scientific hashes](evidence/scientific-integrity.json) are preserved for review.
+> Historical initial PR #70 audit. The owner’s later continuous-deployment instruction supersedes its visual-approval gate. See [final refinement and release](RELEASE.md) and [verified evidence archive](evidence/ARCHIVE.md).
+
+Candidate compared with exact-source baseline `dc1f01536deb2a791f780765ed8111e6c6b6e37c`. All measurements are dated 29 November 2026. [Baseline methods](BASELINE.md), [capture data](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/after/audit.json), [functional checks](evidence/functional-smoke.json), [brand comparison](evidence/brand-comparison.json) and [scientific hashes](evidence/scientific-integrity.json) are preserved for review.
 
 ## Responsive and visual checks
 
@@ -70,7 +72,7 @@ There is no repository frontend build or pre-existing general test suite; the pr
 
 Same machine, Chromium 156, Lighthouse 13.0.1, mobile 360×640 DPR 1, simulated default mobile throttling / 4× CPU slowdown, cold storage, **three runs per page**. Browser capture/interaction jobs finished before collection. External Google font requests remain live. Results are lab measurements, not Core Web Vitals field data or production traffic.
 
-A local preview server stopped during collection. Those navigation errors (`CHROME_INTERSTITIAL_ERROR`) are explicitly excluded and rerun after restoring the same server/source; they are not reported as zero performance scores. The runner now fails on unavailable preview/runtime errors and can resume completed valid runs. [Excluded-run diagnostic](evidence/lighthouse-invalid-runs.json).
+A local preview server stopped during collection. Those navigation errors (`CHROME_INTERSTITIAL_ERROR`) are explicitly excluded and rerun after restoring the same server/source; they are not reported as zero performance scores. The runner now fails on unavailable preview/runtime errors and can resume completed valid runs. [Excluded-run diagnostic](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/lighthouse-invalid-runs.json).
 
 [Before run settings/metrics](evidence/lighthouse-before.json), [after run settings/metrics](evidence/lighthouse-after.json).
 
@@ -82,7 +84,7 @@ A local preview server stopped during collection. Those navigation errors (`CHRO
 | /utilities/ | 94, 91, 91 | 94, 97, 94 | 91 → 94 | 100 / 100 / 100 |
 | /contact/ | 90, 91, 94 | 100, 100, 96 | 91 → 100 | 100 / 100 / 100 |
 
-No unexplained median performance regression. The same fonts are discovered earlier, which removes the measured import dependency; no scientific app is counted as a lightweight commercial page. Scores vary across runs, so the report includes all values rather than selecting a best score. All 30 full LHRs are included in [the compressed report archive](evidence/lighthouse-full-reports.tar.gz). Utilities improved from a median 91 to 94, one point below the practical 95 target; its runs were 94/97/94 with live render-blocking Google Fonts variation. That remaining limit is disclosed rather than replacing runs with a best result.
+No unexplained median performance regression. The same fonts are discovered earlier, which removes the measured import dependency; no scientific app is counted as a lightweight commercial page. Scores vary across runs, so the report includes all values rather than selecting a best score. All 30 full LHRs are included in [the compressed report archive](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/lighthouse-full-reports.tar.gz). Utilities improved from a median 91 to 94, one point below the practical 95 target; its runs were 94/97/94 with live render-blocking Google Fonts variation. That remaining limit is disclosed rather than replacing runs with a best result.
 
 ## Unresolved and permission requirements
 

@@ -1,0 +1,854 @@
+{
+  "captured": "2026-11-29T17:05:29.013Z",
+  "browser": "156.0.8078.4",
+  "pages": [
+    {
+      "route": "/",
+      "errors": [],
+      "viewports": [
+        {
+          "width": 320,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 18
+          }
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 16
+          }
+        },
+        {
+          "width": 1920,
+          "status": 200,
+          "words": 140,
+          "sections": 4,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        }
+      ]
+    },
+    {
+      "route": "/utilities/",
+      "errors": [],
+      "viewports": [
+        {
+          "width": 320,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 16
+          }
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 14
+          }
+        },
+        {
+          "width": 1920,
+          "status": 200,
+          "words": 132,
+          "sections": 3,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/utilities/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        }
+      ]
+    },
+    {
+      "route": "/services/",
+      "errors": [],
+      "viewports": [
+        {
+          "width": 320,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 5
+              },
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 22
+          }
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 10
+              },
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 21
+          }
+        },
+        {
+          "width": 1920,
+          "status": 200,
+          "words": 306,
+          "sections": 6,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/services/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        }
+      ]
+    },
+    {
+      "route": "/case-studies/wfc3-ir-ramp/",
+      "errors": [],
+      "viewports": [
+        {
+          "width": 320,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 4
+              },
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 19
+          }
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)",
+          "accessibility": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 4
+              },
+              {
+                "id": "link-in-text-block",
+                "nodes": 1
+              }
+            ],
+            "passes": 18
+          }
+        },
+        {
+          "width": 1920,
+          "status": 200,
+          "words": 535,
+          "sections": 9,
+          "overflow": false,
+          "canonical": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+          "tokens": {
+            "--bg": "#f4f3f5",
+            "--surface": "#ffffff",
+            "--surface-soft": "#f8f7f9",
+            "--ink": "#19161d",
+            "--ink-soft": "#5d5862",
+            "--purple": "#6a2e8e",
+            "--purple-dark": "#4d1f6b",
+            "--purple-light": "#eee7f2",
+            "--line": "#d9d5dc",
+            "--container": "1160px",
+            "--radius": "4px",
+            "--radius-sm": "3px",
+            "--radius-lg": "6px"
+          },
+          "bodyFont": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "h1Font": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+          "heroBackground": "rgb(23, 19, 27)"
+        }
+      ]
+    }
+  ]
+}

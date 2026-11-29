@@ -1,23 +1,25 @@
 # Exact-source baseline — 29 November 2026
 
+> Historical initial PR #70 audit. The owner’s later continuous-deployment instruction supersedes its visual-approval gate. See [final refinement and release](RELEASE.md) and [verified evidence archive](evidence/ARCHIVE.md).
+
 Captured and committed before implementation. Scope is incremental refinement of the existing static GitHub Pages website, with no framework or hosting change.
 
 ## Source and deployment
 
 - Latest fetched `origin/main`: **dc1f01536deb2a791f780765ed8111e6c6b6e37c**, committed 2026-11-13 15:37:47 UTC, “Sync social preview metadata”.
 - Feature branch: `refine/precision-website`; isolated worktree. The older local main checkout was left untouched.
-- Production: https://brooks-photonics.com/ — HTTP 200, GitHub Pages, Last-Modified 2026-11-13 15:43:02 GMT. [Response headers](evidence/production-headers.txt).
-- Public Actions run [43454530078](https://github.com/Kajin-0/brooks-photonics/actions/runs/43454530078), “pages build and deployment”, completed successfully for this exact SHA. [API snapshot](evidence/deployment-workflows.json).
-- All 13 principal HTML documents, `posts.json`, sitemap and robots matched production **byte for byte**, not just visually. [Hashes, headers and comparison results](evidence/deployment.json). The authenticated Pages settings API was unavailable; build evidence and direct response comparison establish the observed deployment state, without claiming access to hosting settings.
+- Production: https://brooks-photonics.com/ — HTTP 200, GitHub Pages, Last-Modified 2026-11-13 15:43:02 GMT. [Response headers](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/production-headers.txt).
+- Public Actions run [43454530078](https://github.com/Kajin-0/brooks-photonics/actions/runs/43454530078), “pages build and deployment”, completed successfully for this exact SHA. [API snapshot](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/deployment-workflows.json).
+- All 13 principal HTML documents, `posts.json`, sitemap and robots matched production **byte for byte**, not just visually. [Hashes, headers and comparison results](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/deployment.json). The authenticated Pages settings API was unavailable; build evidence and direct response comparison establish the observed deployment state, without claiming access to hosting settings.
 - Previous social validation run failed on the earlier SHA; current `python3 scripts/social_previews.py --check` passes all five previews.
 
 ## Captures and method
 
-[Production capture data](evidence/production/audit.json) and [exact-source capture data](evidence/before/audit.json) include desktop and mobile screenshots for **16 pages**: home, services, about, utilities, contact, article directory, classes, WFC3/IR case, all five articles, MCT simulator, worksheet and Foundry. Screenshot filenames use route words joined by underscores plus `-375.png` or `-1440.png`; home is `home`.
+[Production capture data](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/production/audit.json) and [exact-source capture data](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/before/audit.json) include desktop and mobile screenshots for **16 pages**: home, services, about, utilities, contact, article directory, classes, WFC3/IR case, all five articles, MCT simulator, worksheet and Foundry. Screenshot filenames use route words joined by underscores plus `-375.png` or `-1440.png`; home is `home`.
 
 The exact source was served unmodified from a separate archived checkout on loopback. Chromium 156.0.0.0, device scale 1, 900 px height; 320, 375, 390, 768, 1024, 1440 and 1920 CSS px. Fonts and page network idle were awaited. Animations were allowed to settle. Screenshots are actual browser captures, including real educational application output. No new scientific imagery or plotted data was generated.
 
-Principal-page examples: [home desktop](evidence/before/home-1440.png), [home mobile](evidence/before/home-375.png), [services desktop](evidence/before/services-1440.png), [services mobile](evidence/before/services-375.png). Production images are in `evidence/production/` with the same naming convention.
+Principal-page examples: [home desktop](evidence/before/home-1440.png), [home mobile](evidence/before/home-375.png), [services desktop](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/before/services-1440.png), [services mobile](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/before/services-375.png). Production images are in `evidence/production/` with the same naming convention.
 
 ## Existing identity and styles
 
@@ -45,7 +47,7 @@ Motion: 260 ms page entrance with 50–190 ms stagger; links/buttons/cards use 1
 
 ## Copy, sections and hierarchy
 
-[Source inventory](evidence/source-baseline.json) records full main copy and H1–H4 hierarchy for every HTML page with a main landmark. Counts use parsed source text nodes joined with spaces, Unicode word tokens with internal hyphens/slashes retained, and exclude scripts, styles, navigation, footer, form labels/values, and `.form-note` (essential handling warning). Counts intentionally include section titles and link text. Utilities qualifications are included in the total, but exempt from editorial restrictions. Browser `words` fields predate this corrected text-node counting method and concatenate some adjacent tags; use the **source inventory** for editorial comparisons. Mathematics counts are not editorial targets.
+[Source inventory](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/source-baseline.json) records full main copy and H1–H4 hierarchy for every HTML page with a main landmark. Counts use parsed source text nodes joined with spaces, Unicode word tokens with internal hyphens/slashes retained, and exclude scripts, styles, navigation, footer, form labels/values, and `.form-note` (essential handling warning). Counts intentionally include section titles and link text. Utilities qualifications are included in the total, but exempt from editorial restrictions. Browser `words` fields predate this corrected text-node counting method and concatenate some adjacent tags; use the **source inventory** for editorial comparisons. Mathematics counts are not editorial targets.
 
 | Page | Main words | Direct main sections |
 | --- | ---: | ---: |
@@ -74,7 +76,7 @@ axe-core 4.11.0 WCAG 2 A/AA and 2.1 A/AA at 375 and 1440 px; all violations and 
 
 ## Performance baseline
 
-[Lighthouse run summaries, settings and metrics](evidence/lighthouse-before.json). Lighthouse 13.0.1, Chromium 156, headless Linux, mobile 360×640 DPR 1, simulated standard mobile throttling / 4× CPU slowdown, fresh storage; **three sequential cold runs per page on loopback with browser captures finished**. These are laboratory tests, not real-user metrics. No production score is inferred. External Google font requests remain live and introduce variation. Full LHRs are also retained in the [before/after archive](evidence/lighthouse-full-reports.tar.gz); summaries include configuration, FCP, LCP, speed index, TBT and CLS for each run.
+[Lighthouse run summaries, settings and metrics](evidence/lighthouse-before.json). Lighthouse 13.0.1, Chromium 156, headless Linux, mobile 360×640 DPR 1, simulated standard mobile throttling / 4× CPU slowdown, fresh storage; **three sequential cold runs per page on loopback with browser captures finished**. These are laboratory tests, not real-user metrics. No production score is inferred. External Google font requests remain live and introduce variation. Full LHRs are also retained in the [before/after archive](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/lighthouse-full-reports.tar.gz); summaries include configuration, FCP, LCP, speed index, TBT and CLS for each run.
 
 | Page | Performance runs | Median | Accessibility runs |
 | --- | --- | ---: | --- |
@@ -94,7 +96,7 @@ Lighthouse identifies a render-blocking font import dependency (two Google Fonts
 - Article social previews pass the existing PNG/metadata integrity check. Three articles already have TechArticle JSON-LD; radiometry and lifetime lack it. Their existing visible publication dates and `article:modified_time` provide source evidence; do not invent author credentials or replace dates with synchronization times.
 - Sitemap dates conflict with article modification metadata (radiometry sitemap August 30 vs page September 7; lifetime sitemap August 28 vs page August 27). Historical dates are site assertions, not independently certified publication history. Reuse explicit dates or omit unverifiable lastmod.
 - No GA/gtag, GTM, Plausible, Umami or Clarity instrumentation found in the inspected first-party HTML or application assets. This does not establish absence of server-side analytics. Search Console, DNS settings, analytics accounts and Formspree dashboard access are not available or assumed.
-- Scientific assets: five complete article derivations/references, generated source SVGs and scripts, pinned case study PDFs/figures, services PDF, webinar deck, calendar files, simulator bundles/worker source and worksheet storage/export code. [SHA-256 baseline](evidence/source-baseline.json) inventories 85 files under articles, figures, reports and applications; broader immutable coverage will be enforced by regression checks.
+- Scientific assets: five complete article derivations/references, generated source SVGs and scripts, pinned case study PDFs/figures, services PDF, webinar deck, calendar files, simulator bundles/worker source and worksheet storage/export code. [SHA-256 baseline](https://github.com/Kajin-0/brooks-photonics/blob/dcc70fa92ec3c107d5c5839a077c3511a38315cd/docs/refinement/evidence/source-baseline.json) inventories 85 files under articles, figures, reports and applications; broader immutable coverage will be enforced by regression checks.
 - Case summary says the transient was “not an intrinsic detector effect”; detailed evidence says an intrinsic explanation “was not required”. Align the commercial summary with the qualified evidence. The rounded `0.111` count-rate highlight lacks units; detailed case text gives **0.11108 e−/s/pixel**, post-transient source-free median below archived FLT median. Record any precise correction explicitly.
 - Case source link pins `cb6e1ff3…`; asset workflow pins `e5da197f…`. This mismatch needs provenance reconciliation by the owner before claiming both refer to the same source revision. Do not repin or regenerate reports without that review.
 - Foundry synchronization copies only generated app files plus literal edits to Utilities. Remove its ownership of editorial Utilities text while retaining app build/validation/metadata restoration. Case synchronization writes report/image directories only. Social synchronization writes article head metadata and preview assets. Preserve those boundaries and validate discovery after future syncs.

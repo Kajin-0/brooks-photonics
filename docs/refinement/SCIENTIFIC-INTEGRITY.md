@@ -39,3 +39,11 @@ All other commercial edits are subtraction, navigation or restatement of existin
 - Educational models are not certified process or detector predictions. Unchanged model files and matched deterministic worker responses establish absence of regression, not experimental validity.
 
 Residual serious accessibility findings in scientific figures/markup are recorded separately in verification evidence. They are not concealed by editing diagrams or weakening scientific content.
+
+## Final owner-authorized reconciliation
+
+The previous “existing issues” list above records the initial audit, not the final release state. The source/product revision mismatch and unitless highlight are now resolved with [traceable Git/PDF/code/data evidence](WFC3-PROVENANCE.md). Analysis/build code is cb6e1ff, generated products e5da197; they are not binary-equivalent. Both current PDFs match e5da197 exactly.
+
+The detailed case page and Services now show **−0.11108 e−/s/pixel**, explicitly the robust median pixelwise **post-transient fit minus archived FLT residual**. This corrects the initial ambiguous “source-free median difference” wording; the statistic is not a difference of separately computed medians. Conditions, sign, precision, residual NMAD interpretation and source paths are recorded in the provenance report and JSON. No results, reports, figures, datasets or model code were regenerated.
+
+The integrity manifest retains the original case-body hash and adds one explicit reviewed body revision with its new hash, reason and evidence pointer. Five article bodies remain protected as before (only the previously listed table focus attribute normalization). All 78 protected scientific assets remain byte-identical. Initial audit artifacts are preserved in the [verified repository archive](evidence/ARCHIVE.md).
