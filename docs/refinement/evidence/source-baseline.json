@@ -1,0 +1,977 @@
+{
+  "source": "dc1f01536deb2a791f780765ed8111e6c6b6e37c",
+  "pages": [
+    {
+      "file": "404.html",
+      "words": 16,
+      "sections": 1,
+      "headings": [
+        [
+          "h1",
+          "Page not found."
+        ]
+      ],
+      "copy": "404 Page not found. The requested page does not exist or has moved. Home Technical articles"
+    },
+    {
+      "file": "about/index.html",
+      "words": 190,
+      "sections": 5,
+      "headings": [
+        [
+          "h1",
+          "Independent analysis for difficult infrared detector questions."
+        ],
+        [
+          "h2",
+          "Use the existing data before committing to another process run."
+        ],
+        [
+          "h2",
+          "What the review includes"
+        ],
+        [
+          "h3",
+          "Mechanism assessment"
+        ],
+        [
+          "h3",
+          "Documented evidence"
+        ],
+        [
+          "h3",
+          "Validation plan"
+        ],
+        [
+          "h2",
+          "Methods and assumptions are documented."
+        ],
+        [
+          "h3",
+          "Use the complete dataset"
+        ],
+        [
+          "h3",
+          "State assumptions"
+        ],
+        [
+          "h3",
+          "Prefer discriminating tests"
+        ],
+        [
+          "h2",
+          "Send the plots and test notes behind the current question."
+        ]
+      ],
+      "copy": "About Brooks Photonics Independent analysis for difficult infrared detector questions. Electrical, spectral, and noise measurements are reviewed together to separate material limitations, device behavior, and test artifacts. Purpose Use the existing data before committing to another process run. Infrared detector data rarely fails in only one dimension. Resistance, responsivity, spectral cutoff, noise, thermal behavior, contact geometry, and instrumentation can produce similar symptoms. The review starts with the measurements already available and checks which explanations are consistent with the complete dataset. Deliverable What the review includes Mechanism assessment An evaluation of the physical mechanisms that can and cannot produce the observed behavior. Documented evidence Figures, calculations, assumptions, and confidence limits presented in a concise technical document. Validation plan Measurements selected to distinguish the remaining explanations without unnecessary process iterations. Working method Methods and assumptions are documented. Use the complete dataset Electrical, spectral, thermal, geometric, and test-system constraints are evaluated together. State assumptions Unknown quantities, model limits, and inferred parameters are identified rather than hidden. Prefer discriminating tests Recommendations focus on measurements that separate competing physical explanations. Independent review Send the plots and test notes behind the current question. Request a review"
+    },
+    {
+      "file": "case-studies/wfc3-ir-ramp/index.html",
+      "words": 466,
+      "sections": 9,
+      "headings": [
+        [
+          "h1",
+          "When a changing background looks like a detector problem"
+        ],
+        [
+          "h2",
+          "Was the detector changing, or was the background changing?"
+        ],
+        [
+          "h2",
+          "The dominant gradient fades before the common-mode tail ends."
+        ],
+        [
+          "h2",
+          "Three affected intervals remain after visual stabilization."
+        ],
+        [
+          "h2",
+          "The conclusion was tested through independent evidence paths."
+        ],
+        [
+          "h3",
+          "Read-level reconstruction"
+        ],
+        [
+          "h3",
+          "Matched-control subtraction"
+        ],
+        [
+          "h3",
+          "Robustness checks"
+        ],
+        [
+          "h3",
+          "Independent refitting"
+        ],
+        [
+          "h2",
+          "The image looked stable before the background transient ended."
+        ],
+        [
+          "h2",
+          "Review the concise result or the complete technical record."
+        ],
+        [
+          "h2",
+          "Bring the measurement and the question."
+        ]
+      ],
+      "copy": "Example technical review - public data When a changing background looks like a detector problem Public Hubble HgCdTe data were used to separate detector response from a time-varying background. The distinction changed the reconstructed count rate and the physical interpretation of the anomaly. This is an example deliverable. Brooks Photonics provides comparable independent analysis for client-supplied detector measurements, tailored to the device, available data, and engineering decision. Client report Technical report View the pinned analysis source and data manifest 53.85% Peak left-right asymmetry 700 s Background transient duration 0.111 Count-rate correction Engineering question Was the detector changing, or was the background changing? The early affected reads contained a strong left-right gradient. That feature became visually weak by interval 4, but visual stabilization did not establish temporal stability. The analysis therefore treated spatial structure and detector-wide common-mode behavior as separate acceptance tests. A matched nominal exposure provided the control needed to distinguish scene-independent ramp history from normal late-ramp behavior. Spatial evolution The dominant gradient fades before the common-mode tail ends. The affected exposure, affected-minus-control residual, and nominal late-ramp behavior were examined at representative intervals. Figure 1. Interval 0 contains the obvious spatial gradient. By interval 6 the image appears substantially flatter, yet a detector-wide control-relative excess remains. Temporal diagnosis Three affected intervals remain after visual stabilization. Matched-control subtraction showed that the detector-wide excess remained above the stated engineering threshold through interval 6. Figure 2. The strong spatial gradient is concentrated in intervals 0-3, while the control-relative transient persists through intervals 0-6, corresponding to approximately 700 seconds. Analysis chain The conclusion was tested through independent evidence paths. 01 Read-level reconstruction Chronological nondestructive reads were converted into interval-rate products with data-quality-aware masking. 02 Matched-control subtraction A nominal exposure separated the transient from ordinary spatial structure and late-ramp response. 03 Robustness checks Source-free masking, threshold variation, baseline variation, and a 2,000-replicate spatial block bootstrap tested classification stability. 04 Independent refitting All-read and post-transient ramp fits were compared with the archived CALWF3 count-rate product. Engineering conclusion The image looked stable before the background transient ended. Removing the transient reduced the reconstructed left-right asymmetry from 6.32% in the archived product to 0.40% in the post-transient fit. The post-transient source-free median was 0.11108 e-/s/pixel below the archived FLT median. The combined temporal, spatial, control-relative, source-free, bootstrap, and refitting evidence supported a time-variable external background. An intrinsic HgCdTe material explanation was not required. Reports and reproducibility Review the concise result or the complete technical record. Both reports are generated from the same pinned analysis source. The technical edition adds method, data-quality, full spatial-sequence, and provenance appendices. Client report 6-page outcome-focused case study Technical report 9-page report with method and provenance Reproducible source Pinned code, manifest, figures, and derived results Request a similar technical review Bring the measurement and the question. Request a review"
+    },
+    {
+      "file": "class/confirmation/index.html",
+      "words": 53,
+      "sections": 1,
+      "headings": [
+        [
+          "h1",
+          "Complete the class setup."
+        ],
+        [
+          "h2",
+          "Register for Zoom"
+        ],
+        [
+          "h2",
+          "Add the schedule"
+        ]
+      ],
+      "copy": "\u2713 Enrollment confirmed Complete the class setup. Use the same email address used during checkout whenever possible. Register for Zoom Complete the Zoom registration form to receive the meeting access details. Open Zoom registration Add the schedule Download the calendar file containing both live class sessions. Add both sessions Need help? Email class support ."
+    },
+    {
+      "file": "class/index.html",
+      "words": 90,
+      "sections": 3,
+      "headings": [
+        [
+          "h1",
+          "Infrared Photodetectors in Industry"
+        ],
+        [
+          "h2",
+          "Enrollment is currently closed."
+        ],
+        [
+          "h2",
+          "Interactive resources used during the class"
+        ],
+        [
+          "h3",
+          "MCT test-bench simulator"
+        ],
+        [
+          "h3",
+          "Student worksheet"
+        ]
+      ],
+      "copy": "Professional education Infrared Photodetectors in Industry A practical class connecting detector physics, characterization, manufacturing, and test decisions. The April 2026 session is complete. Class archive Enrollment is currently closed. The live sessions were held on April 18 and April 25, 2026. Browser-based course tools remain available for enrolled participants. Enrollment closed Ask about a future session Course tools Interactive resources used during the class MCT test-bench simulator Interactive detector and measurement workflow for practical exercises. Open simulator Student worksheet Browser-based worksheet with local saving, printing, and JSON export. Open worksheet"
+    },
+    {
+      "file": "contact/index.html",
+      "words": 92,
+      "sections": 2,
+      "headings": [
+        [
+          "h1",
+          "Tell me what you need help with."
+        ],
+        [
+          "h2",
+          "What to include"
+        ],
+        [
+          "h2",
+          "Send an inquiry"
+        ]
+      ],
+      "copy": "Contact Brooks Photonics Tell me what you need help with. Detector analysis is a core focus, but inquiries about other photonics work, technical analysis, collaboration, or related projects are welcome. Useful details What to include What you are working on The problem, question, or scope of work Any relevant technical context or constraints What outcome or decision you need Timing, if it matters Direct email terence@brooks-photonics.com Typical response: within one business day. Send an inquiry Use this form for detector reviews, technical questions, project requests, collaborations, or other work. Send inquiry"
+    },
+    {
+      "file": "index.html",
+      "words": 362,
+      "sections": 7,
+      "headings": [
+        [
+          "h1",
+          "Find what is limiting your infrared detector."
+        ],
+        [
+          "h2",
+          "Bring the result and the question."
+        ],
+        [
+          "h2",
+          "Measurements are considered together"
+        ],
+        [
+          "h3",
+          "Noise and bandwidth"
+        ],
+        [
+          "h3",
+          "Bias dependence"
+        ],
+        [
+          "h3",
+          "Spectral response"
+        ],
+        [
+          "h2",
+          "Start with the data already available."
+        ],
+        [
+          "h2",
+          "Methods behind the review."
+        ],
+        [
+          "h2",
+          "Bring the measurement and the question."
+        ]
+      ],
+      "copy": "Independent infrared detector review Find what is limiting your infrared detector. Brooks Photonics analyzes electrical, spectral, noise, and frequency-response measurements to identify likely performance limits, measurement artifacts, and the most useful next step. Request a review Review services Typical response within one business day. Focused question Start with the measurement in front of you Physics-based Interpretation tied to device behavior and test conditions Independent Conclusions tied to measured data Physics-based interpretation Independent technical review Measurements chosen to resolve uncertainty Start with the measurement Bring the result and the question. Describe the measurement, operating conditions, and the result you want to understand. Brooks Photonics can identify the likely analysis path and the most informative next step. Request a review See an example deliverable Noise PSD, I-V curve, spectral response, or frequency-response measurement Detector type, temperature, bias, and key test conditions The result, discrepancy, or decision you want to understand Core capabilities Measurements are considered together A detector can appear limited by the material, the device geometry, the operating point, or the test system. The full dataset is used to distinguish among them. Noise and bandwidth Johnson, generation-recombination, 1/f, bandwidth, and instrumentation contributions. Technical scope Bias dependence Operating regimes, gain behavior, saturation, heating, contacts, and current spreading. Technical scope Spectral response Cutoff, composition, thickness, response shape, and measurement artifacts. Technical scope Review method Start with the data already available. The review checks the measurements, the test conditions, and the physical explanations before recommending additional work. See the complete review process Review the test conditions Device geometry, temperature, bias, bandwidth, calibration, and instrumentation are established first. Compare competing explanations Each proposed mechanism is checked against the observed scaling and known physical limits. Specify the resolving measurement The next test is selected for its ability to distinguish the remaining explanations. Technical notes Methods behind the review. Practical references show how detector measurements are interpreted and where common measurement errors enter. Browse technical articles HgCdTe noise spectra Separate 1/f, generation-recombination, Johnson, and measurement-chain contributions. Read the noise-spectrum guide Equivalent noise bandwidth Convert filtered RMS lock-in measurements into noise amplitude spectral density correctly. Read the ENBW guide Detector analysis Bring the measurement and the question. Request a review"
+    },
+    {
+      "file": "posts/carrier-lifetime-bandwidth-rise-time/index.html",
+      "words": 801,
+      "sections": 0,
+      "headings": [
+        [
+          "h1",
+          "Deriving Carrier Lifetime, Bandwidth, and Rise Time"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h2",
+          "Final relations"
+        ],
+        [
+          "h2",
+          "Carrier-rate equation"
+        ],
+        [
+          "h2",
+          "Carrier-density response"
+        ],
+        [
+          "h2",
+          "Deriving \\(t_{\\text{rise}}\\)"
+        ],
+        [
+          "h2",
+          "Deriving \\(\\tau\\) and \\(\\Delta f\\)"
+        ],
+        [
+          "h3",
+          "Related Brooks Photonics references"
+        ],
+        [
+          "h2",
+          "Need help interpreting detector data?"
+        ]
+      ],
+      "copy": "Photodetector response Deriving Carrier Lifetime, Bandwidth, and Rise Time Starting from the carrier-rate equation, the minority-carrier lifetime \\( \\tau \\), electrical bandwidth \\( \\Delta f \\), and rise time \\( t_{\\text{rise}} \\) can be related directly for a first-order photodetector response. August 27, 2026 6-minute read Contents Carrier-rate equation Carrier-density response Rise time Bandwidth Final relations Goal: derive \\( \\tau \\), \\( \\Delta f \\), and \\( t_{\\text{rise}} \\) from the same first-order carrier dynamics. Final relations \\[\n\\boxed{\nt_{\\text{rise}}\\approx2.2\\tau,\n\\qquad\n\\tau=\\frac{1}{2\\pi\\Delta f},\n\\qquad\nt_{\\text{rise}}\\approx\\frac{0.35}{\\Delta f}\n}\n\\] Carrier-rate equation We start with the equation for the change in excess carrier concentration with respect to time, assuming a constant generation rate: \\[\n\\frac{\\partial \\Delta n(t)}{\\partial t}\n=\nG_0-\\frac{\\Delta n(t)}{\\tau}.\n\\] Here, \\(G\\equiv G_0\\) during illumination and the recombination rate is \\(R=\\Delta n(t)/\\tau\\). We use the initial conditions \\(\\Delta n(0)=0\\) \\(\\Delta n(\\infty)=\\text{constant}\\) Solving the differential equation gives the general form \\[\n\\Delta n(t)=c_1e^{-t/\\tau}+c_2.\n\\] The particular solution gives \\[\nc_2=G_0\\tau.\n\\] Applying \\(\\Delta n(0)=0\\) gives the carrier-density response \\[\n\\boxed{\n\\Delta n(t)=G_0\\tau\\left(1-e^{-t/\\tau}\\right)\n}.\n\\] Carrier-density response Carrier density under constant generation and exponential decay The blue and red curves are sampled directly from the first-order carrier equations. The blue curve rises toward G zero tau and the red curve decays exponentially after t zero. G\u2080\u03c4 t t\u2080 \u0394n(t) \\[\n\\displaystyle\n\\Delta n(t)=\n\\begin{cases}\nG_0\\tau\\left(1-e^{-t/\\tau}\\right), & t<t_0,\\\\[6pt]\nG_0\\tau e^{-(t-t_0)/\\tau}, & t\\ge t_0.\n\\end{cases}\n\\] Figure 2: Carrier density \\(\\Delta n(t)\\) under constant generation rate \\(G_0\\) until time \\(t_0\\), followed by an exponential decay. The steady-state value during illumination is \\(G_0\\tau\\). The blue curve is the build-up solution \\[\n\\Delta n(t)=G_0\\tau\\left(1-e^{-t/\\tau}\\right).\n\\] The red curve shows the response after the generation rate is turned off, \\(G\\equiv0\\). Deriving \\(t_{\\text{rise}}\\) First, use the blue curve to relate rise time to carrier lifetime. Define \\[\nt_{\\text{rise}}\\equiv t_{90}-t_{10}.\n\\] Rearranging the carrier-density equation gives \\[\nt\n=\n-\\tau\n\\ln\\left(\n1-\\frac{\\Delta n}{G_0\\tau}\n\\right).\n\\] For \\(t_{90}\\), set \\(\\Delta n=0.9G_0\\tau\\). For \\(t_{10}\\), set \\(\\Delta n=0.1G_0\\tau\\). Therefore, \\[\nt_{90}\n=\n-\\tau\\ln(0.1)\n=\n2.3026\\tau,\n\\] \\[\nt_{10}\n=\n-\\tau\\ln(0.9)\n=\n0.1054\\tau.\n\\] Subtracting the two gives \\[\n\\boxed{\nt_{\\text{rise}}\n=\nt_{90}-t_{10}\n=\n\\tau\\ln 9\n\\approx2.2\\tau\n}.\n\\] Deriving \\(\\tau\\) and \\(\\Delta f\\) Now use the red curve, where the generation rate has been turned off. If the detector had reached steady state immediately before switch-off, then \\(\\Delta n(t_0)=G_0\\tau\\) \\(\\Delta n(\\infty)=0\\) The decay is therefore \\[\n\\Delta n(t)\n=\nG_0\\tau\ne^{-(t-t_0)/\\tau}\n\\theta(t-t_0),\n\\] where \\(\\theta(t-t_0)\\) is the Heaviside step function. Apply the Fourier transform \\[\n\\mathcal{F}\\{\\Delta n(t)\\}\n=\n\\int_{-\\infty}^{\\infty}\n\\Delta n(t)e^{-i\\omega t}\\,dt.\n\\] Using the Heaviside function to set the lower limit to \\(t_0\\), \\[\n\\Delta n(\\omega)\n=\n\\int_{t_0}^{\\infty}\nG_0\\tau\ne^{-(t-t_0)/\\tau}\ne^{-i\\omega t}\\,dt.\n\\] Evaluating the integral gives \\[\n\\Delta n(\\omega)\n=\n\\frac{\nG_0\\tau^2e^{-i\\omega t_0}\n}{\n1+i\\omega\\tau\n}.\n\\] The phase factor \\(e^{-i\\omega t_0}\\) has unit magnitude, so \\[\n\\left|\\Delta n(\\omega)\\right|\n=\n\\frac{\nG_0\\tau^2\n}{\n\\sqrt{1+(\\omega\\tau)^2}\n}\n=\n\\frac{\nG_0\\tau^2\n}{\n\\sqrt{1+(2\\pi f\\tau)^2}\n}.\n\\] At \\(f=0\\), \\[\n\\left|\\Delta n(0)\\right|=G_0\\tau^2.\n\\] Define the electrical bandwidth as the \\(-3\\,\\mathrm{dB}\\) frequency, \\(f_{-3\\mathrm{dB}}\\equiv\\Delta f\\). At this point, the magnitude has fallen to \\(1/\\sqrt{2}\\) of its low-frequency value: \\[\n\\left|\\Delta n(2\\pi\\Delta f)\\right|\n=\n\\frac{\n\\left|\\Delta n(0)\\right|\n}{\n\\sqrt{2}\n}.\n\\] Substituting into the frequency-domain expression gives \\[\n\\frac{1}{\\sqrt{1+(2\\pi\\Delta f\\,\\tau)^2}}\n=\n\\frac{1}{\\sqrt{2}},\n\\] and therefore \\[\n\\boxed{\n\\tau=\\frac{1}{2\\pi\\Delta f}\n}.\n\\] Carrier lifetime \\( \\tau \\), electrical bandwidth \\( \\Delta f \\), and rise time \\( t_{\\text{rise}} \\) can now be interchanged directly for this first-order model: \\[\n\\boxed{\nt_{\\text{rise}}\\approx2.2\\tau,\n\\qquad\n\\tau=\\frac{1}{2\\pi\\Delta f},\n\\qquad\nt_{\\text{rise}}\n\\approx\n\\frac{0.35}{\\Delta f}\n}.\n\\] Interpretation: the rate equation above has the same mathematical form as a first-order low-pass filter. The familiar qualitative behavior of an RC time constant therefore carries over directly: longer lifetime means slower rise time and narrower bandwidth; shorter lifetime means faster rise time and wider bandwidth. Related Brooks Photonics references How to Read an HgCdTe (MCT) Noise Spectrum Equivalent Noise Bandwidth (ENBW) Need help interpreting detector data? Brooks Photonics reviews electrical, spectral, noise, and frequency-response measurements for HgCdTe, InSb, and related infrared detectors. Request a review"
+    },
+    {
+      "file": "posts/how-to-read-photodetector-noise-spectrum/index.html",
+      "words": 2104,
+      "sections": 0,
+      "headings": [
+        [
+          "h1",
+          "How to Read an HgCdTe (MCT) Noise Spectrum"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h2",
+          "Three-region MCT noise model"
+        ],
+        [
+          "h2",
+          "Power spectral density versus amplitude spectral density"
+        ],
+        [
+          "h2",
+          "How to interpret the model"
+        ],
+        [
+          "h2",
+          "Reading the spectrum"
+        ],
+        [
+          "h3",
+          "1/f region"
+        ],
+        [
+          "h3",
+          "GR region"
+        ],
+        [
+          "h3",
+          "Johnson region"
+        ],
+        [
+          "h2",
+          "The low-frequency \\(1/f\\) region"
+        ],
+        [
+          "h2",
+          "The generation-recombination region"
+        ],
+        [
+          "h2",
+          "The Johnson region"
+        ],
+        [
+          "h2",
+          "When a GR rolloff is not a lifetime"
+        ],
+        [
+          "h2",
+          "Why the 1\u201310 kHz range is often useful"
+        ],
+        [
+          "h2",
+          "A practical fitting workflow"
+        ],
+        [
+          "h3",
+          "What the fitted quantities mean"
+        ],
+        [
+          "h2",
+          "Common interpretation mistakes"
+        ],
+        [
+          "h2",
+          "What to report"
+        ],
+        [
+          "h2",
+          "References"
+        ],
+        [
+          "h3",
+          "Related Brooks Photonics references"
+        ],
+        [
+          "h2",
+          "Need help interpreting detector data?"
+        ]
+      ],
+      "copy": "HgCdTe noise measurements How to Read an HgCdTe (MCT) Noise Spectrum A practical MCT noise sweep often reveals a low-frequency \\(1/f\\) region, a generation-recombination plateau and rolloff, and a high-frequency Johnson region. The measurement chain can imitate or obscure every one of them. July 29, 2026 12-minute read Contents Three-region model PSD and ASD Interpreting the model Reading the spectrum 1/f region GR region Johnson region Lifetime caution Practical test band Fitting workflow Common mistakes What to report Core idea: An ideal MCT spectrum can be organized into \\(1/f\\), generation-recombination, and Johnson contributions. Independent noise powers add, so their amplitude spectral densities combine in quadrature. Three-region MCT noise model \\[\n\\begin{aligned}\ne_n(f)&=\\sqrt{e_{1/f}^2(f)+e_{\\mathrm{GR}}^2(f)+e_J^2}\\\\[4pt]\n&=\\left\\{\\left[A_{1/f}\\left(\\frac{f}{f_0}\\right)^{-\\beta}\\right]^2+\\left[\\frac{e_{\\mathrm{GR},0}}{\\sqrt{1+\\left(f/f_{-3\\mathrm{dB}}\\right)^2}}\\right]^2+e_J^2\\right\\}^{1/2}.\n\\end{aligned}\n\\] Notation: \\(A_{1/f}\\) is the low-frequency ASD at reference frequency \\(f_0\\), \\(e_{\\mathrm{GR},0}\\) is the GR plateau ASD, \\(e_J=\\sqrt{4k_{\\mathrm B}TR}\\), and \\(\\beta=\\alpha/2\\) when \\(\\alpha\\) denotes the PSD slope. In this model, \\(f_{-3\\mathrm{dB}}\\) is the GR rolloff, not the lower-frequency \\(1/f\\)-to-GR crossover. Scope: This reference focuses primarily on biased HgCdTe photoconductors. Photovoltaic MCT diodes may require additional shot, diffusion, tunneling, shunt, and readout-noise terms that are not represented by this three-component model. A noise spectrum does not divide into three perfectly isolated bands. The contributions overlap, and the apparent boundaries move with detector resistance, temperature, bias, geometry, material quality, contacts, passivation, and the measurement chain. The regions are therefore useful interpretive limits\u2014not rigid material constants. Power spectral density versus amplitude spectral density MCT noise is commonly plotted as voltage power spectral density \\(S_V(f)\\) in \\(\\mathrm{V^2/Hz}\\), or as voltage amplitude spectral density \\(e_n(f)=\\sqrt{S_V(f)}\\) in \\(\\mathrm{V}/\\sqrt{\\mathrm{Hz}}\\). A lock-in frequency sweep or spectrum analyzer commonly presents amplitude spectral density. \\[\ne_n(f)=\\sqrt{S_V(f)}\n\\] The distinction matters when reading slopes. If \\(S_V\\propto 1/f^\\alpha\\), then \\(e_n\\propto 1/f^\\beta\\) with \\(\\beta=\\alpha/2\\). The direct NASD model above squares each component, adds the resulting noise powers, and then takes the square root. ! Add independent noise sources in power, not amplitude. Component amplitude spectral densities combine in quadrature. Adding the visible curve heights directly generally overestimates the total. How to interpret the model The direct NASD equation combines a low-frequency power law, one GR Lorentzian, and the Johnson-Nyquist amplitude. Two frequencies should not be conflated: \\(f_\\times\\) is the \\(1/f\\)-to-GR crossover where those contributions are equal, while \\(f_{-3\\mathrm{dB}}\\) is the GR component's own rolloff. ! Do not fit the three terms mechanically. A real MCT device may contain multiple Lorentzians, broadened relaxation-time distributions, contact noise, current crowding, passivation-related fluctuations, bias heating, microphonics, preamplifier noise, or transfer-function rolloffs. Reading the spectrum Representative MCT noise amplitude spectral density using an idealized three-region model. The component NASDs are squared, added, and square-rooted to obtain the total. The plotted \\(f_{-3\\mathrm{dB}}\\) marker is not the \\(1/f\\)-to-GR crossover. The parameters shown reproduce the curve. The shaded 1\u201310 kHz band shows a common practical test range. The curve is illustrative\u2014not measured data from a specific detector. 1/f region Low-frequency excess noise in MCT can reflect traps, surfaces and passivation, contacts, current nonuniformity, bias heating, or slow drift. Its crossover with the GR plateau is a component intersection, not a \\(-3\\ \\mathrm{dB}\\) bandwidth. GR region A plateau rolls off at \\(f_{-3\\mathrm{dB}}\\) when one effective relaxation time dominates. Auger-1, Auger-7, SRH processes, and deep levels can all influence the observed response. Johnson region After excess and GR noise roll off, the ideal detector floor approaches \\(\\sqrt{4k_{\\mathrm B}TR}\\). The measured floor may remain higher because of the readout chain. The low-frequency \\(1/f\\) region \\[\ne_{1/f}(f)=A_{1/f}\\left(\\frac{f}{f_0}\\right)^{-\\beta}.\n\\] The exponent \\(\\beta\\) describes the ASD slope. The corresponding PSD term is \\(S_{1/f}=e_{1/f}^2\\propto 1/f^{2\\beta}\\), so the common PSD notation \\(S_{1/f}\\propto1/f^\\alpha\\) uses \\(\\alpha=2\\beta\\). In MCT photoconductors, a broad distribution of trap and relaxation times can produce approximate power-law behavior. Contacts, surfaces, passivation, carrier-number fluctuations, mobility fluctuations, nonuniform current flow, bias instability, and slow thermal drift can produce similar low-frequency excess. Illustrative standalone \\(1/f\\) contribution in ASD form. The blue curve adds finite-record scatter to the ideal power law so the shape resembles a practical measurement. It is simulated\u2014not detector data. The crossover \\(f_\\times\\) is defined by \\(e_{1/f}(f_\\times)=e_{\\mathrm{GR}}(f_\\times)\\). It marks a change in the dominant noise contribution; it is not generally the GR \\(-3\\ \\mathrm{dB}\\) frequency. The reference-frequency amplitude \\(A_{1/f}\\) becomes more physically useful when tracked against bias, current, resistance, area, temperature, contact geometry, processing history, and passivation state. One spectrum at one operating point rarely identifies a unique cause. Practical interpretation: treat \\(A_{1/f}\\) and \\(\\beta\\) as measured descriptors first. Assign a microscopic mechanism only after their scaling with operating condition and device geometry has been tested. The generation-recombination region \\[\ne_{\\mathrm{GR}}(f)=\\frac{e_{\\mathrm{GR},0}}{\\sqrt{1+\\left(f/f_{-3\\mathrm{dB}}\\right)^2}}.\n\\] A single relaxation process gives a Lorentzian PSD. In ASD form, the amplitude equals \\(e_{\\mathrm{GR},0}/\\sqrt{2}\\) at \\(f_{-3\\mathrm{dB}}\\). This is distinct from the lower-frequency \\(1/f\\)-to-GR crossover. For a genuine first-order relaxation, Illustrative standalone GR contribution. A single Lorentzian is nearly flat below \\(f_{-3\\mathrm{dB}}\\) and approaches a \\(-20\\ \\mathrm{dB/decade}\\) ASD slope above the rolloff. The blue curve is simulated measured-like scatter around the ideal model. \\[\n\\tau_{\\mathrm{eff}}=\\frac{1}{2\\pi f_{-3\\mathrm{dB}}}.\n\\] The word effective matters. In HgCdTe, Auger-1, Auger-7, Shockley-Read-Hall recombination, deep levels, and transport effects can contribute overlapping time scales. Several processes can produce multiple Lorentzians or one broadened feature, so the observed rolloff need not equal one uncomplicated bulk minority-carrier lifetime. The Johnson region In the ideal MCT spectrum, the high-frequency detector floor is Johnson-Nyquist noise from thermal carrier motion through the detector resistance: \\[\ne_{n,J}=\\sqrt{4k_{\\mathrm B}TR},\n\\qquad\nS_{V,J}=4k_{\\mathrm B}TR.\n\\] The Johnson region is frequency independent over the classical measurement band. Its level changes with the detector's operating temperature and resistance, so both values must be recorded at the same bias point used for the noise sweep. Illustrative standalone Johnson contribution. The ideal ASD is flat with frequency; the blue curve shows finite-estimate scatter around the white-noise floor. It is simulated\u2014not detector data. ! A flat high-frequency floor is not automatically the detector's Johnson region. Preamplifier voltage noise, preamplifier current noise acting through the MCT impedance, lock-in input noise, cable capacitance, gain errors, and bandwidth limits can determine the observed plateau. \\[\ne_{n,\\mathrm{meas}}^2\n=\n4k_{\\mathrm B}TR\n+e_{n,\\mathrm{preamp}}^2\n+e_{n,\\mathrm{instrument}}^2\n+\\cdots\n\\] A useful Johnson-region check compares the measured high-frequency floor with \\(\\sqrt{4k_{\\mathrm B}TR}\\), then repeats the acquisition with a known resistor and a shorted input through the same readout chain. When a GR rolloff is not a lifetime The equation \\(\\tau_{\\mathrm{eff}}=1/(2\\pi f_{-3\\mathrm{dB}})\\) is correct for a first-order relaxation. The difficult part is proving that the measured rolloff belongs to that relaxation. ! Before interpreting \\(f_{-3\\mathrm{dB}}\\) as a carrier-lifetime rolloff, exclude: MCT resistance with cable, contact, or input capacitance; preamplifier bandwidth and compensation; lock-in output filtering and ENBW conventions; optical chopper, source, or readout transfer functions; several overlapping trap or recombination time constants; bias heating and operating-point drift. The strongest interpretation comes from agreement among independent measurements. The noise rolloff, modulated-responsivity rolloff, and time-domain rise or decay should produce compatible time constants under the same temperature, bias, and optical condition. Why the 1\u201310 kHz range is often useful A 1\u201310 kHz range is often practical for MCT noise testing because it can lie above the strongest low-frequency excess while remaining well below a typical GR rolloff. That makes the measured value more representative of the GR plateau rather than the \\(1/f\\) rise or the high-frequency Johnson region. This range is not universal. A detector with a lower GR rolloff, different lifetime, different bias, or significant instrumentation limits may require another frequency window. The correct test frequency is established from the measured spectrum and responsivity transfer function\u2014not from a fixed convention alone. A practical fitting workflow Confirm the units. Determine whether the data are PSD in \\(\\mathrm{V^2/Hz}\\) or ASD in \\(\\mathrm{V}/\\sqrt{\\mathrm{Hz}}\\), and verify that ENBW normalization has been applied exactly once. Record the MCT operating point. Include temperature, resistance, bias, current, device dimensions, optical condition, and stabilization time. Establish the system floor. Measure a shorted input, open input, and known resistor through the same preamplifier, cabling, gain, and acquisition settings. Check the Johnson prediction. Calculate \\(e_J=\\sqrt{4k_{\\mathrm B}TR}\\) from the measured detector resistance and temperature, then compare it with the high-frequency ASD plateau. Fit Lorentzian structure. Estimate \\(e_{\\mathrm{GR},0}\\) and \\(f_{-3\\mathrm{dB}}\\), then inspect residuals for additional corners or broadening. Fit the low-frequency term last. Estimate \\(A_{1/f}\\) and \\(\\beta\\), then calculate \\(f_\\times\\) from the intersection of the fitted \\(1/f\\) and GR components. Repeat across operating conditions. Bias, temperature, resistance, area, contact geometry, and passivation provide the scaling needed for physical interpretation. Inspect the time series. Random-telegraph switching, intermittent contacts, thermal drift, and microphonics can be hidden by a smooth averaged spectrum. What the fitted quantities mean Quantity Direct meaning What it does not prove by itself \\(A_{1/f}\\) Fitted low-frequency ASD at the reference frequency \\(f_0\\) A unique trap density, surface, or contact mechanism \\(\\beta\\) Log-log ASD slope magnitude of the power-law term; \\(\\alpha=2\\beta\\) in PSD notation That one microscopic \\(1/f\\) model is correct \\(e_{\\mathrm{GR},0}\\) Low-frequency ASD plateau of the fitted GR contribution Which MCT recombination channel produced it \\(f_\\times\\) Frequency where the fitted \\(1/f\\) and GR contributions are equal A \\(-3\\ \\mathrm{dB}\\) bandwidth or carrier lifetime \\(f_{-3\\mathrm{dB}}\\) GR-component \\(-3\\ \\mathrm{dB}\\) rolloff Bulk minority-carrier lifetime without transfer-function checks \\(e_J\\) Ideal Johnson ASD \\(\\sqrt{4k_{\\mathrm B}TR}\\) for the measured MCT resistance and temperature That the measured high-frequency floor is detector-limited Common interpretation mistakes Adding amplitude spectral densities directly instead of adding independent noise powers. Using a PSD slope and ASD slope as though they were the same exponent. Calling every low-frequency increase \u201ctrap noise\u201d without checking drift, contacts, passivation, or bias heating. Calling the \\(1/f\\)-to-GR crossover and the GR \\(-3\\ \\mathrm{dB}\\) rolloff the same corner frequency. Assuming the three regions must appear as clean, nonoverlapping bands. Extracting a lifetime from the first visible rolloff without de-embedding electrical and instrument response. Calling a flat high-frequency region Johnson noise without comparing it with \\(4k_{\\mathrm B}TR\\) and the measured system floor. Fitting a stationary model to a record containing random-telegraph switching or slow drift. What to report A reproducible MCT noise-spectrum result should include detector temperature, resistance, bias, current, device dimensions, optical condition, preamplifier and gain, acquisition method, frequency points or sample rate, record length, averaging, ENBW, and system-floor measurements. Report fitted uncertainties and the frequency interval used for each fit. The final interpretation should distinguish three levels of confidence: Observed: the measured MCT slope, GR plateau, crossover, rolloff, or high-frequency floor. Modeled: the mathematical component used to fit that feature. Interpreted: the physical mechanism proposed after independent checks. References Technical references checked July 27, 2026. J. B. Johnson, \u201cThermal Agitation of Electricity in Conductors,\u201d Physical Review 32, 97\u2013109 (1928) H. Nyquist, \u201cThermal Agitation of Electric Charge in Conductors,\u201d Physical Review 32, 110\u2013113 (1928) S. Machlup, \u201cNoise in Semiconductors: Spectrum of a Two-Parameter Random Signal,\u201d Journal of Applied Physics 25, 341\u2013343 (1954) P. Dutta and P. M. Horn, \u201cLow-Frequency Fluctuations in Solids: \\(1/f\\) Noise,\u201d Reviews of Modern Physics 53, 497\u2013516 (1981) A. D. van Rheenen, G. Bosman, and C. M. van Vliet, \u201cDecomposition of Generation-Recombination Noise Spectra in Separate Lorentzians,\u201d Solid-State Electronics 28, 457\u2013463 (1985) A. E. Iverson and D. L. Smith, \u201cTheory of Deep Level Trap Effects on Generation-Recombination Noise in HgCdTe Photoconductors,\u201d Journal of Applied Physics 58, 579\u2013587 (1985) Related Brooks Photonics references Equivalent Noise Bandwidth: Converting Lock-In Noise to V/\u221aHz Need help interpreting detector data? Brooks Photonics reviews electrical, spectral, and noise measurements for HgCdTe, InSb, and related infrared detectors. Request a review"
+    },
+    {
+      "file": "posts/index.html",
+      "words": 159,
+      "sections": 2,
+      "headings": [
+        [
+          "h1",
+          "Infrared photodetector measurement and analysis."
+        ],
+        [
+          "h2",
+          "Noise and bandwidth"
+        ],
+        [
+          "h3",
+          "Deriving Carrier Lifetime, Bandwidth, and Rise Time"
+        ],
+        [
+          "h3",
+          "What a Two-Frequency Noise Ratio Can Reveal About a Photoconductor"
+        ],
+        [
+          "h3",
+          "How to Read an HgCdTe (MCT) Noise Spectrum"
+        ],
+        [
+          "h3",
+          "Equivalent Noise Bandwidth (ENBW): Converting Lock-In Noise to V/\u221aHz"
+        ]
+      ],
+      "copy": "Technical library Infrared photodetector measurement and analysis. Practical articles on detector noise, spectral response, electrical behavior, and measurement methods. Noise and bandwidth August 27, 2026 6-minute read Deriving Carrier Lifetime, Bandwidth, and Rise Time A direct first-order derivation connecting photodetector carrier lifetime, electrical bandwidth, and rise time from the carrier-rate equation. Read article August 2, 2026 9-minute read What a Two-Frequency Noise Ratio Can Reveal About a Photoconductor A practical, model-light method for comparing low-frequency excess noise using a lower test frequency and a higher flat-band reference without assuming an ideal 1/f spectrum. Read article July 29, 2026 12-minute read How to Read an HgCdTe (MCT) Noise Spectrum A practical guide to separating 1/f, generation-recombination, Johnson, and measurement-chain contributions in HgCdTe detector noise spectra. Read article July 28, 2026 10-minute read Equivalent Noise Bandwidth (ENBW): Converting Lock-In Noise to V/\u221aHz A definition-first guide to ENBW, graphical interpretation, RMS-to-noise-density conversion, instrument-dependent coefficients, and practical infrared-detector measurement cautions. Read article"
+    },
+    {
+      "file": "posts/lock-in-noise-enbw/index.html",
+      "words": 1537,
+      "sections": 0,
+      "headings": [
+        [
+          "h1",
+          "Equivalent Noise Bandwidth (ENBW): Converting Lock-In Noise to V/\u221aHz"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h2",
+          "At a glance"
+        ],
+        [
+          "h2",
+          "The basic conversion"
+        ],
+        [
+          "h2",
+          "What ENBW means graphically"
+        ],
+        [
+          "h2",
+          "ENBW is not the \\(-3\\,\\mathrm{dB}\\) bandwidth"
+        ],
+        [
+          "h2",
+          "Worked example"
+        ],
+        [
+          "h2",
+          "Why the conversion can differ between instruments"
+        ],
+        [
+          "h2",
+          "Cascaded-RC ENBW conversion factors"
+        ],
+        [
+          "h2",
+          "Practical instrument examples"
+        ],
+        [
+          "h3",
+          "MFLI: explicit bandwidth conversion"
+        ],
+        [
+          "h3",
+          "PAR/EG&G 124A: direct analog output"
+        ],
+        [
+          "h3",
+          "Instrument reporting conventions"
+        ],
+        [
+          "h3",
+          "Account for the instrument noise floor"
+        ],
+        [
+          "h2",
+          "Common ENBW interpretation errors"
+        ],
+        [
+          "h2",
+          "A reproducible workflow"
+        ],
+        [
+          "h2",
+          "References"
+        ],
+        [
+          "h3",
+          "Related Brooks Photonics references"
+        ],
+        [
+          "h2",
+          "Need help interpreting detector data?"
+        ]
+      ],
+      "copy": "Photodetector noise measurements Equivalent Noise Bandwidth (ENBW): Converting Lock-In Noise to V/\u221aHz ENBW is the bridge between a filtered RMS noise reading and noise amplitude spectral density. This guide develops the concept first, then applies it to common lock-in amplifiers and infrared detector measurements. July 28, 2026 10-minute read Contents Basic conversion Graphical meaning ENBW vs \u22123 dB Worked example Instrument dependence Conversion factors Practical examples Reporting conventions Instrument noise floor Common errors Workflow Definition: Equivalent noise bandwidth is the width of an ideal rectangular filter that transmits the same white-noise power as the actual measurement filter. At a glance \\[ e_n=\\frac{V_{n,\\mathrm{rms}}}{\\sqrt{B_{\\mathrm{ENBW}}}} \\] Use the ENBW for the exact instrument and filter mode. Reference frequency and measurement bandwidth are different quantities. Determine whether the instrument reports filtered RMS noise or an already normalized spectral density before applying the conversion. A detector-noise result reported only in volts RMS is incomplete. The measured RMS value increases as the admitted bandwidth increases, even when the underlying detector noise density is unchanged. ENBW removes that bandwidth dependence. The basic conversion \\[ e_n = \\frac{V_{n,\\mathrm{rms}}}{\\sqrt{B_{\\mathrm{ENBW}}}} \\] \\(V_{n,\\mathrm{rms}}\\) is the standard deviation or RMS fluctuation of the settled, filtered output. ENBW is in hertz. The result is expressed in volts per square-root hertz. ! Warning: reference frequency is not measurement bandwidth. A lock-in can detect at \\(1\\,\\mathrm{kHz}\\) while its output filter admits only \\(1.25\\,\\mathrm{Hz}\\) of equivalent noise bandwidth. What ENBW means graphically White-noise power at the output of a filter is proportional to the area under its power response, \\(\\lvert H(f)\\rvert^2\\). ENBW replaces the real response with a unit-height brick-wall filter having the same area. \\[ B_{\\mathrm{ENBW}} = \\frac{\\displaystyle\\int_{0}^{\\infty}\\lvert H(f)\\rvert^2\\,df}{\\lvert H(0)\\rvert^2} \\] Equivalent noise bandwidth as an equal-area filter The integrated area under the actual filter power response equals the area of an ideal brick-wall filter whose width is the equivalent noise bandwidth. Equivalent noise bandwidth Equal-area brick-wall filter Actual filter |H(f)|\u00b2 f \u22123 dB B ENBW Frequency Normalized power response ENBW is the width of a unit-height brick-wall filter with the same integrated power response as the actual filter. For a first-order RC low-pass filter, \\(B_{\\mathrm{ENBW}}=1.571\\,f_{-3\\,\\mathrm{dB}}\\). ENBW is not the \\(-3\\,\\mathrm{dB}\\) bandwidth The \\(-3\\,\\mathrm{dB}\\) bandwidth identifies one point on the response curve: where coherent-signal power has fallen by one half. ENBW integrates the entire power response. For common low-pass filters, ENBW is therefore larger than the \\(-3\\,\\mathrm{dB}\\) bandwidth. Worked example Reference frequency: \\(1\\,\\mathrm{kHz}\\) Time constant: \\(T=100\\,\\mathrm{ms}\\) Filter slope: 12 dB/octave Measured \\(X\\) standard deviation: \\(12.0\\,\\mathrm{nV}_{\\mathrm{rms}}\\) For a two-pole cascaded-RC filter: \\[ B_{\\mathrm{ENBW}} = \\frac{1}{8T} = 1.25\\,\\mathrm{Hz} \\] \\[ e_n = \\frac{12.0\\,\\mathrm{nV}}{\\sqrt{1.25\\,\\mathrm{Hz}}} = 10.7\\,\\frac{\\mathrm{nV}}{\\sqrt{\\mathrm{Hz}}} \\] The \\(1\\,\\mathrm{kHz}\\) reference and \\(1.25\\,\\mathrm{Hz}\\) equivalent noise bandwidth describe different parts of the measurement. Why the conversion can differ between instruments ENBW is fixed by the complete filter transfer function, not simply by the brand name. Instruments differ when they implement different RC, Butterworth, Bessel, FIR, moving-average, synchronous, or antialias filters, or when they define the displayed time constant differently. Use the manual for the instrument and filter mode actually used. The same displayed time constant does not guarantee the same ENBW on two unrelated instruments. Cascaded-RC ENBW conversion factors For cascaded-RC low-pass filters, the conversion is set by filter order and the instrument's time-constant convention. The MFLI and SR830 provide a useful comparison: over their shared first four orders, they use the same coefficients because the underlying filter model and convention are the same. Order Roll-off \\(f_{-3\\,\\mathrm{dB}}\\) \\(B_{\\mathrm{ENBW}}\\) \\(B_{\\mathrm{ENBW}}/f_{-3\\,\\mathrm{dB}}\\) SR830 \\(B_{\\mathrm{ENBW}}\\) 1 6 dB/oct \\(0.1592/T\\) \\(0.2500/T\\) \\(1.5708\\) \\(0.2500/T\\) 2 worked example 12 dB/oct \\(0.1024/T\\) \\(0.1250/T\\) \\(1.2203\\) \\(0.1250/T\\) 3 18 dB/oct \\(0.0811/T\\) \\(0.09375/T\\) \\(1.1554\\) \\(0.09375/T\\) 4 24 dB/oct \\(0.0692/T\\) \\(0.078125/T\\) \\(1.1285\\) \\(0.078125/T\\) 5 30 dB/oct \\(0.0614/T\\) \\(0.06836/T\\) \\(1.1138\\) \u2014 6 36 dB/oct \\(0.0557/T\\) \\(0.06151/T\\) \\(1.1046\\) \u2014 7 42 dB/oct \\(0.0513/T\\) \\(0.05636/T\\) \\(1.0983\\) \u2014 8 48 dB/oct \\(0.0479/T\\) \\(0.05238/T\\) \\(1.0937\\) \u2014 ENBW divided by minus three decibel bandwidth versus filter order The ratio decreases from 1.57 for first order to about 1.09 for eighth order. 1 2 3 4 5 6 7 8 Filter order 1.0 1.15 1.30 1.45 1.60 ENBW/f \u22123dB Higher-order cascaded-RC filters approach a brick-wall response, so ENBW approaches the \\(-3\\,\\mathrm{dB}\\) bandwidth, but remains larger. SR830 DSP lock-in amplifier. Official product page . MFLI lock-in amplifier. Official bandwidth-conversion reference . Practical instrument examples ENBW is a general measurement concept, but the correct calculation depends on what the instrument filters, records, and reports. The examples below show why the manual and the actual acquisition mode matter. MFLI: explicit bandwidth conversion The MFLI documentation separates time constant, \\(-3\\,\\mathrm{dB}\\) bandwidth, and noise-equivalent power bandwidth. When a time series of \\(X\\) or \\(Y\\) is converted from RMS noise to spectral density, the filter-specific ENBW is required unless the selected software function has already performed that normalization. Laboratory observation: a legacy analog lock-in can sometimes feel more transparent for narrowband detector-noise work because the user sees a filtered analog output without hidden statistical normalization. That practical advantage should not be confused with a universal claim that analog instruments are always more accurate. PAR/EG&G 124A: direct analog output PAR/EG&G 124A analog lock-in amplifier. A legacy instrument with a direct, comparatively transparent analog measurement path. The PAR124A lacks modern automated averaging and data acquisition, but it can be effective for stable, narrowband measurements when its own input noise and filter characteristics are known. Its ENBW must be obtained from the PAR124A filter response rather than borrowed from another instrument's table. Instrument reporting conventions Before dividing by \\(\\sqrt{B_{\\mathrm{ENBW}}}\\), determine whether the instrument is returning a filtered RMS fluctuation or a value that has already been normalized to spectral density. The labels and units shown by the interface are not always sufficient. SR830 example: do not normalize X Noise or Y Noise a second time. The front panel shows a numerical value without a visible \u201c/\u221aHz\u201d suffix, but the value is already reported in \\(\\mathrm{V}/\\sqrt{\\mathrm{Hz}}\\) with the output-filter ENBW included. This is stated in the SR830 manual, Section 3, \u201cNoise Measurements,\u201d p. 3-26 (PDF page 53) . The built-in result uses a moving mean absolute deviation, or MAD, rescaled to estimate RMS noise under a Gaussian-noise assumption. For precision work, inspect and analyze the settled \\(X\\) or \\(Y\\) time series rather than relying only on one scalar display value. Account for the instrument noise floor Instrument noise is independent of ENBW normalization and must be included in the uncertainty budget. Uncorrelated detector and instrument contributions combine in quadrature: \\[ e_{n,\\mathrm{meas}}=\\sqrt{e_{n,\\mathrm{det}}^2+e_{n,\\mathrm{inst}}^2} \\] Combining a \\(10\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) detector contribution with a \\(6\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) instrument contribution gives approximately \\(11.7\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\), a 17% increase. At \\(30\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\), the same instrument contribution raises the result to approximately \\(30.6\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\), only about 2%. For HgCdTe and other low-noise detectors, ENBW is therefore only one part of the measurement. Preamplifier gain, drift, microphonics, line pickup, random-telegraph events, and estimator behavior can be equally important. Common ENBW interpretation errors Confusing the lock-in reference frequency with the output noise bandwidth. Using \\(-3\\,\\mathrm{dB}\\) bandwidth and ENBW as if they were identical. Dividing a noise value already reported in \\(\\mathrm{V}/\\sqrt{\\mathrm{Hz}}\\) by \\(\\sqrt{B_{\\mathrm{ENBW}}}\\) a second time. Applying one instrument's time-constant conversion to a different filter topology. Using \\(R=\\sqrt{X^2+Y^2}\\) as a zero-signal noise estimator; its mean is positively biased. Ignoring preamplifier and lock-in input noise when referring the result back to the detector. A reproducible workflow Record detector temperature, resistance, bias, reference frequency, preamplifier gain, lock-in input configuration, time constant, filter order, and ENBW. Allow both detector operating point and output filter to settle. Acquire \\(X\\) or \\(Y\\) versus time and calculate the standard deviation after removing the mean. Refer the measured noise through the preamplifier gain to the detector input. Divide by \\(\\sqrt{B_{\\mathrm{ENBW}}}\\) only when starting from a filtered RMS fluctuation. Repeat with a shorted input, open input, and known resistor to identify instrument, pickup, and Johnson-noise limits. Save enough settled data that the bandwidth-time product is large compared with unity; \\(B_{\\mathrm{ENBW}}T_{\\mathrm{record}}\\ge 100\\) is a useful starting target for stationary Gaussian noise. References Instrument documentation verified July 27, 2026. Stanford Research Systems, SR830 manual, \u201cNoise Measurements,\u201d p. 3-26 Stanford Research Systems, SR830 product page Zurich Instruments, MFLI signal-processing basics Zurich Instruments, MFLI lock-in filter controls Zurich Instruments, noise spectral density measured with lock-in amplifiers Related Brooks Photonics references How to Read an HgCdTe (MCT) Noise Spectrum Need help interpreting detector data? Brooks Photonics reviews electrical, spectral, and noise measurements for HgCdTe, InSb, and related infrared detectors. Request a review"
+    },
+    {
+      "file": "posts/photoconductor-noise-ratio/index.html",
+      "words": 1616,
+      "sections": 0,
+      "headings": [
+        [
+          "h1",
+          "What a Two-Frequency Noise Ratio Can Reveal About a Photoconductor"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h2",
+          "A ratio adds spectral shape to an absolute noise value"
+        ],
+        [
+          "h3",
+          "Always report the ratio with an absolute noise value"
+        ],
+        [
+          "h2",
+          "Two detectors can look equal at one frequency and very different at another"
+        ],
+        [
+          "h3",
+          "Worked calculation"
+        ],
+        [
+          "h2",
+          "A difference from unity must exceed measurement variation"
+        ],
+        [
+          "h2",
+          "The frequencies are chosen by function, not by convention"
+        ],
+        [
+          "h3",
+          "Higher reference: \\(f_H\\)"
+        ],
+        [
+          "h3",
+          "Lower comparison: \\(f_L\\)"
+        ],
+        [
+          "h2",
+          "The ratio is related to the low-frequency crossover"
+        ],
+        [
+          "h2",
+          "Use the ratio as a population variable, not a universal MCT specification"
+        ],
+        [
+          "h3",
+          "Best use in HgCdTe photoconductors"
+        ],
+        [
+          "h2",
+          "What an elevated ratio may flag"
+        ],
+        [
+          "h3",
+          "Surface and fabrication"
+        ],
+        [
+          "h3",
+          "Device and operating point"
+        ],
+        [
+          "h3",
+          "Measurement system"
+        ],
+        [
+          "h2",
+          "The ratio is only useful when both points belong to the detector"
+        ],
+        [
+          "h3",
+          "Keep the test chain quieter than the device."
+        ],
+        [
+          "h2",
+          "A compact comparison record"
+        ],
+        [
+          "h2",
+          "References and further reading"
+        ],
+        [
+          "h3",
+          "Related Brooks Photonics references"
+        ],
+        [
+          "h2",
+          "Need help interpreting detector data?"
+        ]
+      ],
+      "copy": "Photoconductor noise measurements What a Two-Frequency Noise Ratio Can Reveal About a Photoconductor A lower test frequency and a higher flat-band reference can expose low-frequency excess noise that a single measurement misses\u2014without assuming an ideal \\(1/f\\) spectrum. Brooks Photonics Published August 2, 2026 9-minute read Contents The heuristic Reading the ratio Detector comparison Repeatability Choosing frequencies Crossover frequency MCT application What it may flag Measurement validity Reporting References From repeated photoconductor testing: \\(1\\,\\mathrm{kHz}\\) and \\(10\\,\\mathrm{kHz}\\) were useful because they were measured consistently across devices. They are examples, not universal constants. The value comes from comparing the same lower and higher points under the same conditions. A full noise spectrum contains far more information than two measurements. It can reveal the low-frequency rise, the flatter generation-recombination region, the GR rolloff, narrow interference peaks, and the eventual system or Johnson floor. But repeated detector testing often produces noise values at the same small set of frequencies. A simple ratio can turn two routine measurements into a useful screening heuristic. The ratio does not identify a microscopic mechanism. It answers a narrower question: is the lower-frequency noise elevated relative to a higher flat-band reference? Two-frequency noise ratio \\[\nr_{L/H}=\\frac{e_n(f_L)}{e_n(f_H)}\n\\] Noise amplitude spectral density at the lower frequency divided by the higher reference. What the number means A ratio adds spectral shape to an absolute noise value A noise value at \\(f_H\\) gives the detector's absolute noise level at that frequency. It does not show whether the spectrum remains flat as frequency decreases. The ratio \\(r_{L/H}\\) adds that missing information: \\(r_{L/H}\\approx 1\\) Noise is approximately flat between the selected frequencies. \\(r_{L/H}>1\\) The lower-frequency point is elevated; low-frequency excess noise may be entering the test band. \\(r_{L/H}<1\\) The higher-frequency point is elevated; check interference, resonance, or another readout feature. Always report the ratio with an absolute noise value The minimum useful comparison is the pair \\(\\{e_n(f_H),\\,r_{L/H}\\}\\). A ratio near unity does not mean the detector is quiet; it only means the two selected points are similar. There is no universal pass/fail value. The most useful reference is usually the distribution produced by comparable detectors measured with the same procedure. Why two points help Two detectors can look equal at one frequency and very different at another Suppose two detectors have nearly the same noise at the higher reference frequency. A single-frequency comparison would treat them as similar. At the lower frequency, however, one detector may remain nearly flat while the other is noticeably elevated. Illustrative two-point comparison. The NASD axis is linear and begins at zero. The horizontal spacing is schematic: only \\(f_L\\) and \\(f_H\\) are evaluated. Each endpoint is labeled with its measured noise density, and the connecting segments are guides to the eye. Illustrative detector comparison Detector \\(e_n(f_L)\\) \\(\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) \\(e_n(f_H)\\) \\(\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}\\) \\(r_{L/H}\\) Immediate read Detector A 10.8 10.0 1.08 Nearly flat Detector B 19.4 11.3 1.72 Low-frequency rise Worked calculation Detector A \\[\nr_{L/H,A}=\\frac{10.8}{10.0}=1.08\n\\] Detector B \\[\nr_{L/H,B}=\\frac{19.4}{11.3}=1.72\n\\] The two detectors have similar noise at \\(f_H\\), but Detector B rises much more strongly toward \\(f_L\\). The ratio exposes that difference immediately. The ratio is particularly useful across detector populations, where it can identify outliers that deserve a full frequency sweep. Repeatability A difference from unity must exceed measurement variation Interpret \\(r_{L/H}-1\\) relative to repeated measurements. A small departure from unity is not physically meaningful when it is comparable to drift, temperature variation, bias instability, or the statistical spread of the noise estimate. For screening work, report the mean ratio, the spread across repeats, and the number of measurements. Population limits should come from comparable detectors measured with the same procedure\u2014not from a universal threshold. Optional uncertainty propagation If the two noise estimates are treated as independent, a first-order estimate is \\[\n\\left(\\frac{\\sigma_r}{r_{L/H}}\\right)^2\\approx\n\\left(\\frac{\\sigma_L}{e_n(f_L)}\\right)^2+\n\\left(\\frac{\\sigma_H}{e_n(f_H)}\\right)^2.\n\\] Use the actual repeatability data when the two measurements share correlated drift or common calibration errors. Frequency selection The frequencies are chosen by function, not by convention The method is general. Use a lower comparison frequency \\(f_L\\) and a higher reference frequency \\(f_H\\). Under a healthy baseline, both points should lie in the established flat GR measurement region. The heuristic becomes useful when excess low-frequency noise raises \\(e_n(f_L)\\) while \\(e_n(f_H)\\) remains a stable reference. Higher reference: \\(f_H\\) Choose a point in the established flat GR region, below detector or readout rolloff and away from isolated interference. Lower comparison: \\(f_L\\) Choose a lower point that is normally still in the flat region, but close enough to the low-frequency side to respond when the low-frequency crossover shifts upward. In repeated photoconductor measurements, \\(1\\,\\mathrm{kHz}\\) and \\(10\\,\\mathrm{kHz}\\) are convenient examples. Their usefulness comes from repeatability and their location in the measurement band\u2014not from any fundamental property of those exact values. Important: the ratio does not require an exact \\(1/f\\) law. Two measured points are compared directly; no spectral exponent is assumed. Connection to the spectrum The ratio is related to the low-frequency crossover Use \\(f_{\\times}\\) for the crossover between a fitted low-frequency excess-noise trend and the flat GR reference level. For a noise amplitude spectral density fit, write the low-frequency branch as \\(e_n(f)=A f^{-\\beta}\\), where \\(A\\) and \\(\\beta\\) are obtained from the measured spectrum rather than assumed. Synthetic illustrative spectrum. The magenta asymptotes are \\(e_n(f)=A f^{-\\beta}\\) and \\(e_n(f)=e_{n,\\mathrm{GR}}\\); their intersection defines \\(f_{\\times}\\). The exponent is fitted from the data. The higher-frequency GR rolloff is outside the plotted range. The two-frequency heuristic does not measure \\(f_{\\times}\\). It flags when the crossover may have moved high enough to affect the lower comparison point: If \\(f_{\\times}\\ll f_L\\), both selected points may remain in the flat region and \\(r_{L/H}\\approx 1\\). If \\(f_{\\times}\\) approaches or exceeds \\(f_L\\), \\(e_n(f_L)\\) can rise while \\(e_n(f_H)\\) remains a useful reference, producing \\(r_{L/H}>1\\). A full spectrum is still required to distinguish a broad low-frequency rise from narrowband interference or another frequency-dependent process. This is why the ratio works as a screening quantity: it does not replace the spectrum; it identifies which devices deserve a full sweep. HgCdTe application Use the ratio as a population variable, not a universal MCT specification Best use in HgCdTe photoconductors Track \\(r_{L/H}\\) together with \\(e_n(f_H)\\) across passivation conditions, wafer position, device geometry, bias, temperature, and fabrication lot. A shift in the population distribution is more informative than an isolated value from one detector. Published HgCdTe photoconductor measurements have shown that low-frequency noise can depend strongly on passivation and inferred surface-trap density. That supports using an elevated ratio as a screening flag, but it does not make the ratio a unique diagnosis of surface noise. [1] Physical interpretation What an elevated ratio may flag An unusually large ratio within a comparable detector population can be consistent with several device or measurement problems: Surface and fabrication passivation changes; surface or interface traps; process damage or nonuniformity. Device and operating point contact-related fluctuations; current crowding; bias dependence or self-heating. Measurement system slow thermal drift; bias-source contamination; pickup or readout features. The ratio is a flag, not a diagnosis. Bias sweeps, temperature dependence, full spectra, geometry comparisons, contact studies, and passivation experiments are what separate the possible causes. Measurement validity The ratio is only useful when both points belong to the detector Keep the test chain quieter than the device. Both values must be noise amplitude spectral densities normalized with the correct ENBW; raw RMS values are not directly comparable. Hold detector temperature, bias, resistance, optical condition, preamplifier gain, and averaging procedure constant. Battery-based bias, an appropriately matched low-noise preamplifier, short shielded wiring, disciplined grounding, and a Faraday cage help keep bench noise below the detector. These controls do not define \\(r_{L/H}\\). They determine whether the ratio reflects detector behavior rather than the measurement system. Reporting A compact comparison record A useful record contains the two measured noise densities, their ratio, and enough operating information to reproduce the comparison: Noise data \\(e_n(f_L)\\), \\(e_n(f_H)\\), \\(r_{L/H}\\), repeatability, number of repeats Operating point temperature, bias, resistance, optical condition Acquisition ENBW, preamplifier, gain, averaging, filter settings Always report the absolute reference noise \\(e_n(f_H)\\) with the ratio. When \\(1\\,\\mathrm{kHz}\\) and \\(10\\,\\mathrm{kHz}\\) are used, report those values explicitly; do not present them as universal detector standards. Bottom line: a two-frequency ratio is a fast, repeatable heuristic for identifying photoconductors whose low-frequency excess noise reaches farther into the normal test band than it does in comparable devices. Sources References and further reading C. T. Lin, Y. K. Su, S. J. Chang, H. T. Huang, S. M. Chang, and T. P. Sun, \u201cEffects of passivation and extraction surface trap density on the 1/f noise of HgCdTe photoconductive detector,\u201d IEEE Photonics Technology Letters , vol. 9, no. 2, pp. 232\u2013234, 1997. doi:10.1109/68.553102 . National Institute of Standards and Technology, \u201cFlicker Noise,\u201d Time and Frequency from A to Z . NIST definition and terminology . Zurich Instruments, \u201cLock-in Tab,\u201d UHF User Manual . The manual distinguishes noise-equivalent power bandwidth from the \\(3\\,\\mathrm{dB}\\) bandwidth and documents filter settings relevant to noise normalization. Instrument documentation . Related Brooks Photonics references How to Read an HgCdTe (MCT) Noise Spectrum Equivalent Noise Bandwidth: Converting Lock-In Noise to V/\u221aHz Need help interpreting detector data? Brooks Photonics reviews electrical, spectral, and noise measurements for HgCdTe, InSb, and related infrared detectors. Request a review"
+    },
+    {
+      "file": "posts/radiometry-source-radiance-to-detector-signal/index.html",
+      "words": 3560,
+      "sections": 0,
+      "headings": [
+        [
+          "h1",
+          "Radiometry for Infrared Detectors: From Source Radiance to Measured Signal"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h2",
+          "From source to signal"
+        ],
+        [
+          "h2",
+          "One equation organizes the entire problem"
+        ],
+        [
+          "h2",
+          "Radiance, irradiance, exitance, and flux are different questions"
+        ],
+        [
+          "h2",
+          "A blackbody gives radiance, not detector power"
+        ],
+        [
+          "h2",
+          "Solid angle is necessary; projected solid angle is what enters flux"
+        ],
+        [
+          "h2",
+          "Three collection regimes explain most detector-bench confusion"
+        ],
+        [
+          "h3",
+          "1. Finite source viewed by a bare detector"
+        ],
+        [
+          "h3",
+          "2. Uniform extended source filling the detector's accepted angular field"
+        ],
+        [
+          "h3",
+          "3. Extended source imaged onto a detector or focal plane"
+        ],
+        [
+          "h2",
+          "Field of view and acceptance cone are not the same thing"
+        ],
+        [
+          "h2",
+          "\u00c9tendue is the phase-space budget"
+        ],
+        [
+          "h2",
+          "f-number is radiometry written in imaging language"
+        ],
+        [
+          "h2",
+          "Where the cosine-to-the-fourth law belongs"
+        ],
+        [
+          "h2",
+          "FOV and throughput also set the background load"
+        ],
+        [
+          "h2",
+          "Worked example: a 500 K blackbody and a small infrared detector"
+        ],
+        [
+          "h3",
+          "Step 1: total blackbody exitance"
+        ],
+        [
+          "h3",
+          "Step 2: restrict the calculation to the 8\u201312 \u00b5m band"
+        ],
+        [
+          "h3",
+          "Step 3: calculate the angular coupling to the detector"
+        ],
+        [
+          "h3",
+          "Step 4: calculate band-limited detector power"
+        ],
+        [
+          "h3",
+          "Step 5: only now convert optical power into electrical signal"
+        ],
+        [
+          "h2",
+          "Common radiometric failure modes in detector characterization"
+        ],
+        [
+          "h2",
+          "What should be reported with an infrared detector measurement?"
+        ],
+        [
+          "h2",
+          "The compact framework"
+        ],
+        [
+          "h2",
+          "Technical references"
+        ],
+        [
+          "h3",
+          "Related Brooks Photonics references"
+        ],
+        [
+          "h2",
+          "Need help interpreting detector data?"
+        ]
+      ],
+      "copy": "Radiometry and optical throughput Radiometry for Infrared Detectors: From Source Radiance to Measured Signal A photodetector does not measure what a source emits. It measures the portion of source radiance admitted by area, projected solid angle, field of view, optical throughput, and spectral transmission\u2014and only then converts that optical power into an electrical signal. August 30, 2026 18-minute read Contents The optical budget Master equation Radiometric quantities Blackbody radiance Projected solid angle Three collection regimes FOV vs. acceptance cone \u00c9tendue f-number and image irradiance Cos-fourth roll-off Background loading Worked example Common failure modes Central idea: radiance is the quantity that carries source brightness through an optical system. Detector power appears only after radiance is integrated over the area, angles, wavelength band, and transmission actually accepted by the measurement. From source to signal \\[\n\\boxed{\nT,\\epsilon_\\lambda\n\\;\\longrightarrow\\;\nL_\\lambda\n\\;\\longrightarrow\\;\nA\\,\\Omega_{\\mathrm{p}}\n\\;\\longrightarrow\\;\n\\tau_\\lambda\n\\;\\longrightarrow\\;\n\\Phi_{\\lambda,\\mathrm{det}}\n\\;\\longrightarrow\\;\nR(\\lambda)\n\\;\\longrightarrow\\;\nI_{\\mathrm{sig}}\\ \\text{or}\\ V_{\\mathrm{sig}}\n}\n\\] Only admitted radiance reaches the detector; throughput and transmission set detector power before responsivity sets electrical signal. One equation organizes the entire problem Many detector calculations begin too late. A measured voltage is divided by a responsivity, or a blackbody temperature is inserted into Planck's law, before the optical geometry has been made explicit. The more reliable starting point is the spectral power that actually crosses the detector surface. For incident spectral radiance \\(L_\\lambda(\\mathbf r,\\hat{\\mathbf s})\\), the spectral power received by a detector is \\[\n\\boxed{\n\\Phi_{\\lambda,\\mathrm{det}}\n=\n\\int_{A_d}\n\\int_{\\Omega_{\\mathrm{acc}}}\nL_\\lambda(\\mathbf r,\\hat{\\mathbf s})\\,\n\\tau_\\lambda(\\mathbf r,\\hat{\\mathbf s})\\,\n\\cos\\theta\\,\nd\\Omega\\,dA\n}\n\\] where \\(A_d\\) is detector area, \\(\\Omega_{\\mathrm{acc}}\\) is the accepted set of incoming directions, \\(\\theta\\) is the angle between an incoming ray and the detector normal, and \\(\\tau_\\lambda\\) represents the wavelength- and angle-dependent transmission of the optical path. The detector then performs a second spectral weighting. For current responsivity \\(R_I(\\lambda)\\), \\[\n\\boxed{\nI_{\\mathrm{sig}}\n=\n\\int\nR_I(\\lambda)\\,\n\\Phi_{\\lambda,\\mathrm{det}}\\,\nd\\lambda\n}\n\\] and similarly for voltage responsivity \\(R_V(\\lambda)\\). The useful separation is physical: radiometry determines how much spectral power arrives. Responsivity determines what the detector does with that arriving power. Mixing those steps makes geometry errors look like detector-performance errors. Radiance, irradiance, exitance, and flux are different questions The terminology becomes much easier if each quantity is tied to the question it answers. Quantity Typical symbol Question SI units Radiant flux / power \\(\\Phi\\) How many watts cross the boundary? W Irradiance \\(E\\) How much incoming power arrives per unit receiver area? W m\\(^{-2}\\) Radiant exitance \\(M\\) How much outgoing power leaves a source surface per unit source area, integrated over the outward hemisphere? W m\\(^{-2}\\) Radiant intensity \\(I\\) How much source power is emitted per unit solid angle? W sr\\(^{-1}\\) Radiance \\(L\\) How much power is carried per unit projected area and per unit solid angle? W m\\(^{-2}\\) sr\\(^{-1}\\) Spectral radiance \\(L_\\lambda\\) How is that radiance distributed with wavelength? W m\\(^{-2}\\) sr\\(^{-1}\\) m\\(^{-1}\\) For infrared detector work, radiance is usually the most useful source-side quantity because it retains both spatial and angular information. Exitance has already integrated over the source hemisphere. Irradiance has already integrated over the set of directions reaching the receiver. The two integrations have the same structure: \\[\nM_\\lambda\n=\n\\int_{\\Omega_{\\mathrm{out}}}\nL_\\lambda\\cos\\theta\\,d\\Omega,\n\\qquad\nE_\\lambda\n=\n\\int_{\\Omega_{\\mathrm{in}}}\nL_\\lambda\\cos\\theta\\,d\\Omega.\n\\] Exitance asks how radiance leaves a surface. Irradiance asks how radiance arrives at a surface. Terminology: this article uses radiant exitance for \\(M\\) and emissivity for the dimensionless material property \\(\\epsilon\\). The word emittance appears in some thermal-radiation literature, but \"exitance\" avoids ambiguity. A blackbody gives radiance, not detector power For an ideal blackbody, Planck's law gives spectral radiance \\[\n\\boxed{\nB_\\lambda(T)\n=\n\\frac{2hc^2}{\\lambda^5}\n\\frac{1}{\n\\exp\\!\\left(\\frac{hc}{\\lambda kT}\\right)-1\n}\n}\n\\] with \\(\\lambda\\) expressed in meters if the SI form above is used directly. For an ideal blackbody, \\(L_\\lambda=B_\\lambda\\). A real source is usually described by a spectral emissivity, so a first approximation is \\[\nL_\\lambda\n\\approx\n\\epsilon_\\lambda B_\\lambda(T),\n\\] with additional reflected-background terms included when the source emissivity is not close to unity or when the surrounding radiance is significant. For a Lambertian blackbody, radiance is independent of emission direction. Integrating over the outward hemisphere gives \\[\nM_\\lambda\n=\nL_\\lambda\n\\int_0^{2\\pi}\\int_0^{\\pi/2}\n\\cos\\theta\\sin\\theta\\,d\\theta\\,d\\phi\n=\n\\boxed{\\pi L_\\lambda}.\n\\] After integrating over wavelength, \\[\n\\boxed{M=\\sigma T^4}.\n\\] The factor is \\(\\pi\\), not \\(2\\pi\\), even though a hemisphere contains \\(2\\pi\\) steradians. The missing factor comes from projection: rays emitted close to the surface plane contribute less flux through the surface because of the \\(\\cos\\theta\\) weighting. This is more than a blackbody identity. The same cosine-weighted angular integral that gives \\(M=\\pi L\\) also determines the irradiance received by a detector from any finite acceptance cone. The unifying quantity is projected solid angle . The cosine projection, rather than the hemisphere's \\(2\\pi\\) steradians alone, produces \\(M_\\lambda=\\pi L_\\lambda\\). Solid angle is necessary; projected solid angle is what enters flux A geometric solid angle \\(d\\Omega\\) describes angular extent. For a small planar element \\(dA\\) seen from distance \\(r\\), \\[\nd\\Omega\n=\n\\frac{dA\\cos\\theta}{r^2}.\n\\] For a circular cone with half-angle \\(\\alpha\\), the geometric solid angle is \\[\n\\Omega\n=\n2\\pi(1-\\cos\\alpha).\n\\] But detector irradiance contains another cosine projection at the receiving surface. It is therefore useful to define the projected solid angle \\[\n\\boxed{\n\\Omega_{\\mathrm p}\n\\equiv\n\\int_{\\Omega}\\cos\\theta\\,d\\Omega\n}.\n\\] For an axisymmetric cone, \\[\n\\boxed{\n\\Omega_{\\mathrm p}\n=\n\\pi\\sin^2\\alpha\n}.\n\\] If a uniform radiance \\(L\\) completely fills that cone, the received irradiance is simply \\[\n\\boxed{\nE=L\\,\\Omega_{\\mathrm p}\n=\n\\pi L\\sin^2\\alpha\n}.\n\\] In the small-angle limit, \\[\n\\Omega\n\\approx\n\\Omega_{\\mathrm p}\n\\approx\n\\pi\\alpha^2.\n\\] This is why the common shorthand \\(E\\approx L\\Omega\\) works well for narrow cones but becomes increasingly inaccurate for wide angular acceptance. For an on-axis circular disk of radius \\(a\\), viewed from distance \\(r\\), the disk edge defines \\(\\alpha=\\tan^{-1}(a/r)\\), so \\[\n\\Omega_{\\mathrm p}\n=\n\\pi\\frac{a^2}{r^2+a^2}.\n\\] When \\(a\\ll r\\), this becomes \\[\n\\Omega_{\\mathrm p}\n\\approx\n\\frac{\\pi a^2}{r^2}\n=\n\\frac{A_s}{r^2}.\n\\] The familiar inverse-square dependence has now appeared, but notice where it came from: the source radiance did not decrease with distance; the source occupied a smaller angular region of the detector's view. Three collection regimes explain most detector-bench confusion Statements such as \"signal follows \\(1/r^2\\)\" or \"image brightness is independent of range\" can both be correct. They refer to different radiometric regimes. 1. Finite source viewed by a bare detector For a small, parallel, on-axis source and detector separated by \\(r\\), with both dimensions small compared with the separation, \\[\n\\Phi\n\\approx\nL\\,A_d\\,\\frac{A_s}{r^2}.\n\\] The detector intercepts less power at greater distance because the source subtends a smaller solid angle. This is the regime in which inverse-square reasoning is appropriate. 2. Uniform extended source filling the detector's accepted angular field If the accepted angular cone is completely filled by a uniform source, \\[\n\\Phi\n=\nA_d L\\Omega_{\\mathrm p}.\n\\] Distance does not explicitly appear. If the source remains large enough to fill the accepted field as it moves, the detector can receive essentially the same irradiance even though the physical source is farther away. 3. Extended source imaged onto a detector or focal plane An imaging system maps scene radiance to image-plane irradiance. For a scene patch that fills the relevant detector IFOV, image irradiance is controlled primarily by scene radiance, optical transmission, and the aperture cone represented by numerical aperture or f-number\u2014not by a simple source-to-detector inverse-square law. Once the target becomes smaller than the detector IFOV or pixel footprint, its finite angular size matters again, and signal begins to fall with shrinking target solid angle. The regime transition is the important part. Range independence applies only while an extended source continues to fill the spatial/angular mode being measured. When it stops filling that mode, the \\(1/r^2\\)-like angular dilution reappears. Same source radiance, different geometry: finite-source dilution, field-filling collection, and imaging are distinct radiometric regimes. Field of view and acceptance cone are not the same thing This distinction is often blurred in detector discussions. Field of view (FOV) describes which scene directions are mapped into the detector or focal plane. For a single pixel, the relevant quantity is often the instantaneous field of view (IFOV). Acceptance cone describes the range of ray directions from a given scene point that the aperture allows to converge onto a detector location. In an imaging system, that cone is characterized by numerical aperture or f-number. They answer different questions: Quantity Controls Typical consequence FOV / IFOV Which part of the scene contributes Target occupancy, spatial background, scene coverage NA / f-number How large a ray cone is accepted from each resolved scene element Image irradiance, throughput, diffraction scale Cold stop / aperture stop Which pupil directions are physically admitted Background control, stray-light rejection, throughput A wide FOV does not automatically mean a fast optical system. A narrow-FOV system can still have a large numerical aperture. Conversely, a wide-angle imager can be optically slow. For a bare detector behind a simple tube or aperture, the two concepts may collapse into nearly the same geometric cone. In an imaging system they should be kept separate. \u00c9tendue is the phase-space budget Area alone does not describe optical collection. Solid angle alone does not either. Their product is the more fundamental throughput quantity. A general form of optical \u00e9tendue is \\[\n\\boxed{\nG\n=\nn^2\n\\int_A\n\\int_\\Omega\n\\cos\\theta\\,\nd\\Omega\\,dA\n}\n\\] and for a uniform planar area in a narrow cone, \\[\nG\n\\approx\nn^2A\\Omega.\n\\] In air and for a circular acceptance cone, a more exact on-axis form is \\[\nG\n=\nA\\,\\pi\\sin^2\\alpha.\n\\] \u00c9tendue is useful because it packages the spatial and angular acceptance into a single optical-throughput budget. An ideal passive optical system cannot arbitrarily compress both area and angle. In a uniform refractive index, lossless geometrical optics conserves radiance along the ray bundle; across refractive-index changes, the invariant is \\(L/n^2\\), consistent with conservation of \u00e9tendue. This puts a hard constraint behind familiar engineering tradeoffs. A lens can make a spot smaller, but doing so increases the angular spread. A smaller detector can be used, but the required numerical aperture rises if the same throughput is to be preserved. Passive optics can redistribute the phase-space volume; they cannot create radiance. Detector interpretation: when two test setups produce different signal on the same detector, the difference may be an \\(A\\Omega\\) difference rather than a detector-responsivity difference. Normalizing by detector area while ignoring angular acceptance is incomplete whenever the optical throughput differs. f-number is radiometry written in imaging language The projected-solid-angle result connects directly to a camera or infrared imaging system. Suppose an extended scene with radiance \\(L\\) is imaged through optics with transmission \\(\\tau\\). If the detector sees a circular image-space cone with half-angle \\(u'\\), the on-axis image irradiance is \\[\nE'\n=\n\\pi\\tau L\\sin^2 u'.\n\\] For a paraxial system in air, \\[\n\\sin u'\n\\approx\n\\frac{1}{2N},\n\\] where \\(N=f/\\#\\) is the relevant f-number. Therefore, \\[\n\\boxed{\nE'\n\\approx\n\\frac{\\pi\\tau L}{4N^2}\n}\n\\] for the idealized on-axis, extended-source case. This is one of the most useful radiometric relations in infrared imaging: \\[\n\\boxed{\nE' \\propto \\frac{L}{(f/\\#)^2}\n}\n\\] Changing from \\(f/4\\) to \\(f/2\\) increases ideal image irradiance by a factor of four, assuming transmission and other conditions remain unchanged. f/4 \u2192 f/2 4\u00d7 ideal image irradiance f/2 \u2192 f/1 another 4\u00d7 ideal image irradiance For finite-conjugate systems, the working f-number should be used rather than blindly inserting the infinity-focus f-number. Real pupils, obscurations, aberrations, and wavelength-dependent transmission also modify the result. Where the cosine-to-the-fourth law belongs The classical cosine-fourth law describes off-axis image-irradiance roll-off for an idealized thin imaging lens. In its common form, \\[\n\\boxed{\n\\frac{E(\\theta)}{E(0)}\n\\approx\n\\cos^4\\theta\n}\n\\] where \\(\\theta\\) is the field/chief-ray angle used by the idealized geometry. Off-axis angle \\(\\cos^4\\theta\\) Ideal relative irradiance \\(0^\\circ\\) 1.000 100% \\(15^\\circ\\) 0.871 87.1% \\(30^\\circ\\) 0.563 56.3% \\(45^\\circ\\) 0.250 25.0% \\(60^\\circ\\) 0.0625 6.25% Conceptually, the roll-off comes from how projected pupil area, ray obliquity, and image mapping change off axis. It is not a universal detector angular-response law. Do not apply \\(\\cos^4\\theta\\) indiscriminately. The classical law is an approximation associated with a thin, slow, aberration-free lens with a simple stop geometry and no vignetting. Real systems may depart substantially because of pupil aberration, telecentricity, mechanical vignetting, distortion, filter-angle effects, detector angular response, or intentionally designed illumination correction. The useful practical distinction is: Detector angular responsivity is a property of the detector package, absorber, cavity, coatings, and incidence geometry. Cos-fourth image roll-off is an optical-system effect. Mechanical vignetting is a separate loss mechanism that can further reduce off-axis flux. FOV and throughput also set the background load Infrared detectors do not receive only target radiance. They receive every radiance component admitted by the optical system: target, atmosphere, warm optics, enclosure walls, windows, filters, shields, and stray paths. For a uniform background radiance filling the accepted cone, the background power is approximately \\[\n\\boxed{\nP_{\\mathrm b}\n=\nA_d\n\\int\nL_{\\lambda,\\mathrm b}\\,\n\\Omega_{\\mathrm p}(\\lambda)\\,\n\\tau_\\lambda\\,\nd\\lambda\n}\n\\] when the detector area and angular acceptance can be treated independently. The corresponding photon arrival rate is \\[\n\\dot N_{\\mathrm b}\n=\n\\int\n\\frac{\\Phi_{\\lambda,\\mathrm b}}{hc/\\lambda}\n\\,d\\lambda.\n\\] Increasing throughput can therefore improve target signal and simultaneously increase background loading. In a background-limited infrared system, the relevant design question is not simply \"How can I collect more light?\" It is \"How can I collect more useful target radiance relative to the background radiance admitted into the same optical modes?\" This is the radiometric reason cold shields, cold stops, spectral filters, baffles, and controlled FOV are central to infrared detector systems. FOV is a signal-to-background parameter, not just an imaging parameter. If the target already fills the required spatial field, widening the admitted field may add little target signal while adding substantial warm-background power. Worked example: a 500 K blackbody and a small infrared detector Consider a deliberately simple free-space measurement: blackbody temperature: \\(T=500\\ \\mathrm K\\) circular source aperture diameter: \\(25\\ \\mathrm{mm}\\) source-to-detector distance: \\(250\\ \\mathrm{mm}\\) detector active area: \\(0.25\\times0.25\\ \\mathrm{mm^2}\\) spectral band: \\(8\\text{\u2013}12\\ \\mu\\mathrm m\\) band-independent optical transmission for this example: \\(\\tau=0.70\\) parallel, on-axis source and detector surfaces The worked geometry makes the power disparity visible: about 0.447 W is emitted by the aperture in band, while only about 99 nW reaches the detector. Step 1: total blackbody exitance \\[\nM\n=\n\\sigma T^4\n\\approx\n3.54\\times10^3\\ \\mathrm{W\\,m^{-2}}.\n\\] The source aperture area is \\[\nA_s\n=\n\\pi(12.5\\times10^{-3})^2\n\\approx\n4.91\\times10^{-4}\\ \\mathrm{m^2}.\n\\] So the aperture emits approximately \\[\nM A_s\n\\approx\n1.74\\ \\mathrm W\n\\] into the outward hemisphere when integrated over all wavelengths. That 1.74 W is not the detector input power. It is the total hemispherical emission from the aperture. Step 2: restrict the calculation to the 8\u201312 \u00b5m band Integrating the 500 K Planck spectral radiance over \\(8\\text{\u2013}12\\ \\mu\\mathrm m\\) gives approximately \\[\n\\int_{8\\ \\mu\\mathrm m}^{12\\ \\mu\\mathrm m}\nB_\\lambda(500\\ \\mathrm K)\\,d\\lambda\n\\approx\n2.90\\times10^2\\ \\mathrm{W\\,m^{-2}\\,sr^{-1}}.\n\\] The corresponding band-limited hemispherical exitance is \\[\nM_{8-12}\n=\n\\pi L_{8-12}\n\\approx\n9.11\\times10^2\\ \\mathrm{W\\,m^{-2}}.\n\\] Thus the 25 mm aperture emits about \\[\nM_{8-12}A_s\n\\approx\n0.447\\ \\mathrm W\n\\] into the hemisphere in this spectral band. Step 3: calculate the angular coupling to the detector The source radius is \\(a=12.5\\ \\mathrm{mm}\\), so the cone half-angle at the detector is \\[\n\\alpha\n=\n\\tan^{-1}\\!\\left(\\frac{a}{r}\\right)\n\\approx\n2.86^\\circ.\n\\] The projected solid angle of the circular source at the detector is \\[\n\\Omega_{\\mathrm p}\n=\n\\pi\\sin^2\\alpha\n\\approx\n7.83\\times10^{-3}\\ \\mathrm{sr}.\n\\] Step 4: calculate band-limited detector power The detector area is \\[\nA_d\n=\n(0.25\\times10^{-3})^2\n=\n6.25\\times10^{-8}\\ \\mathrm{m^2}.\n\\] Using the integrated band radiance, projected solid angle, and 70% transmission, \\[\nP_{\\mathrm{det},8-12}\n=\nL_{8-12}\n\\Omega_{\\mathrm p}\nA_d\n\\tau\n\\approx\n9.93\\times10^{-8}\\ \\mathrm W.\n\\] \\[\n\\boxed{\nP_{\\mathrm{det},8-12}\n\\approx\n99\\ \\mathrm{nW}\n}\n\\] 0.447 W 8\u201312 \u00b5m power emitted by the aperture into the hemisphere 99 nW 8\u201312 \u00b5m power reaching the small detector after geometric coupling and 70% transmission The difference is about \\(4.5\\times10^6\\) in this example. Nothing mysterious happened to the missing power. Nearly all of it simply occupied directions and areas that the detector did not accept. Step 5: only now convert optical power into electrical signal If a detector had a flat current responsivity of \\(R_I=1\\ \\mathrm{A/W}\\) across this band purely for illustration, the corresponding current would be \\[\nI_{\\mathrm{sig}}\n\\approx\n(1\\ \\mathrm{A/W})(99\\ \\mathrm{nW})\n=\n99\\ \\mathrm{nA}.\n\\] A real detector calculation should instead use the measured \\(R_I(\\lambda)\\) or \\(R_V(\\lambda)\\) and perform the spectral integral. The example is intentionally arranged to show the order of operations: \\[\n\\boxed{\n\\text{source radiance}\n\\rightarrow\n\\text{angular/spatial coupling}\n\\rightarrow\n\\text{spectral transmission}\n\\rightarrow\n\\text{detector power}\n\\rightarrow\n\\text{electrical response}\n}\n\\] Common radiometric failure modes in detector characterization Using \\(\\sigma T^4\\) as detector irradiance. Stefan\u2013Boltzmann gives blackbody radiant exitance. Geometry and angular acceptance still have to be applied. Using \\(2\\pi L\\) instead of \\(\\pi L\\) for a Lambertian hemisphere. A hemisphere contains \\(2\\pi\\) sr, but flux through a surface is cosine weighted. The projected hemispherical solid angle is \\(\\pi\\). Using geometric solid angle when projected solid angle matters. For small cones the difference is negligible; for wide cones it is not. Assuming inverse-square loss in every optical configuration. It applies naturally to finite angular sources. It does not describe the image irradiance of a resolved extended source that continues to fill a detector IFOV. Treating FOV and f-number as interchangeable. FOV selects scene directions. f-number sets the aperture cone and therefore image-plane throughput. Normalizing by detector area but not by optical throughput. Two systems with the same detector area can admit very different solid angles. Using nominal responsivity before calculating incident spectral power. Responsivity cannot repair a missing geometry term. Applying the \\(\\cos^4\\theta\\) law as a detector property. Classical cos-fourth roll-off is an imaging-system approximation, not a universal angular responsivity law. Ignoring source fill factor. Whether the source underfills or overfills the detector FOV/IFOV determines which area and angular terms belong in the throughput calculation. Ignoring warm background radiance. In infrared systems, increasing throughput can increase both target signal and background photon loading. Treating optical transmission as a single scalar when the band is broad. Windows, filters, lenses, coatings, atmosphere, and detector response can all vary strongly with wavelength. Using a blackbody emissivity value without considering reflected surroundings. A nonideal source can carry both its own thermal emission and reflected environmental radiance. What should be reported with an infrared detector measurement? A responsivity, signal voltage, or noise-equivalent quantity is much easier to interpret when the optical boundary conditions are reported with it. At minimum, document: source type, temperature, emissivity, and aperture dimensions; source-to-aperture and source-to-detector distances; detector active area; FOV or IFOV definition, including whether the quoted angle is full or half angle; aperture diameter, numerical aperture, or f-number; wavelength band and spectral transmission of all optics; whether the source fills the detector FOV/IFOV; incidence angle and any off-axis geometry; background temperature and cold-stop/cold-shield geometry where relevant; the responsivity spectrum or the assumptions used to reduce it to a scalar. Those quantities define the optical experiment. Without them, a detector signal can be numerically precise while remaining radiometrically ambiguous. The compact framework \\[\n\\boxed{\n\\Phi_{\\lambda,\\mathrm{det}}\n=\n\\int_{A_d}\n\\int_{\\Omega_{\\mathrm{acc}}}\nL_\\lambda\\tau_\\lambda\\cos\\theta\\,\nd\\Omega\\,dA\n}\n\\] \\[\n\\boxed{\nE=L\\Omega_{\\mathrm p},\n\\qquad\n\\Omega_{\\mathrm p}=\\int\\cos\\theta\\,d\\Omega,\n\\qquad\nG=n^2A\\Omega_{\\mathrm p}\n}\n\\] \\[\n\\boxed{\nE'_{\\mathrm{image}}\n\\approx\n\\frac{\\pi\\tau L}{4(f/\\#)^2},\n\\qquad\nE'(\\theta)\\approx E'(0)\\cos^4\\theta\n\\ \\text{under the classical assumptions}\n}\n\\] \\[\n\\boxed{\nI_{\\mathrm{sig}}\n=\n\\int R_I(\\lambda)\\Phi_{\\lambda,\\mathrm{det}}\\,d\\lambda\n}\n\\] Technical references National Institute of Standards and Technology, NIST Handbook 152: Recommended Practice\u2014Symbols, Terms, Units and Uncertainty Analysis for Radiometric Sensor Calibration . National Institute of Standards and Technology, Infrared Cryogenic Blackbody Broadband Calibration . SPIE, Field Guide to Illumination: Basic Quantities in Illumination . Edmund Optics, Relative Illumination, Roll-Off, and Vignetting . Ansys OpticStudio, Relative Illumination , for limitations of the classical cosine-fourth approximation in real optical systems. Related Brooks Photonics references Deriving Carrier Lifetime, Bandwidth, and Rise Time How to Read an HgCdTe (MCT) Noise Spectrum Equivalent Noise Bandwidth (ENBW) Need help interpreting detector data? Brooks Photonics reviews electrical, spectral, noise, and frequency-response measurements for HgCdTe, InSb, and related infrared detectors, including the test geometry and assumptions that connect optical input to measured response. Request a review"
+    },
+    {
+      "file": "services/index.html",
+      "words": 390,
+      "sections": 7,
+      "headings": [
+        [
+          "h1",
+          "Determine what is limiting detector performance."
+        ],
+        [
+          "h2",
+          "Technical detector review"
+        ],
+        [
+          "h2",
+          "A changing background can look like a detector problem"
+        ],
+        [
+          "h2",
+          "Technical areas covered"
+        ],
+        [
+          "h3",
+          "Noise"
+        ],
+        [
+          "h3",
+          "I-V and bias"
+        ],
+        [
+          "h3",
+          "Spectral interpretation"
+        ],
+        [
+          "h3",
+          "Performance modeling"
+        ],
+        [
+          "h3",
+          "Process insight"
+        ],
+        [
+          "h3",
+          "Technology assessment"
+        ],
+        [
+          "h2",
+          "Start with the data already available."
+        ],
+        [
+          "h2",
+          "How the review is performed"
+        ],
+        [
+          "h3",
+          "Frame the decision"
+        ],
+        [
+          "h3",
+          "Test the mechanisms"
+        ],
+        [
+          "h3",
+          "Recommend validation"
+        ],
+        [
+          "h2",
+          "Describe the device, the measurements, and the decision you need to make."
+        ]
+      ],
+      "copy": "Photodetector device analysis Determine what is limiting detector performance. Independent review of client-provided electrical, spectral, and noise data, delivered as a concise technical assessment with recommended checks. Request a review Services overview Standard engagement Technical detector review Experience-based interpretation of existing device characterization data, including mechanism analysis, annotated figures, and a validation plan. 3 to 6 pages Typical technical document 5 to 7 days Standard turnaround Client data Remote analysis of existing measurements Example technical review - public data A changing background can look like a detector problem This example used public Hubble HgCdTe data to separate detector response from a time-varying background. The analysis showed that the apparent transient was not an intrinsic detector effect, and correcting for it changed the final measured count rate. 53.85% Peak left-right asymmetry 700 s Background transient duration 0.111 Count-rate correction Example deliverable created from public HST measurements in MAST. Client engagements apply the same structured review process to customer-provided detector data. View the example report Request a similar review Download the six-page example PDF Technical focus Technical areas covered Noise Johnson, generation-recombination, and 1/f regions; corner extraction; ENBW; setup and instrument artifacts. Read the ENBW measurement guide I-V and bias Operating regime, optimal bias, saturation, self-heating, contact effects, and transport-limited behavior. Spectral interpretation Cutoff wavelength, composition, thickness, spectral shape, channeling, and physically inconsistent response. Performance modeling Responsivity, gain, D*, expected-versus-measured behavior, and uncertainty in derived metrics. Process insight Material growth, fabrication, passivation, geometry, and process variability reflected in measured performance. Technology assessment Independent evaluation of detector concepts, supplier data, development paths, and technical claims. Useful input data Start with the data already available. Begin with the measurements behind the current question. Additional data can be incorporated as the analysis develops. I-V curves, resistance, operating points, and temperature Noise PSD with bandwidth, gain, and setup notes Responsivity, signal, gain, or blackbody-test data Transmission, absorption, QE, or spectral-response data Device geometry, material information, and process history Existing hypotheses, prior conclusions, and decision constraints Method How the review is performed Frame the decision Define the observed failure, performance gap, or disputed interpretation. Test the mechanisms Compare each hypothesis against scaling, geometry, temperature, bias, and measurement constraints. Recommend validation Select the measurement that most directly separates the likely causes. Request a review Describe the device, the measurements, and the decision you need to make. Request a review"
+    },
+    {
+      "file": "thanks/index.html",
+      "words": 30,
+      "sections": 1,
+      "headings": [
+        [
+          "h1",
+          "Thank you."
+        ]
+      ],
+      "copy": "\u2713 Message received Thank you. Your inquiry was submitted successfully. A response is typically sent within one business day. Return home Review services You will be returned to the homepage automatically."
+    },
+    {
+      "file": "utilities/index.html",
+      "words": 166,
+      "sections": 3,
+      "headings": [
+        [
+          "h1",
+          "Explore photonics processes and measurements in your browser."
+        ],
+        [
+          "h2",
+          "MCT test and measurement simulator"
+        ],
+        [
+          "h2",
+          "Semiconductor Foundry \u00b7 Eight Tools"
+        ],
+        [
+          "h2",
+          "Infrared detector student worksheet"
+        ],
+        [
+          "h2",
+          "Use visualizations for learning, and measurements for validation."
+        ]
+      ],
+      "copy": "Interactive tools Explore photonics processes and measurements in your browser. No software installation is required. Interactive tools run in a modern browser; some download their visualization libraries when opened. Simulation Browser based MCT test and measurement simulator Explore a photoconductor test bench, operating conditions, signal behavior, and measurement decisions in an interactive environment. Open simulator 3D Visualization GaAs / AlGaAs Semiconductor Foundry \u00b7 Eight Tools Explore eight stations in one shared 3D laboratory: liquid phase epitaxy, ion milling, molecular beam epitaxy, CMP, 193 nm lithography, photoresist spin coating, ion implantation, and MOCVD. Preset educational demonstrations, not calibrated process predictions. Open Foundry Worksheet Local storage Infrared detector student worksheet Record calculations and observations during training. Entries remain in the browser and can be printed or exported as JSON. Open worksheet Technical use Use visualizations for learning, and measurements for validation. Foundry process animations illustrate prescribed sequences, not validated growth, etch or optical lithography calculations. Photodetector results likewise depend on geometry, operating conditions, and measured calibration data. Request a review"
+    },
+    {
+      "file": "utilities/worksheet/index.html",
+      "words": 820,
+      "sections": 2,
+      "headings": [
+        [
+          "h1",
+          "Student Worksheet"
+        ],
+        [
+          "h2",
+          "Contents"
+        ],
+        [
+          "h1",
+          "MCT Photoconductor Test & Measurement Worksheet"
+        ],
+        [
+          "h2",
+          "1. Simulator Orientation"
+        ],
+        [
+          "h2",
+          "2. Dark Resistance Extraction"
+        ],
+        [
+          "h2",
+          "3. Temperature Dependence of Dark Behavior"
+        ],
+        [
+          "h2",
+          "4. Steady-State Photocurrent Extraction"
+        ],
+        [
+          "h2",
+          "5. Normalized Response Versus Bias"
+        ],
+        [
+          "h2",
+          "6. Chopping and the Spectrum"
+        ],
+        [
+          "h2",
+          "7. Grounding and Hum Contamination"
+        ],
+        [
+          "h2",
+          "8. Signal Quality Versus Bias"
+        ],
+        [
+          "h2",
+          "9. Preamp Interpretation"
+        ],
+        [
+          "h2",
+          "10. Oscilloscope View and RMS Voltage"
+        ],
+        [
+          "h2",
+          "11. Absolute Voltage Responsivity"
+        ],
+        [
+          "h2",
+          "12. Final Reflection"
+        ]
+      ],
+      "copy": "Webinar companion Student Worksheet MCT photoconductor test-bench simulator \u2014 practical exercises. Open the simulator in another tab while you work. Worksheet Print / Save as PDF Download responses (JSON) Reset worksheet\u2026 Your entries save automatically in this browser. Contents Simulator Orientation Dark Resistance Extraction Temperature Dependence Steady-State Photocurrent Extraction Normalized Response vs Bias Chopping and the Spectrum Grounding and Hum Signal Quality vs Bias Preamp Interpretation Oscilloscope & RMS Absolute Voltage Responsivity Final Reflection MCT Photoconductor Webinar Worksheet \u00b7 Student Copy MCT Photoconductor Test & Measurement Worksheet Practical webinar exercises using the toy test-bench simulator. Instructions Record values directly from the simulator during the presentation. Show units clearly. Use the worksheet to compare dark behavior, illuminated behavior, spectral features, and responsivity. Unless stated otherwise, assume the simulator settings are held fixed except for the quantity being changed. Open test-bench simulator (new tab) 1. Simulator Orientation Goal: Identify what the simulator measures and what you can control. Main controls observed: Bias voltage Temperature BB cover open / closed Chopper on / off Chopper frequency Grounded / ungrounded Preamp on / off Preamp gain Main instrument views: Spectrum Analyzer Oscilloscope I\u2013V Characteristics Question: In one sentence, what is the difference between this toy simulator and a full transport solver? 2. Dark Resistance Extraction R dark = V / I Exercise: With the detector covered, record dark current (mA) at three bias points and compute dark resistance. Bias V Dark Current (mA) Calculation R = V / I Dark Resistance (\u03a9) 0.5 V 1.0 V 1.5 V Does the detector appear approximately ohmic over this bias range? Why? 3. Temperature Dependence of Dark Behavior Exercise: Compare dark resistance at room temperature and at 77 K. Condition Measured Resistance (\u03a9) Notes Room Temperature (~298 K) 77 K Question: How does the dark resistance change with temperature in the simulator? 4. Steady-State Photocurrent Extraction Setup: Chopper off, grounded on, preamp off. Use current readout only. Exercise: At each bias, record dark (BB closed), then photo and total current (BB open). Bias Dark Current (\u00b5A) Photocurrent (\u00b5A) Total Current (\u00b5A) 0.5 V 1.0 V 1.5 V I total = I dark + I photo Question: Why is current readout the right tool here, not the oscilloscope? 5. Normalized Response Versus Bias Exercise: Use either photovoltage or photocurrent to compute a normalized response. Units note: Keep one consistent unit set within each table (for example V or \u00b5V for photovoltage; mA or \u00b5A for photocurrent). If photovoltage is used: Norm. Response = V ph ( V ) / V ph (0.5 V) If photocurrent is used: Norm. Response = I ph ( V ) / I ph (0.5 V) A. Using Photovoltage Bias Photovoltage (your chosen unit) Normalized Response 0.5 V 1.0 V 1.5 V B. Using Photocurrent Bias Photocurrent (your chosen unit) Normalized Response 0.5 V 1.0 V 1.5 V Question: What does the normalized response trend tell you about the effect of bias on detector output? 6. Chopping and the Spectrum Exercise: Turn the chopper on and observe the Spectrum Analyzer. Record observations Was a visible peak present at that frequency? Question: Why does chopping help isolate the optical signal? 7. Grounding and Hum Contamination Exercise: Compare grounded and ungrounded operation in the Spectrum Analyzer. Feature Grounded Ungrounded 60 Hz peak visible? 120 Hz peak visible? Chopper peak easier to interpret? Question: Why is grounding part of measurement quality, not just a setup detail? 8. Signal Quality Versus Bias Exercise: For each bias point, compare the chopper peak with the nearby noise floor in the spectrum view. Bias Peak Height (nV/\u221aHz) Nearby Floor (nV/\u221aHz) Better / Worse / Same 0.5 V 1.0 V 1.5 V Question: Does increasing bias improve measurement quality, or only signal amplitude? 9. Preamp Interpretation Exercise: Turn the preamp on and compare the signal and floor. Idealized preamp model: V out = G \u00d7 V in Record observations Question: In this toy model, what is the main role of the preamp? (Answer in one sentence) 10. Oscilloscope View and RMS Voltage Setup note: For this section, turn the chopper on and begin grounded. Interpretation note: Use the oscilloscope to view time-varying AC behavior (modulation, hum contamination, and RMS), not steady DC illuminated offset. Exercise: In Oscilloscope view, record RMS voltage at the conditions below (use the simulator's displayed RMS unit consistently). Condition V rms (simulator displayed unit) Grounded, chosen bias Ungrounded, same bias Higher bias, grounded Preamp on, same bias RMS formula: V rms = \u221a[ (1/ N ) \u00b7 \u03a3 i =1 N v i 2 ] Question: Why is RMS voltage useful, and why is it not automatically the same thing as pure optical signal? 11. Absolute Voltage Responsivity Reveal the hidden toy-model optical input: P incident = 4.315 \u00d7 10 \u22127 W Voltage responsivity: R v = V ph / P incident Exercise: Use your measured photovoltages (in V) to compute absolute voltage responsivity. Bias Photovoltage (V) Calculation R v (V/W) 0.5 V 1.0 V 1.5 V Question: Why could you calculate normalized response earlier without optical input, but not absolute responsivity? 12. Final Reflection Write one or two sentences for each:"
+    }
+  ],
+  "broken": [],
+  "protected": {
+    "utilities/test-measurement-sim/index.html": "fc192a782401949a7289d6b941d2cec3c854f16827e74ba36ef67321a964df88",
+    "utilities/test-measurement-sim/polish.css": "8e9abb42d634375ac3b159bb8f12211cd3e8bbc84c7244e76eaf5bb8bf87b72f",
+    "utilities/test-measurement-sim/physics.worker.source.js": "0af57a876f392e7c3d3403d841b047138e41fe5b4070569b5b5cee225f901b69",
+    "utilities/test-measurement-sim/assets/physics.worker-4rB9ZqiI.js": "0af57a876f392e7c3d3403d841b047138e41fe5b4070569b5b5cee225f901b69",
+    "utilities/test-measurement-sim/assets/index-p8Ngi3oG.js": "d7f12838f695d56ba1381dd7051f952979c3eb65465ffa56e1595f962e2b37a1",
+    "utilities/test-measurement-sim/assets/index-RaWInJ7U.css": "50842189fbed157cbd8d951820f4b6e489854ff47bf214fae66a35463e71997a",
+    "utilities/lpe-reactor/index.html": "238726de0c703025744a3f90b4634fe2c98e9279ce4afabf0476535f03455d5d",
+    "utilities/lpe-reactor/mbe.html": "e8b3a507bcbd06bbc181d75950cb1e1718a88fff3a78725ed9d526e6d0f4abc5",
+    "utilities/lpe-reactor/styles.css": "581babec61abc34d3cdd0cdc22abc19103bfc43119b4851e10f82e45a2e72fbc",
+    "utilities/lpe-reactor/mbe.css": "1ab0847e4b6fa9d5f31f323fd78d3837bafb1c24c8835dd31dad8c0f6877cbc3",
+    "utilities/lpe-reactor/assets/scene-D5gYE_5o.js": "9f3a7d175b7d484831cae2d39f3b81cca11506b79ca7baa98d034db7048dcd77",
+    "utilities/lpe-reactor/assets/controller-bmMHUkQr.js": "20bf3fa8d771fc33bce4d7b4aeb4ee99d76f85af8d6d03a08c63325d2e8221ba",
+    "utilities/lpe-reactor/assets/controller-qV7DpZJq.js": "9ea312adf5aa378b0c1af9ee65df12c89c25f93403cac2ae77b3c3b2b1c22607",
+    "utilities/lpe-reactor/assets/scene-BQVfSCjZ.js": "3cc93070bbc313f95a066897e7e2aab59df2b1f259833a2016ad0755a92bee64",
+    "utilities/lpe-reactor/assets/process-CxUEz70t.js": "183ae04afcba62c88f1bb71e2652433e34a078df6fd43ba1940503cf26dc7896",
+    "utilities/lpe-reactor/assets/controller-B9H7PfEF.js": "eaa359090ead25588e8030203dc6602c6841af759b0b2f8530ac7db13f0ec727",
+    "utilities/lpe-reactor/assets/scene-C-gTmm5N.js": "304db4ba44cc5439f469f379984731457a6aef364a87e8f3b5848ce7b0e9b0aa",
+    "utilities/lpe-reactor/assets/controller-D2XJ4w1f.js": "7b602e235c046a5ba5f604ac4fc22c00010ff36ebc6c3cbf3084c13b743a757b",
+    "utilities/lpe-reactor/assets/controller-BoK9qQU3.js": "9915ab94a12a2e0ac63caed88e7a8b1d2dbb26442ef2dcf1438e6e9ddb2fc24c",
+    "utilities/lpe-reactor/assets/scene-eeeEf7HE.js": "67b1da21888d8e6687401ad21e02386b165841666b4e582e12f4a0ec4283d0fc",
+    "utilities/lpe-reactor/assets/scene-ChROO2UY.js": "f488d2bc21c937a9b01077b849cbe3354ae28130f7ef704b060ee0c9955e01e5",
+    "utilities/lpe-reactor/assets/controller-CFlD6IsL.js": "a3d267ea389d7f55929c5c14030a41a41b5c9f81b9312c0c15f87609301b42d3",
+    "utilities/lpe-reactor/assets/process-4qZ9l0-u.js": "9c18ff4a3e441f55d0ed0d995975975c5c755813b5cd1779a4454e4eed8be4a0",
+    "utilities/lpe-reactor/assets/main-BA6aLjLy.js": "93b8c3b8784b83a2217f3f405cefefa96ba6b02e15e649e740a1c53a85af3aa5",
+    "utilities/lpe-reactor/assets/scene-D63tIg60.js": "0495e71f586dfd3860842652ead455a983c25053c34d0b0c11439257fb90e0e2",
+    "utilities/worksheet/index.html": "18b3da1228c3d09f2ede617b103efb4e11688b9e7a927c3fb19133b0b36e29e3",
+    "utilities/worksheet/worksheet.js": "fde8cfd19a3e3f202c4d085ad982b28989f2034e91d039e41d2f0f9c163c18c0",
+    "utilities/worksheet/worksheet.css": "cbb27d9a9d3db69cd10200134230657ad3043b33953ea774d417cc565ce51ad1",
+    "assets/docs/BP_Services.pdf": "f9ae60d7fb4f196c07106814dfd34f3056f67375f9444682d90d3cc2375aecec",
+    "assets/docs/case-studies/Brooks_Photonics_Case_001.pdf": "5c286af05ac4f67b283c6b7dcf35500059ca1c0ca62a8787b861a0b2aac5165e",
+    "assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf": "5c8963fb4a45b5b6abffa1b1453ed2ca1054899383c7fc35cb4801ac5e964562",
+    "assets/images/radiometry-source-to-detector-social.png": "8e745e1bc1d905f2e935ba6ec2b578b30ad1dc05d0d08f7215396204addbef71",
+    "assets/images/mct-noise-standalone-1f.svg": "55e23291a6ce8dd1281150cb81fb34ea270beb138129ff6ada366e26483a764f",
+    "assets/images/infrared-webinar-2026-v4.png": "f97dfb6c888e88323c6f889278c6d12f9e0c3e8c2726947bc9684bd2701c29f0",
+    "assets/images/Brooks_Photonics_Logo_trans.png": "3695eccd9d916761013d2697e6ce60de0564370749c129b864550a97acef4e0a",
+    "assets/images/low-frequency-crossover.svg": "6c8dec32c0ad641a54ee462b40dcae208028d43da903e835ab249aa2370257f2",
+    "assets/images/infrared-webinar-2026-v2.png": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+    "assets/images/sr830-front.jpg": "dd5bf3a3c966101b0f339dbf8ffd87c26cc9a28a6e7826ef4d52d716f737f91e",
+    "assets/images/Brooks_Photonics_Logo_Wht.png": "844d0160837e62adb6975aac2bbb79ddc48ac2a235a6b238930024e749243b17",
+    "assets/images/infrared-webinar-2026.png": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+    "assets/images/mct-noise-standalone-johnson.svg": "ca4ce9b89e386a50ae404950d6e66896556cac9af41cb7a573b024c044ee844b",
+    "assets/images/Brooks_Photonics_Logo_White.svg": "310a7d21fa3a557889945b37b84ce687f4d1ee2e265a808f6a40b50b616dce7a",
+    "assets/images/Brooks_Photonics_Logo.png": "a10b432470183360331e9f4b176e660687e002f40eecbde3f12ea0223933abd2",
+    "assets/images/par124a-front.svg": "cdf7d045784a061532ff0c047bb0bf2dbff41f042b5d6b9e41f9ba640c3a052a",
+    "assets/images/two-frequency-noise-ratio.svg": "4d3cfa0891262acabdf24b1a7a1c8ef6597ccae8e1110b66523e010aaa8601df",
+    "assets/images/photodetector_trans.png": "06a577e62143fae8cd2a57017034a4005ea113852d780b7b4a85b486afe267a4",
+    "assets/images/mfli-front.svg": "e5573a2b22449fd4fd161c80bfc80258da515f29581b6c0f2c3dbc730ea0d4c4",
+    "assets/images/social-default.png": "0bd76f3684b81bd69764291435ec5e28093c49de611beec06caac8fe8038c5fd",
+    "assets/images/carrier-lifetime-bandwidth-rise-time.svg": "cc191c28ae35033121650fdc82c0d6f54cfcff682ef8269ac072864297af7000",
+    "assets/images/mfli-front.webp": "8482e0dc9fd281c967041b1a0af22d1cd232e72b0e2c156613522812310050d1",
+    "assets/images/mfli-front.jpg": "ec23ec7d81c5c84cfb6b37470f0a571c4f293e73ed2062ec5705d29ba6d15469",
+    "assets/images/infrared-webinar-2026-v5.png": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+    "assets/images/Brooks_Photonics_Logo_Footer_White_v3.png": "4cdda1501d69db45d0f76fbb5bad819cfd6c0c1b19a9588d032a7cf22aafeb33",
+    "assets/images/Webinar.svg": "b70a1cd46520c81569b08e4834dfe52e45fddab1b17cf8df00b3196c7b416ae1",
+    "assets/images/two-frequency-noise-ratio-social.png": "b1eab1a3e4564100ac00025ce50971dfcb86c7b61fb8de9dcfd5e9e10ec948c2",
+    "assets/images/mct-noise-spectrum-social.png": "2e06a5d4a90cd56fa4d41e24e97b194b5f284998b446698914c572ed0b8b22d8",
+    "assets/images/par124a-front.jpg": "a787ef7f1fa49f8f3e614df5a5ed0dee5357f5a3724c4779f6706b8929337985",
+    "assets/images/sr830-front.svg": "3483485015e16958933ec1f8318dfb52a30f3bff0a72c0e17ec11ea13b7b1563",
+    "assets/images/todelete": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "assets/images/mct-noise-spectrum.svg": "1e872158db60595977191e08efc754ee097bfc08f027e6b07ad85c0cf30531e1",
+    "assets/images/carrier-lifetime-bandwidth-rise-time-social.png": "b2fd69896e81d545a748d53ca73f5d435349887e9dc8dd8b7b6f2c2c87acfbb0",
+    "assets/images/mct-noise-standalone-gr.svg": "b583200a49d2055f320df072789e726176b6279410b9ce992e90646a4b8ac694",
+    "assets/images/case-studies/case-001-cover.webp": "050a1a8a3bfa988356ca85cafd46c0def9b2e858a6ea5c7c3bb68e285dd86fb0",
+    "assets/images/case-studies/case-001-temporal.webp": "211eaf4f21c92ab31d54d0419a598ff00484da78197e9b22ea9f0fb96437d30a",
+    "assets/images/case-studies/case-001-spatial.webp": "b42ee8d0c9464ebf4e9e3e9c9bf54785c4918c0283ebc8f1616992486c524e60",
+    "assets/images/radiometry/lambertian-cosine-projection.webp": "cac066c1ade7eb142dfac53dfcdb1ca63486d68e54d7382012411ea0925136db",
+    "assets/images/radiometry/worked-example-500k.svg": "e5a9da6a9de12e3b4a7b5998b5e6934784313c303c9087da51bd8b5eae6cb754",
+    "assets/images/radiometry/three-collection-regimes.webp": "d99ae7b357b7c317156721f58018385c3ec10f702c0fa84a24f77361648e7dd3",
+    "assets/images/radiometry/lambertian-cosine-projection.svg": "93a6d661bf8105d199ed5a9ccc8680a838b21a0d569c56b26bb7bb8d33d1c713",
+    "assets/images/radiometry/three-collection-regimes.svg": "d710953b0c65d40e7832650b307d38c615d4c554614e5495862f3384db37b384",
+    "assets/images/radiometry/radiance-to-detector-signal.svg": "8866cc3ada8fcc625c26109132cf4bb0d0e5e6db882a5d7b07aa39ddf720a10c",
+    "assets/images/radiometry/radiance-to-detector-signal.webp": "5e198cd9488da790d2eac2ab9b9d62061655143981226b4524d463c7d9107811",
+    "assets/images/radiometry/worked-example-500k.webp": "fc697a675d850403ead70db8228b725e5fb8a95f1e006e1ae2a6b907dc43d9b1",
+    "posts/index.html": "fc6526b08b685b9624a00a2254f5e186236c77e7420a625abea1860b1e555cb6",
+    "posts/photoconductor-noise-ratio.html": "89612fde8e2e02d38490bfbf71bdb989afe452abce41e54ced6d42d7956e4218",
+    "posts/posts.json": "d5a6e199d9175eb9d86fe5ad4e37ddb2264a14ad9a22a74c5412fc512b2094f6",
+    "posts/radiometry-source-radiance-to-detector-signal.html": "422dfdb2c03191bdad6402a5877d356cab4e790b879e98975b5a04e54b7d200b",
+    "posts/carrier-lifetime-bandwidth-rise-time.html": "cc383673a8b9cedacb1497cd84b525c045bbe5474f00f7d980deae490082c140",
+    "posts/how-to-read-photodetector-noise-spectrum.html": "56507125f58f4cab50b4bace945df60d790b9b604b14e4d0d5e8f58c2250d330",
+    "posts/lock-in-noise-enbw.html": "f3b200357a3fc25424d8e1b7e23437457807b16bee5ed59ed9a169ce1d497d1b",
+    "posts/radiometry-source-radiance-to-detector-signal/index.html": "ff1b158465a6bb75915dafd92b49bae29608dd58f35c08a9a7020559dc3c59e0",
+    "posts/how-to-read-photodetector-noise-spectrum/index.html": "74dd25c6438a6dec11b844beaaaa1659f0ca94828322c816778cdb74f45ff765",
+    "posts/photoconductor-noise-ratio/index.html": "a09293936d07bda32b6bd42058ae9b5b8d0cb4a605a08e0e33df74d9ea4d3c88",
+    "posts/carrier-lifetime-bandwidth-rise-time/index.html": "de6bce0290d8d356fce839d20f5722c99a8de22ed2c27de70e6e632dc46b34d6",
+    "posts/lock-in-noise-enbw/index.html": "9f3792ad0e4fd61d4fc70e8f55ad776574ab5ba2971b732c5fc6d16b92bd14d3"
+  }
+}
