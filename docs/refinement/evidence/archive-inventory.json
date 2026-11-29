@@ -1,0 +1,563 @@
+{
+  "archive_commit": "dcc70fa92ec3c107d5c5839a077c3511a38315cd",
+  "archive_branch": "archive/pr70-verification-20261129",
+  "verified_remote_ref": "dcc70fa92ec3c107d5c5839a077c3511a38315cd",
+  "files": [
+    {
+      "path": "docs/refinement/evidence/after/about-1440.png",
+      "bytes": 197107,
+      "sha256": "8bbbf100c96d1c16743bea7e977113689397166ade7b1a962f6b9323455190f9"
+    },
+    {
+      "path": "docs/refinement/evidence/after/about-375.png",
+      "bytes": 146669,
+      "sha256": "29c74cef0919bbeabf3a176f023d40f476ab7cefa070956a065f9359504dd221"
+    },
+    {
+      "path": "docs/refinement/evidence/after/audit.json",
+      "bytes": 852016,
+      "sha256": "0330de954f3e064ef436b5ce4776709ee57b3133b5f467ee14cf6ecd1b4624ce"
+    },
+    {
+      "path": "docs/refinement/evidence/after/case-studies_wfc3-ir-ramp-1440.png",
+      "bytes": 1853321,
+      "sha256": "96a1a834e4bb188b04d3b7878d7c111012db48991614d152e1328c9b179bcba2"
+    },
+    {
+      "path": "docs/refinement/evidence/after/case-studies_wfc3-ir-ramp-375.png",
+      "bytes": 735458,
+      "sha256": "740fc5af3f919d607f552c6f8d613c2baaa58cf9c90105b89f59803b49efcfdf"
+    },
+    {
+      "path": "docs/refinement/evidence/after/class-1440.png",
+      "bytes": 279014,
+      "sha256": "40981426b9d42da040a483aa0e78a2bc973e0a82046b65eb45f4a3a7320d121f"
+    },
+    {
+      "path": "docs/refinement/evidence/after/class-375.png",
+      "bytes": 166895,
+      "sha256": "b63c9e64cbff56a1389f1cd3e1152c109a100a53206db9e10a91dd1efe79ad11"
+    },
+    {
+      "path": "docs/refinement/evidence/after/contact-1440.png",
+      "bytes": 160442,
+      "sha256": "4c3e488188e8f13a3b26135a53904c3581a8474850fd55418475dbd43c32d692"
+    },
+    {
+      "path": "docs/refinement/evidence/after/contact-375.png",
+      "bytes": 127453,
+      "sha256": "cf05801792dd99edf7c37c561421cb2bac56cc16d1a38b50698e219053ce21c2"
+    },
+    {
+      "path": "docs/refinement/evidence/after/home-1440.png",
+      "bytes": 248678,
+      "sha256": "65c540acdd4092973ce56b803b7df21b8cda322b16cbef59e399ed219cd29332"
+    },
+    {
+      "path": "docs/refinement/evidence/after/home-375.png",
+      "bytes": 202208,
+      "sha256": "e517d470c4a172743e98f74f5af137c7fdf866ea2f7061e9150cce9985472cf0"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts-1440.png",
+      "bytes": 254974,
+      "sha256": "d0bd35b63b53e62d9fff3bcc27f822dfc4891572fbcbadf75b83f3cd21701631"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts-375.png",
+      "bytes": 227102,
+      "sha256": "c4c3a4024b764e623dbd431738e30f092e52588ab3bfe6a665635e69f080608c"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_carrier-lifetime-bandwidth-rise-time-1440.png",
+      "bytes": 636678,
+      "sha256": "81169a9d14070eb3366f37a3a83ff3265d05adbcb4cf094fa872c333e8d9d327"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_carrier-lifetime-bandwidth-rise-time-375.png",
+      "bytes": 436912,
+      "sha256": "a3d3311fdba457cb27b099f43aa4b83601fa5c6a926231c4fcb3a9384a928f2e"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_how-to-read-photodetector-noise-spectrum-1440.png",
+      "bytes": 1739813,
+      "sha256": "67d651c569a251a59408b5ea0cc589e96ea392589282abd88578400f6b30ef05"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_how-to-read-photodetector-noise-spectrum-375.png",
+      "bytes": 1250923,
+      "sha256": "983351469f0515e38d1cf63e2f37087affa0f7635dbb7e99d4f02b19890fec90"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_lock-in-noise-enbw-1440.png",
+      "bytes": 1169255,
+      "sha256": "a97d7e0644ca4fc84e5b1c68e25908704a0ffd841b673ded1bea7ad3945336d6"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_lock-in-noise-enbw-375.png",
+      "bytes": 880767,
+      "sha256": "5b818fa2a589549bfc0da78fec896dd52169883ab512f16829e2e74fb973cd1b"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_photoconductor-noise-ratio-1440.png",
+      "bytes": 1183147,
+      "sha256": "b34939dee363417ad5ed787de5c3a5f5b5917c8360c6b38674d8af7ea8eb42bf"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_photoconductor-noise-ratio-375.png",
+      "bytes": 939147,
+      "sha256": "82d83031eb2af93c7362f538f2546bc5281fe9c8ef3a302d39f1cf06f660780c"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_radiometry-source-radiance-to-detector-signal-1440.png",
+      "bytes": 2922717,
+      "sha256": "17e320fcf711a76174929640c03f4f584e0c3774e120709a17d391fa03a32016"
+    },
+    {
+      "path": "docs/refinement/evidence/after/posts_radiometry-source-radiance-to-detector-signal-375.png",
+      "bytes": 2134306,
+      "sha256": "05fe84cffe14cd7a93c62b524cff762365376ed47238eb3ce94d222456529a30"
+    },
+    {
+      "path": "docs/refinement/evidence/after/services-1440.png",
+      "bytes": 494138,
+      "sha256": "0775bba88a064cf589349057011456c03c241905cece382d22c48ec6cf4210be"
+    },
+    {
+      "path": "docs/refinement/evidence/after/services-375.png",
+      "bytes": 401558,
+      "sha256": "f51a2c361d188a5ecf02e8630032185ae75f33cceba788deaec21d4696d156c9"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities-1440.png",
+      "bytes": 250630,
+      "sha256": "a72a181d79ca712f5fcbb07cf03b5a148bbdd155e916d71e1808c4493296f9e8"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities-375.png",
+      "bytes": 193110,
+      "sha256": "64acf4738cd48a5e7e0e24604837787767620bfeb337b57102c3507b9aa7f9a3"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_lpe-reactor-1440.png",
+      "bytes": 149494,
+      "sha256": "71fc0209586755a148f39f172425155cdd255b95dbb9f7b6a16a8c3db0cb4fcf"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_lpe-reactor-375.png",
+      "bytes": 42191,
+      "sha256": "3ae9a3e09e346e4dbba37f3257e8d211380bbc3d17c8fa8d4ac9b0acb1ba6d7f"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_test-measurement-sim-1440.png",
+      "bytes": 74882,
+      "sha256": "537f141e40468c12c4d585274799dad01ba3fb59e220079df8d8ed5a7729f8b0"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_test-measurement-sim-375.png",
+      "bytes": 44877,
+      "sha256": "c9ffb06a1ebcd19f2c6a2ade0eb8cd5e4a8011b1c4b8282e8f39afeaa306abf5"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_worksheet-1440.png",
+      "bytes": 832001,
+      "sha256": "3b7acd479fdab96a0a449276d965a408275283ca158eadd744202117fb9b790f"
+    },
+    {
+      "path": "docs/refinement/evidence/after/utilities_worksheet-375.png",
+      "bytes": 725234,
+      "sha256": "89587e38498a5ffa19b482ddc8d0f0bc21e7fd37dd47514c3c23b0cbe4bfec58"
+    },
+    {
+      "path": "docs/refinement/evidence/before/about-1440.png",
+      "bytes": 302510,
+      "sha256": "4be276905594c50690949f117133995bbb0a18c3e109b4afeb62d8dd14e05de0"
+    },
+    {
+      "path": "docs/refinement/evidence/before/about-375.png",
+      "bytes": 234629,
+      "sha256": "67ccfb0fa50dc4c5b5df4971fb83050b2b77af0a6403d7432b6109ec6739ebc5"
+    },
+    {
+      "path": "docs/refinement/evidence/before/audit.json",
+      "bytes": 894905,
+      "sha256": "e517913d9d45561e4bf0afe157b29e5a82d7579bb799f3c24e18dfa49c6e85d5"
+    },
+    {
+      "path": "docs/refinement/evidence/before/case-studies_wfc3-ir-ramp-1440.png",
+      "bytes": 1853081,
+      "sha256": "6b002a70dbbf72c4c34e6c798610c9a6963598ecd5848b716d9f358173205f74"
+    },
+    {
+      "path": "docs/refinement/evidence/before/case-studies_wfc3-ir-ramp-375.png",
+      "bytes": 735206,
+      "sha256": "6d88f9f7fa9f18ab92d54ac3de2d35ad7d121d1796b5cef68e76628e5a6a7f16"
+    },
+    {
+      "path": "docs/refinement/evidence/before/class-1440.png",
+      "bytes": 278753,
+      "sha256": "fb0f5ffaec4f1b1503e15393b0f3da81249f661fff1f4047f2e1109b9f700fba"
+    },
+    {
+      "path": "docs/refinement/evidence/before/class-375.png",
+      "bytes": 166654,
+      "sha256": "e199bb96e44ed4602ab3be4cc3bce8003d694545f44aae01f5cc921af71bb737"
+    },
+    {
+      "path": "docs/refinement/evidence/before/contact-1440.png",
+      "bytes": 166775,
+      "sha256": "a94be438fd659e6ccb2c5d7274b345918a4a80bd444a42164a6a80b309cc02dc"
+    },
+    {
+      "path": "docs/refinement/evidence/before/contact-375.png",
+      "bytes": 132395,
+      "sha256": "521b42c07bae8f6c1c1a5708aff7015e49c803d5ea2aab7dc69f70bba216a0d7"
+    },
+    {
+      "path": "docs/refinement/evidence/before/home-1440.png",
+      "bytes": 422480,
+      "sha256": "d3611c251e4bc96db5e3338f1b9b17af7b3f6e1ac00dd8df30b4ec931dbfc1e2"
+    },
+    {
+      "path": "docs/refinement/evidence/before/home-375.png",
+      "bytes": 363803,
+      "sha256": "efc1c578cda0a2ae0ff9c2475161fb62c2dd2263d84741ad86732009f4382b49"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts-1440.png",
+      "bytes": 254731,
+      "sha256": "ee9506c7ed8bf2a0a78e758c723545238721e1be7ca956b62b25921c1ca6cb33"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts-375.png",
+      "bytes": 226858,
+      "sha256": "aba8e2e6df7ea5ed65ec05088deae7ce3286e1ac253398e8cdf21664a5914a02"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_carrier-lifetime-bandwidth-rise-time-1440.png",
+      "bytes": 636161,
+      "sha256": "43027389a0330214750121e152da14017a032a3d3beb54c1c0ffbd1db9e4d070"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_carrier-lifetime-bandwidth-rise-time-375.png",
+      "bytes": 437300,
+      "sha256": "b533f3f905734f8663acb52f826c991dcba52902253f1af956d7b8c45064a49f"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_how-to-read-photodetector-noise-spectrum-1440.png",
+      "bytes": 1739219,
+      "sha256": "d67ec5e62539d30b59cafc994e163ef0b8f2598a1103f6fb38581905f4bbaabf"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_how-to-read-photodetector-noise-spectrum-375.png",
+      "bytes": 1250677,
+      "sha256": "ba6cc0b42b098f04343aad55d983e4dd136bc8d841af8e78e7b57ff8c11542fc"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_lock-in-noise-enbw-1440.png",
+      "bytes": 1169010,
+      "sha256": "b76cacda56b7e09abf326bd4ce5503ca8f692dee441933b893c42d4a64f3a337"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_lock-in-noise-enbw-375.png",
+      "bytes": 880517,
+      "sha256": "f5ec4b99447c8b01760ab6f0dcb109be1e8bb7131ac03a678ef9ebadb9bdfe3b"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_photoconductor-noise-ratio-1440.png",
+      "bytes": 1182908,
+      "sha256": "0f59a67c1941cd912849ec757d7debdbf486f95b624aac8d93352bd677d7f7a6"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_photoconductor-noise-ratio-375.png",
+      "bytes": 938960,
+      "sha256": "b16b02453c5244ca535dbaa3ae035356d4972fac89027a532e6f4a7cd9c72fdb"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_radiometry-source-radiance-to-detector-signal-1440.png",
+      "bytes": 2923656,
+      "sha256": "41cf80f7c5148660cfaa0df82ea72103f139a94a7bbcfb0c49047bc6577597a7"
+    },
+    {
+      "path": "docs/refinement/evidence/before/posts_radiometry-source-radiance-to-detector-signal-375.png",
+      "bytes": 2536546,
+      "sha256": "d7a45985f2602b2fd93664d784e9fe3485a6de8017be1cf2e96e8afa609f9008"
+    },
+    {
+      "path": "docs/refinement/evidence/before/services-1440.png",
+      "bytes": 576285,
+      "sha256": "54c40e9b5892618e32b7465552ece112bcaa349acc3995259120de12a3e656ff"
+    },
+    {
+      "path": "docs/refinement/evidence/before/services-375.png",
+      "bytes": 468559,
+      "sha256": "c6caace14f1642f7cdcfa2bcff3cc918c61612798166c352656a2a1f85c3955b"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities-1440.png",
+      "bytes": 265311,
+      "sha256": "ea35384aa27f1fe1144310b5bec3901ca3ba219c82364fd465d515aa4d569d1e"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities-375.png",
+      "bytes": 207589,
+      "sha256": "21b9f875d57aa2198ea75c38dcb5ccf32649bdb23322b9b5a38603bf4e53c0cf"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_lpe-reactor-1440.png",
+      "bytes": 149494,
+      "sha256": "71fc0209586755a148f39f172425155cdd255b95dbb9f7b6a16a8c3db0cb4fcf"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_lpe-reactor-375.png",
+      "bytes": 42191,
+      "sha256": "3ae9a3e09e346e4dbba37f3257e8d211380bbc3d17c8fa8d4ac9b0acb1ba6d7f"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_test-measurement-sim-1440.png",
+      "bytes": 73983,
+      "sha256": "fe2a55ef0a6b4eda8afcd21ea83e579d2e670c55a78467f8ea1dd1c3b4ae2dc3"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_test-measurement-sim-375.png",
+      "bytes": 44916,
+      "sha256": "716ced4c4f5ddf35b309aa2aca9fec81de50e5187a27aef88542e79a379206d8"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_worksheet-1440.png",
+      "bytes": 832001,
+      "sha256": "3b7acd479fdab96a0a449276d965a408275283ca158eadd744202117fb9b790f"
+    },
+    {
+      "path": "docs/refinement/evidence/before/utilities_worksheet-375.png",
+      "bytes": 725234,
+      "sha256": "89587e38498a5ffa19b482ddc8d0f0bc21e7fd37dd47514c3c23b0cbe4bfec58"
+    },
+    {
+      "path": "docs/refinement/evidence/brand-comparison.json",
+      "bytes": 7564,
+      "sha256": "5721765328d6cfd93b2ce6ef7143f368c32a9dd6d99e1c4057c0c711e6e56947"
+    },
+    {
+      "path": "docs/refinement/evidence/deployment-workflows.json",
+      "bytes": 59773,
+      "sha256": "88cf8249a07c7c7c42469bf21f15278de4bcf00b2ea5c11598e337ebec9ec6cf"
+    },
+    {
+      "path": "docs/refinement/evidence/deployment.json",
+      "bytes": 18682,
+      "sha256": "541ba708cd8799170cbc60a045d8025f15bc7e0cdafc6fd5abdacc0f73b7a888"
+    },
+    {
+      "path": "docs/refinement/evidence/editorial-counts.json",
+      "bytes": 829,
+      "sha256": "c64ee4b4a98b2aec697cd7f303c916e1a1acc189712cf937f1f962ad169be22d"
+    },
+    {
+      "path": "docs/refinement/evidence/functional-smoke.json",
+      "bytes": 7992,
+      "sha256": "52f597489e634306a6efbac039cfe51589a322dac2e7a37955c5fcd4589cd25a"
+    },
+    {
+      "path": "docs/refinement/evidence/lighthouse-after.json",
+      "bytes": 36560,
+      "sha256": "d99ffc8e7727250f2effeac0bc1ad6d034bdf80351209ecc70680d88382c9d96"
+    },
+    {
+      "path": "docs/refinement/evidence/lighthouse-before.json",
+      "bytes": 36683,
+      "sha256": "2ee380eecbbad1933266536e8ad85fe17a598d994533c426d5f3bbc0fbd17fc5"
+    },
+    {
+      "path": "docs/refinement/evidence/lighthouse-full-reports.tar.gz",
+      "bytes": 4455297,
+      "sha256": "1d8e4f1b474c724e016fa30e421ce49ab9dd3f6a904944914fb457e584d32208"
+    },
+    {
+      "path": "docs/refinement/evidence/lighthouse-invalid-runs.json",
+      "bytes": 11029,
+      "sha256": "7ef862b1d00387b3e808c90d9e7d9bdaf5415ff50fbe275dace9d5e81208f621"
+    },
+    {
+      "path": "docs/refinement/evidence/production/about-1440.png",
+      "bytes": 302510,
+      "sha256": "24566490c5fd08533ea28e982ccd71e5cadded1a2c2e4c182010f8ea43f44a30"
+    },
+    {
+      "path": "docs/refinement/evidence/production/about-375.png",
+      "bytes": 234629,
+      "sha256": "67ccfb0fa50dc4c5b5df4971fb83050b2b77af0a6403d7432b6109ec6739ebc5"
+    },
+    {
+      "path": "docs/refinement/evidence/production/audit.json",
+      "bytes": 298766,
+      "sha256": "2b5cb9b1d7dc51db43b1a46d278db4b6000358cdb4457f4e2ee50eb9b3eeb5b8"
+    },
+    {
+      "path": "docs/refinement/evidence/production/case-studies_wfc3-ir-ramp-1440.png",
+      "bytes": 1853081,
+      "sha256": "6b002a70dbbf72c4c34e6c798610c9a6963598ecd5848b716d9f358173205f74"
+    },
+    {
+      "path": "docs/refinement/evidence/production/case-studies_wfc3-ir-ramp-375.png",
+      "bytes": 735206,
+      "sha256": "6d88f9f7fa9f18ab92d54ac3de2d35ad7d121d1796b5cef68e76628e5a6a7f16"
+    },
+    {
+      "path": "docs/refinement/evidence/production/class-1440.png",
+      "bytes": 278756,
+      "sha256": "8a84aacc30e011282d0f58faac26885ad9ca2cb8eed3c2ea62b04a93a8da8f42"
+    },
+    {
+      "path": "docs/refinement/evidence/production/class-375.png",
+      "bytes": 166655,
+      "sha256": "3220bd276c746d33efea53d975399f70ee56e951af0b1f5ef6966227f17a547b"
+    },
+    {
+      "path": "docs/refinement/evidence/production/contact-1440.png",
+      "bytes": 166775,
+      "sha256": "a94be438fd659e6ccb2c5d7274b345918a4a80bd444a42164a6a80b309cc02dc"
+    },
+    {
+      "path": "docs/refinement/evidence/production/contact-375.png",
+      "bytes": 132395,
+      "sha256": "521b42c07bae8f6c1c1a5708aff7015e49c803d5ea2aab7dc69f70bba216a0d7"
+    },
+    {
+      "path": "docs/refinement/evidence/production/home-1440.png",
+      "bytes": 422480,
+      "sha256": "d3611c251e4bc96db5e3338f1b9b17af7b3f6e1ac00dd8df30b4ec931dbfc1e2"
+    },
+    {
+      "path": "docs/refinement/evidence/production/home-375.png",
+      "bytes": 363803,
+      "sha256": "efc1c578cda0a2ae0ff9c2475161fb62c2dd2263d84741ad86732009f4382b49"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts-1440.png",
+      "bytes": 254731,
+      "sha256": "ee9506c7ed8bf2a0a78e758c723545238721e1be7ca956b62b25921c1ca6cb33"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts-375.png",
+      "bytes": 226858,
+      "sha256": "aba8e2e6df7ea5ed65ec05088deae7ce3286e1ac253398e8cdf21664a5914a02"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_carrier-lifetime-bandwidth-rise-time-1440.png",
+      "bytes": 636444,
+      "sha256": "94831edf9710f3e08d88e02cc6a1843c43fd886bd16b009b57d0e9ee762ee355"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_carrier-lifetime-bandwidth-rise-time-375.png",
+      "bytes": 437300,
+      "sha256": "b533f3f905734f8663acb52f826c991dcba52902253f1af956d7b8c45064a49f"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_how-to-read-photodetector-noise-spectrum-1440.png",
+      "bytes": 1739219,
+      "sha256": "d67ec5e62539d30b59cafc994e163ef0b8f2598a1103f6fb38581905f4bbaabf"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_how-to-read-photodetector-noise-spectrum-375.png",
+      "bytes": 1250677,
+      "sha256": "ba6cc0b42b098f04343aad55d983e4dd136bc8d841af8e78e7b57ff8c11542fc"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_lock-in-noise-enbw-1440.png",
+      "bytes": 1169010,
+      "sha256": "b76cacda56b7e09abf326bd4ce5503ca8f692dee441933b893c42d4a64f3a337"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_lock-in-noise-enbw-375.png",
+      "bytes": 880517,
+      "sha256": "f5ec4b99447c8b01760ab6f0dcb109be1e8bb7131ac03a678ef9ebadb9bdfe3b"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_photoconductor-noise-ratio-1440.png",
+      "bytes": 1182908,
+      "sha256": "0f59a67c1941cd912849ec757d7debdbf486f95b624aac8d93352bd677d7f7a6"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_photoconductor-noise-ratio-375.png",
+      "bytes": 938993,
+      "sha256": "760f59c95346c57c9ac9f36046708388144f09dbef717ef120990389bb981751"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_radiometry-source-radiance-to-detector-signal-1440.png",
+      "bytes": 2923660,
+      "sha256": "b6cfb3869feacac55db75cd5d8dc5806f87db3cbae5d14fd6c50b8ade4f8906e"
+    },
+    {
+      "path": "docs/refinement/evidence/production/posts_radiometry-source-radiance-to-detector-signal-375.png",
+      "bytes": 2536546,
+      "sha256": "d7a45985f2602b2fd93664d784e9fe3485a6de8017be1cf2e96e8afa609f9008"
+    },
+    {
+      "path": "docs/refinement/evidence/production/services-1440.png",
+      "bytes": 576284,
+      "sha256": "880d8ef1b297ad93451008bba29187e26ac1c99b29844bc9cf076f5ecc51175d"
+    },
+    {
+      "path": "docs/refinement/evidence/production/services-375.png",
+      "bytes": 406885,
+      "sha256": "75e77ab4690fbb855c0c646552fa46eb9f0c0a4901b0d5d2863812bd787bc3ee"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities-1440.png",
+      "bytes": 265311,
+      "sha256": "ea35384aa27f1fe1144310b5bec3901ca3ba219c82364fd465d515aa4d569d1e"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities-375.png",
+      "bytes": 207589,
+      "sha256": "21b9f875d57aa2198ea75c38dcb5ccf32649bdb23322b9b5a38603bf4e53c0cf"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_lpe-reactor-1440.png",
+      "bytes": 149494,
+      "sha256": "71fc0209586755a148f39f172425155cdd255b95dbb9f7b6a16a8c3db0cb4fcf"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_lpe-reactor-375.png",
+      "bytes": 42191,
+      "sha256": "3ae9a3e09e346e4dbba37f3257e8d211380bbc3d17c8fa8d4ac9b0acb1ba6d7f"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_test-measurement-sim-1440.png",
+      "bytes": 73755,
+      "sha256": "9d30c875c8a2310a0b618eb27d79f150245a6cf95d50919f8575dccaf50c9be2"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_test-measurement-sim-375.png",
+      "bytes": 45139,
+      "sha256": "aa8d5fe00731cf067fae854177f34121e6fa0f5054adba9cefc6dc4db5c40b53"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_worksheet-1440.png",
+      "bytes": 832001,
+      "sha256": "3b7acd479fdab96a0a449276d965a408275283ca158eadd744202117fb9b790f"
+    },
+    {
+      "path": "docs/refinement/evidence/production/utilities_worksheet-375.png",
+      "bytes": 725234,
+      "sha256": "89587e38498a5ffa19b482ddc8d0f0bc21e7fd37dd47514c3c23b0cbe4bfec58"
+    },
+    {
+      "path": "docs/refinement/evidence/production-headers.txt",
+      "bytes": 654,
+      "sha256": "b425e33357269df5411c762627d46a7df738eedf6bccd5874482598252d5eaeb"
+    },
+    {
+      "path": "docs/refinement/evidence/scientific-integrity.json",
+      "bytes": 10360,
+      "sha256": "7bbd65ac4196b5cee6dfd478b50f20347d452c66ef0d6e758c9a4712b0efaa9f"
+    },
+    {
+      "path": "docs/refinement/evidence/source-baseline.json",
+      "bytes": 117592,
+      "sha256": "0772549708af5643f788ad24578ee9aef136b0f9168eed98ec0ecf3b27850a4e"
+    }
+  ],
+  "total_bytes": 72285231
+}

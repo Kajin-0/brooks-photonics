@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
-
 /*
   Brooks Photonics visual refinement.
   Deliberately restrained: technical publishing and established photonics sites,
@@ -509,4 +507,59 @@ h3 {
   .contact-brief {
     padding: 24px;
   }
+}
+
+/* Commercial copy now has fewer sections; retain the established components
+   while removing the empty space left by repeated messaging. */
+.commercial-page .section {
+  padding-block: 64px;
+}
+.commercial-page .section-heading {
+  margin: 0 0 30px;
+  text-align: left;
+}
+.commercial-page .feature-card {
+  min-height: 0;
+}
+.commercial-page .section-link {
+  margin: 24px 0 0;
+}
+.commercial-page .tool-card {
+  min-height: 0;
+}
+.commercial-page .tool-card h2 {
+  margin-top: 30px;
+}
+.commercial-page .site-footer {
+  padding-top: 48px;
+}
+.commercial-page .footer-grid {
+  padding-bottom: 36px;
+}
+/* Same inverse text, with enough opacity for the small copyright line. */
+.footer-bottom {
+  color: rgba(255, 255, 255, .62);
+}
+/* Compact only the narrow header, keeping the logo and both wordmark fonts. */
+@media (max-width: 360px) {
+  .header-inner { gap: 6px; }
+  .header-inner .brand { gap: 6px; }
+  .header-inner .logo { width: 28px; height: 28px; }
+  .header-inner .brand-copy strong::before,
+  .header-inner .brand-copy strong::after { font-size: 13px; }
+}
+@media (max-width: 640px) {
+  .commercial-page .section { padding-block: 48px; }
+}
+
+/* Three readable tool columns only once the existing container is wide enough. */
+@media (min-width: 1200px) {
+  .utilities-page .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .utilities-page .tool-card { padding: 26px; }
+  .utilities-page .tool-card h2 { font-size: 2rem; }
+}
+/* Branded resource links stay identifiable without relying on hover or color. */
+.hero-home + .section + .section-muted .process-list .text-link {
+  text-decoration: underline !important;
+  text-underline-offset: .18em;
 }

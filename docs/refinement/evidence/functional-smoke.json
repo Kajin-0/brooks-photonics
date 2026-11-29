@@ -1,0 +1,256 @@
+{
+  "captured": "2026-11-29T17:05:30.190Z",
+  "checks": [
+    {
+      "name": "contact validation and POST contract",
+      "pass": true,
+      "endpoint": "https://formspree.io/f/xykjzoyz",
+      "network": "intercepted; no live submission"
+    },
+    {
+      "name": "worksheet input, local storage reload, JSON export",
+      "pass": true,
+      "filename": "mct-webinar-worksheet-responses-2026-11-29.json"
+    },
+    {
+      "name": "MCT bias, chopper and preamp controls, dynamic control labels, I-V view",
+      "pass": true
+    },
+    {
+      "name": "Foundry station switching and focus interaction",
+      "pass": true
+    },
+    {
+      "name": "all five article links available with JavaScript disabled",
+      "pass": true
+    },
+    {
+      "name": "320px keyboard skip link, visible focus, native mobile menu, reduced motion",
+      "pass": true
+    },
+    {
+      "name": "deterministic generated physics-worker baseline/candidate parity",
+      "pass": true,
+      "cases": 36,
+      "conditions": "Educational model, seeded pseudo-random stream; parity only, not experimental validation",
+      "responses": [
+        {
+          "temp": 77,
+          "bias": 0,
+          "isUncovered": false,
+          "outputSHA256": "cd457dbeff1a391f7c4a22f8d9ae46407691ba238f7f41e3c596eed4f704f366"
+        },
+        {
+          "temp": 77,
+          "bias": 0,
+          "isUncovered": true,
+          "outputSHA256": "9551668090c4cfecde2b176e81868d66e6d6e65c0b8e5aeb88049958097ccc83"
+        },
+        {
+          "temp": 77,
+          "bias": 0.5,
+          "isUncovered": false,
+          "outputSHA256": "12af6c6a86c4d0294496b108d1b32f62b004942735baadd8d0bc2c5ff00790ef"
+        },
+        {
+          "temp": 77,
+          "bias": 0.5,
+          "isUncovered": true,
+          "outputSHA256": "7cfe7afc34037a27eb5e1c42176e8bf8269f6bbb92b44217c28cb321ef54c3be"
+        },
+        {
+          "temp": 77,
+          "bias": 1,
+          "isUncovered": false,
+          "outputSHA256": "96a685a0fffcd343b4a9d47a238354891fbb2ddb8dcdb1e923387c0491d06f41"
+        },
+        {
+          "temp": 77,
+          "bias": 1,
+          "isUncovered": true,
+          "outputSHA256": "edfb283e27bd57508f6272661bbee064b4e4eafbefc09dfc7a284816a7b9f403"
+        },
+        {
+          "temp": 77,
+          "bias": 1.5,
+          "isUncovered": false,
+          "outputSHA256": "570ddee68f78d3f997f878221a36fc14d88cf540995ebc8f11071d366b29b9fe"
+        },
+        {
+          "temp": 77,
+          "bias": 1.5,
+          "isUncovered": true,
+          "outputSHA256": "419f5d6313fd5d770b2896b303ed7b64d57dae9887cdf9fc104c78c7eb407fb7"
+        },
+        {
+          "temp": 77,
+          "bias": 3.5,
+          "isUncovered": false,
+          "outputSHA256": "f8044cb0ca6872435bda14077ea4b2fb3f5c00f88c551207a5a0f07dc0e5c090"
+        },
+        {
+          "temp": 77,
+          "bias": 3.5,
+          "isUncovered": true,
+          "outputSHA256": "c03b6fe3644928aab7895056a870ff0005b57c8e13e8b9cab727a28655c4de04"
+        },
+        {
+          "temp": 77,
+          "bias": 4,
+          "isUncovered": false,
+          "outputSHA256": "c966134ec09c358983054d154bc468983bfe741b07008d582f291ac3de88210f"
+        },
+        {
+          "temp": 77,
+          "bias": 4,
+          "isUncovered": true,
+          "outputSHA256": "989dfc1ac9db5c8a8a6ce44f05164b9edb8f1e8218f2cd4d2c308f8c9d6a93bc"
+        },
+        {
+          "temp": 298,
+          "bias": 0,
+          "isUncovered": false,
+          "outputSHA256": "be6251220b370fc5f227ea75232b0934ea37f41808b747605b78303e6a072c58"
+        },
+        {
+          "temp": 298,
+          "bias": 0,
+          "isUncovered": true,
+          "outputSHA256": "b81dc5966358f5e0e019cc85ad1b2b515be5253f527ddb407c6f8f1a26fdac66"
+        },
+        {
+          "temp": 298,
+          "bias": 0.5,
+          "isUncovered": false,
+          "outputSHA256": "6a330b8683f16f4fce2e98f2f81dddacefd1c879dbe4117a163766da2714ae78"
+        },
+        {
+          "temp": 298,
+          "bias": 0.5,
+          "isUncovered": true,
+          "outputSHA256": "7bb64c6cbf1a94c2e985f242b7c6ee349fa5a5a5deda5d015cb7c36914562bdf"
+        },
+        {
+          "temp": 298,
+          "bias": 1,
+          "isUncovered": false,
+          "outputSHA256": "7272f058a8d045535ed84f7f54a2e944b6cf8171fbaaf261bdfd404863ce123c"
+        },
+        {
+          "temp": 298,
+          "bias": 1,
+          "isUncovered": true,
+          "outputSHA256": "24784b67ba2e1779c5c9cc956973b1bcc6e06e9b6a9f60dda1df2b1321ab27aa"
+        },
+        {
+          "temp": 298,
+          "bias": 1.5,
+          "isUncovered": false,
+          "outputSHA256": "93990d0f9e4ad41877a0b3fa225abf53219c0f5567ca3158b905fbc7ec637e3e"
+        },
+        {
+          "temp": 298,
+          "bias": 1.5,
+          "isUncovered": true,
+          "outputSHA256": "5203a0185690e9eece031d2b39ee69de936fbd16431ec649b9f0d7f4e1bc5c94"
+        },
+        {
+          "temp": 298,
+          "bias": 3.5,
+          "isUncovered": false,
+          "outputSHA256": "33083ff15638c5df7f9e4378cdd83e8fef5b924aa114e08c2f586fb8a2424cec"
+        },
+        {
+          "temp": 298,
+          "bias": 3.5,
+          "isUncovered": true,
+          "outputSHA256": "e70549084656b54de1d1872f15771e19cae17cdf45723f7f0500f7242744bcc3"
+        },
+        {
+          "temp": 298,
+          "bias": 4,
+          "isUncovered": false,
+          "outputSHA256": "7919856f9497e5c554f5780f73a925bcc67baf9974dfe46b9746c3c2461d093e"
+        },
+        {
+          "temp": 298,
+          "bias": 4,
+          "isUncovered": true,
+          "outputSHA256": "c70a0bc0747a78a0437f528137ea4cf34a6e51ed35e062b94b1fe2e05574a870"
+        },
+        {
+          "temp": 300,
+          "bias": 0,
+          "isUncovered": false,
+          "outputSHA256": "47ee1999ff1c9c8ab4ad244facae6cc79046f3e97dd26b97b48c694e1a8e2147"
+        },
+        {
+          "temp": 300,
+          "bias": 0,
+          "isUncovered": true,
+          "outputSHA256": "678b9e71e89563919076efc7d25ef618775cc79ae47a1f16eb0d51795876663b"
+        },
+        {
+          "temp": 300,
+          "bias": 0.5,
+          "isUncovered": false,
+          "outputSHA256": "fb109447e5f2d06462346b72e059dcfbe806d458b74bc43dbb44686bbcd49788"
+        },
+        {
+          "temp": 300,
+          "bias": 0.5,
+          "isUncovered": true,
+          "outputSHA256": "1671cce8c6115f7353e2975964d5665b31555b91520b340b391cc76218ee0774"
+        },
+        {
+          "temp": 300,
+          "bias": 1,
+          "isUncovered": false,
+          "outputSHA256": "fed216a236b85531be4f8a23180e4a841d0e0f54a8cbd1843792471b862db36e"
+        },
+        {
+          "temp": 300,
+          "bias": 1,
+          "isUncovered": true,
+          "outputSHA256": "b416987fdb8bffcec9a2138eaab40e0bf9d57267893b22447115d064869725bd"
+        },
+        {
+          "temp": 300,
+          "bias": 1.5,
+          "isUncovered": false,
+          "outputSHA256": "e222505a253ef5b33a8dbb183cfcf9d588172ef8204c6b4d5515718c87ee8d87"
+        },
+        {
+          "temp": 300,
+          "bias": 1.5,
+          "isUncovered": true,
+          "outputSHA256": "35db977bcf571bfb710c2c84daf1d4a7e0a947dddf1a4bbcc92135eef4f8aeb7"
+        },
+        {
+          "temp": 300,
+          "bias": 3.5,
+          "isUncovered": false,
+          "outputSHA256": "4c730aaa3c5903ab0ff955c7eeddc4d2d7cda8b4f83c579f3b0d545739de7b47"
+        },
+        {
+          "temp": 300,
+          "bias": 3.5,
+          "isUncovered": true,
+          "outputSHA256": "f4d522ae3a22b2d9ca41a350cbe6141d3ec71ce44b4f2c42594570dd62c4633f"
+        },
+        {
+          "temp": 300,
+          "bias": 4,
+          "isUncovered": false,
+          "outputSHA256": "38950bc2857899816f0abd2ba0189b36ee3cb84c4a790808def6e4efb75a39b1"
+        },
+        {
+          "temp": 300,
+          "bias": 4,
+          "isUncovered": true,
+          "outputSHA256": "da8c82bbd9b0f8930e37b1f6a84272fbf46fe8a2b2cdb1dcec2bf7929e9e535f"
+        }
+      ]
+    }
+  ]
+}

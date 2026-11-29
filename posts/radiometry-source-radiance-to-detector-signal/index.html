@@ -31,6 +31,10 @@
 <meta name="twitter:image" content="https://brooks-photonics.com/assets/images/radiometry-source-to-detector-social.png"/>
 <meta name="twitter:image:alt" content="Radiometry for infrared detectors showing source radiance passing through optical throughput to detector power and measured signal"/>
 <!-- SOCIAL_PREVIEW_END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@300;800&amp;display=swap"/>
+
 <link href="https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo.png" rel="apple-touch-icon"/>
 <link href="https://brooks-photonics.com/assets/css/style.css" rel="stylesheet"/>
 <link href="https://brooks-photonics.com/assets/css/refinement.css" rel="stylesheet"/>
@@ -89,6 +93,23 @@ window.MathJax = {
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Radiometry for Infrared Detectors: From Source Radiance to Measured Signal",
+  "description": "A detector-centered guide to how blackbody radiance becomes measured signal through projected solid angle, field of view, etendue, f-number, spectral transmission, and off-axis geometry.",
+  "datePublished": "2026-08-30",
+  "dateModified": "2026-09-07",
+  "image": "https://brooks-photonics.com/assets/images/radiometry-source-to-detector-social.png",
+  "mainEntityOfPage": "https://brooks-photonics.com/posts/radiometry-source-radiance-to-detector-signal/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Brooks Photonics",
+    "url": "https://brooks-photonics.com/"
+  }
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -194,7 +215,7 @@ d\lambda
 
 <p>The terminology becomes much easier if each quantity is tied to the question it answers.</p>
 
-<table class="radiometry-table">
+<table class="radiometry-table" tabindex="0">
 <thead>
 <tr><th>Quantity</th><th>Typical symbol</th><th>Question</th><th>SI units</th></tr>
 </thead>
@@ -419,7 +440,7 @@ A_d L\Omega_{\mathrm p}.
 
 <p>They answer different questions:</p>
 
-<table class="radiometry-table">
+<table class="radiometry-table" tabindex="0">
 <thead>
 <tr><th>Quantity</th><th>Controls</th><th>Typical consequence</th></tr>
 </thead>
@@ -541,7 +562,7 @@ E' \propto \frac{L}{(f/\#)^2}
 
 <p>where \(\theta\) is the field/chief-ray angle used by the idealized geometry.</p>
 
-<table class="radiometry-table">
+<table class="radiometry-table" tabindex="0">
 <thead>
 <tr><th>Off-axis angle</th><th>\(\cos^4\theta\)</th><th>Ideal relative irradiance</th></tr>
 </thead>

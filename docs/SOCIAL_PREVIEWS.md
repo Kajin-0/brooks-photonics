@@ -41,3 +41,14 @@ https://brooks-photonics.com/posts/article-slug/?li=20260828-1
 The page still declares the clean canonical URL, so the query parameter is only for forcing a fresh social scrape. Increment the final number if the LinkedIn composer has already cached that exact share URL.
 
 The normal clean article URL should be used everywhere else.
+
+## Static discovery
+
+The committed article directory and sitemap are generated from the same article list. After editing `posts/posts.json` or an explicit article modification date, run:
+
+```bash
+python3 scripts/site_discovery.py --write
+python3 scripts/check_site.py
+```
+
+Commit `posts/index.html` and `sitemap.xml` with the article change. The directory requires no runtime fetch or JavaScript. CI detects missing entries and stale generation; the existing social synchronization workflow also regenerates these files. Keep the directory markers intact. Do not use synchronization commit dates as publication or scientific modification dates. Foundry synchronization owns application files only; edit its Utilities description on this website separately when the tool inventory changes.

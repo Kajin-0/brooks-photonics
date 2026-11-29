@@ -1,0 +1,77 @@
+[
+  {
+    "file": "index.html",
+    "production_before": {
+      "words": 362,
+      "sections": 7
+    },
+    "initial_pr": {
+      "words": 161,
+      "sections": 4
+    },
+    "final": {
+      "words": 140,
+      "sections": 4
+    }
+  },
+  {
+    "file": "services/index.html",
+    "production_before": {
+      "words": 390,
+      "sections": 7
+    },
+    "initial_pr": {
+      "words": 305,
+      "sections": 6
+    },
+    "final": {
+      "words": 306,
+      "sections": 6
+    }
+  },
+  {
+    "file": "about/index.html",
+    "production_before": {
+      "words": 190,
+      "sections": 5
+    },
+    "initial_pr": {
+      "words": 107,
+      "sections": 3
+    },
+    "final": {
+      "words": 107,
+      "sections": 3
+    }
+  },
+  {
+    "file": "utilities/index.html",
+    "production_before": {
+      "words": 166,
+      "sections": 3
+    },
+    "initial_pr": {
+      "words": 138,
+      "sections": 3
+    },
+    "final": {
+      "words": 132,
+      "sections": 3
+    }
+  },
+  {
+    "file": "contact/index.html",
+    "production_before": {
+      "words": 92,
+      "sections": 2
+    },
+    "initial_pr": {
+      "words": 85,
+      "sections": 2
+    },
+    "final": {
+      "words": 85,
+      "sections": 2
+    }
+  }
+]

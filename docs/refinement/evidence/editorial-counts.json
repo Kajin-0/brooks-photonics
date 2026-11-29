@@ -1,0 +1,57 @@
+[
+  {
+    "file": "index.html",
+    "before": {
+      "words": 362,
+      "sections": 7
+    },
+    "after": {
+      "words": 161,
+      "sections": 4
+    }
+  },
+  {
+    "file": "services/index.html",
+    "before": {
+      "words": 390,
+      "sections": 7
+    },
+    "after": {
+      "words": 305,
+      "sections": 6
+    }
+  },
+  {
+    "file": "about/index.html",
+    "before": {
+      "words": 190,
+      "sections": 5
+    },
+    "after": {
+      "words": 107,
+      "sections": 3
+    }
+  },
+  {
+    "file": "utilities/index.html",
+    "before": {
+      "words": 166,
+      "sections": 3
+    },
+    "after": {
+      "words": 138,
+      "sections": 3
+    }
+  },
+  {
+    "file": "contact/index.html",
+    "before": {
+      "words": 92,
+      "sections": 2
+    },
+    "after": {
+      "words": 85,
+      "sections": 2
+    }
+  }
+]

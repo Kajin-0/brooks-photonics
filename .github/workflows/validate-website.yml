@@ -1,0 +1,27 @@
+name: Validate static website
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check complete discovery, links, contact, and synchronization boundaries
+        run: python3 scripts/check_site.py
+      - name: Validate social metadata and preview integrity
+        run: python3 scripts/social_previews.py --check
+      - name: Build the exact GitHub Pages output
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify deployment inventory and scientific downloads
+        run: python3 scripts/verify_public_build.py _site
