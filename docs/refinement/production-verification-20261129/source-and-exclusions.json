@@ -1,0 +1,1208 @@
+{
+  "expected_merged_revision": "9d43176235948c0d47a7fd08312011023d6d43d1",
+  "verified_at": "2026-11-29T17:10:08.546412+00:00",
+  "url": "https://brooks-photonics.com/",
+  "public_files": [
+    {
+      "path": "404.html",
+      "url": "https://brooks-photonics.com/404.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "df71cadd23550445cfb8f73ab823973e0ee40cd17881a36dac4b54ccc3445800",
+      "bytes": 3121,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "CNAME",
+      "url": "https://brooks-photonics.com/CNAME",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "77179fe5a50b7ace4c35ec9c131644c027a5a70295932c945aa206d9fc4b6607",
+      "bytes": 20,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "about.html",
+      "url": "https://brooks-photonics.com/about.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e7060cfae91da174b9efdafa3aa84de1477f469b50886c877e9dbf57a5d6d4f2",
+      "bytes": 586,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "about/index.html",
+      "url": "https://brooks-photonics.com/about/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "63159e93a9ad61fb159d0ec6d05b0b9b0117e5568da6b685d42854f21a1b8bcd",
+      "bytes": 5808,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/class/infrared_class.ics",
+      "url": "https://brooks-photonics.com/assets/class/infrared_class.ics",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "7b5bf2926cfd3bf4ac1b8468e34fbac8afd10b0bf68461f17ad728df829f6ea6",
+      "bytes": 741,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/class/infrared_class_session1.ics",
+      "url": "https://brooks-photonics.com/assets/class/infrared_class_session1.ics",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "26e1a47f9ba57632a4db224379a52f4599d7b374ea6ca989a811f3383794683f",
+      "bytes": 457,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/class/infrared_class_session2.ics",
+      "url": "https://brooks-photonics.com/assets/class/infrared_class_session2.ics",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5779d1d85a8d9247905d2c34cb93c44f210ec3cec9e5c223dbf0750478be70a8",
+      "bytes": 457,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/case-study.css",
+      "url": "https://brooks-photonics.com/assets/css/case-study.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b1541906c58b190e0b20512aa4661ab59c4c5eb31d029e253f0377d2f9db9ce5",
+      "bytes": 8586,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/content-base.css",
+      "url": "https://brooks-photonics.com/assets/css/content-base.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "2c2f02c707c0dc288069476781b03042d7d0fcc4e98fe3202e5753fd42875958",
+      "bytes": 4587,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/content.css",
+      "url": "https://brooks-photonics.com/assets/css/content.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "008e2bffc8998ef6813b35c06453ba6edd74d6081a3870bf141e20acbea53265",
+      "bytes": 9539,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/crossover-article.css",
+      "url": "https://brooks-photonics.com/assets/css/crossover-article.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cc35469331a2feb09337f2b00a1c5b91d29b4e3b30349fb027463c4cac9355f2",
+      "bytes": 68,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/motion.css",
+      "url": "https://brooks-photonics.com/assets/css/motion.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "25b8340337f6686c04d55655a261d1017d0082469e1f88ef2090ae21c2cb10de",
+      "bytes": 6462,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/refinement.css",
+      "url": "https://brooks-photonics.com/assets/css/refinement.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "48fa134f6e4076ed7619e97e4252a00db1194d8d4590653e3b08fadcb494bc52",
+      "bytes": 8954,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/services.css",
+      "url": "https://brooks-photonics.com/assets/css/services.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "34ba7278488e09cea7a902a916ddfb986cf57856d971c895a79c1e1da7d8e479",
+      "bytes": 3186,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/css/style.css",
+      "url": "https://brooks-photonics.com/assets/css/style.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0731d6bff0de4b58dcf429b3bd0913cf48090090adcbe28bc9af3e44521d36e0",
+      "bytes": 25121,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/docs/BP_Services.pdf",
+      "url": "https://brooks-photonics.com/assets/docs/BP_Services.pdf",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f9ae60d7fb4f196c07106814dfd34f3056f67375f9444682d90d3cc2375aecec",
+      "bytes": 198741,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/docs/case-studies/Brooks_Photonics_Case_001.pdf",
+      "url": "https://brooks-photonics.com/assets/docs/case-studies/Brooks_Photonics_Case_001.pdf",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5c286af05ac4f67b283c6b7dcf35500059ca1c0ca62a8787b861a0b2aac5165e",
+      "bytes": 3738403,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf",
+      "url": "https://brooks-photonics.com/assets/docs/case-studies/Brooks_Photonics_Case_001_Technical.pdf",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5c8963fb4a45b5b6abffa1b1453ed2ca1054899383c7fc35cb4801ac5e964562",
+      "bytes": 6597917,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Brooks_Photonics_Logo.png",
+      "url": "https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "a10b432470183360331e9f4b176e660687e002f40eecbde3f12ea0223933abd2",
+      "bytes": 4236,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Brooks_Photonics_Logo_Footer_White_v3.png",
+      "url": "https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo_Footer_White_v3.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "4cdda1501d69db45d0f76fbb5bad819cfd6c0c1b19a9588d032a7cf22aafeb33",
+      "bytes": 1965,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Brooks_Photonics_Logo_White.svg",
+      "url": "https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo_White.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "310a7d21fa3a557889945b37b84ce687f4d1ee2e265a808f6a40b50b616dce7a",
+      "bytes": 174868,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Brooks_Photonics_Logo_Wht.png",
+      "url": "https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo_Wht.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "844d0160837e62adb6975aac2bbb79ddc48ac2a235a6b238930024e749243b17",
+      "bytes": 6800,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Brooks_Photonics_Logo_trans.png",
+      "url": "https://brooks-photonics.com/assets/images/Brooks_Photonics_Logo_trans.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "3695eccd9d916761013d2697e6ce60de0564370749c129b864550a97acef4e0a",
+      "bytes": 144062,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/Webinar.svg",
+      "url": "https://brooks-photonics.com/assets/images/Webinar.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b70a1cd46520c81569b08e4834dfe52e45fddab1b17cf8df00b3196c7b416ae1",
+      "bytes": 3805,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/carrier-lifetime-bandwidth-rise-time-social.png",
+      "url": "https://brooks-photonics.com/assets/images/carrier-lifetime-bandwidth-rise-time-social.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b2fd69896e81d545a748d53ca73f5d435349887e9dc8dd8b7b6f2c2c87acfbb0",
+      "bytes": 3510,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/carrier-lifetime-bandwidth-rise-time.svg",
+      "url": "https://brooks-photonics.com/assets/images/carrier-lifetime-bandwidth-rise-time.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cc191c28ae35033121650fdc82c0d6f54cfcff682ef8269ac072864297af7000",
+      "bytes": 2116,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/case-studies/case-001-cover.webp",
+      "url": "https://brooks-photonics.com/assets/images/case-studies/case-001-cover.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "050a1a8a3bfa988356ca85cafd46c0def9b2e858a6ea5c7c3bb68e285dd86fb0",
+      "bytes": 88238,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/case-studies/case-001-spatial.webp",
+      "url": "https://brooks-photonics.com/assets/images/case-studies/case-001-spatial.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b42ee8d0c9464ebf4e9e3e9c9bf54785c4918c0283ebc8f1616992486c524e60",
+      "bytes": 716514,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/case-studies/case-001-temporal.webp",
+      "url": "https://brooks-photonics.com/assets/images/case-studies/case-001-temporal.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "211eaf4f21c92ab31d54d0419a598ff00484da78197e9b22ea9f0fb96437d30a",
+      "bytes": 93632,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/infrared-webinar-2026-v2.png",
+      "url": "https://brooks-photonics.com/assets/images/infrared-webinar-2026-v2.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+      "bytes": 142389,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/infrared-webinar-2026-v4.png",
+      "url": "https://brooks-photonics.com/assets/images/infrared-webinar-2026-v4.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f97dfb6c888e88323c6f889278c6d12f9e0c3e8c2726947bc9684bd2701c29f0",
+      "bytes": 188216,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/infrared-webinar-2026-v5.png",
+      "url": "https://brooks-photonics.com/assets/images/infrared-webinar-2026-v5.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+      "bytes": 142389,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/infrared-webinar-2026.png",
+      "url": "https://brooks-photonics.com/assets/images/infrared-webinar-2026.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "bd5892c30e8e09b82be72c82c1fe916a078205275b13cc72e93b2da84a9c78e1",
+      "bytes": 142389,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/low-frequency-crossover.svg",
+      "url": "https://brooks-photonics.com/assets/images/low-frequency-crossover.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "6c8dec32c0ad641a54ee462b40dcae208028d43da903e835ab249aa2370257f2",
+      "bytes": 18857,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mct-noise-spectrum-social.png",
+      "url": "https://brooks-photonics.com/assets/images/mct-noise-spectrum-social.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "2e06a5d4a90cd56fa4d41e24e97b194b5f284998b446698914c572ed0b8b22d8",
+      "bytes": 125825,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mct-noise-spectrum.svg",
+      "url": "https://brooks-photonics.com/assets/images/mct-noise-spectrum.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "1e872158db60595977191e08efc754ee097bfc08f027e6b07ad85c0cf30531e1",
+      "bytes": 152394,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mct-noise-standalone-1f.svg",
+      "url": "https://brooks-photonics.com/assets/images/mct-noise-standalone-1f.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "55e23291a6ce8dd1281150cb81fb34ea270beb138129ff6ada366e26483a764f",
+      "bytes": 47557,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mct-noise-standalone-gr.svg",
+      "url": "https://brooks-photonics.com/assets/images/mct-noise-standalone-gr.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b583200a49d2055f320df072789e726176b6279410b9ce992e90646a4b8ac694",
+      "bytes": 47420,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mct-noise-standalone-johnson.svg",
+      "url": "https://brooks-photonics.com/assets/images/mct-noise-standalone-johnson.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ca4ce9b89e386a50ae404950d6e66896556cac9af41cb7a573b024c044ee844b",
+      "bytes": 46559,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mfli-front.jpg",
+      "url": "https://brooks-photonics.com/assets/images/mfli-front.jpg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ec23ec7d81c5c84cfb6b37470f0a571c4f293e73ed2062ec5705d29ba6d15469",
+      "bytes": 10389,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mfli-front.svg",
+      "url": "https://brooks-photonics.com/assets/images/mfli-front.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e5573a2b22449fd4fd161c80bfc80258da515f29581b6c0f2c3dbc730ea0d4c4",
+      "bytes": 363,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/mfli-front.webp",
+      "url": "https://brooks-photonics.com/assets/images/mfli-front.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "8482e0dc9fd281c967041b1a0af22d1cd232e72b0e2c156613522812310050d1",
+      "bytes": 158092,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/par124a-front.jpg",
+      "url": "https://brooks-photonics.com/assets/images/par124a-front.jpg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "a787ef7f1fa49f8f3e614df5a5ed0dee5357f5a3724c4779f6706b8929337985",
+      "bytes": 276339,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/par124a-front.svg",
+      "url": "https://brooks-photonics.com/assets/images/par124a-front.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cdf7d045784a061532ff0c047bb0bf2dbff41f042b5d6b9e41f9ba640c3a052a",
+      "bytes": 370,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/photodetector_trans.png",
+      "url": "https://brooks-photonics.com/assets/images/photodetector_trans.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "06a577e62143fae8cd2a57017034a4005ea113852d780b7b4a85b486afe267a4",
+      "bytes": 245964,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry-source-to-detector-social.png",
+      "url": "https://brooks-photonics.com/assets/images/radiometry-source-to-detector-social.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "8e745e1bc1d905f2e935ba6ec2b578b30ad1dc05d0d08f7215396204addbef71",
+      "bytes": 121406,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/lambertian-cosine-projection.svg",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/lambertian-cosine-projection.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "93a6d661bf8105d199ed5a9ccc8680a838b21a0d569c56b26bb7bb8d33d1c713",
+      "bytes": 4406,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/lambertian-cosine-projection.webp",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/lambertian-cosine-projection.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cac066c1ade7eb142dfac53dfcdb1ca63486d68e54d7382012411ea0925136db",
+      "bytes": 7958,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/radiance-to-detector-signal.svg",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/radiance-to-detector-signal.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "8866cc3ada8fcc625c26109132cf4bb0d0e5e6db882a5d7b07aa39ddf720a10c",
+      "bytes": 3927,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/radiance-to-detector-signal.webp",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/radiance-to-detector-signal.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5e198cd9488da790d2eac2ab9b9d62061655143981226b4524d463c7d9107811",
+      "bytes": 6012,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/three-collection-regimes.svg",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/three-collection-regimes.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d710953b0c65d40e7832650b307d38c615d4c554614e5495862f3384db37b384",
+      "bytes": 3922,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/three-collection-regimes.webp",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/three-collection-regimes.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d99ae7b357b7c317156721f58018385c3ec10f702c0fa84a24f77361648e7dd3",
+      "bytes": 5967,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/worked-example-500k.svg",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/worked-example-500k.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e5a9da6a9de12e3b4a7b5998b5e6934784313c303c9087da51bd8b5eae6cb754",
+      "bytes": 5860,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/radiometry/worked-example-500k.webp",
+      "url": "https://brooks-photonics.com/assets/images/radiometry/worked-example-500k.webp",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "fc697a675d850403ead70db8228b725e5fb8a95f1e006e1ae2a6b907dc43d9b1",
+      "bytes": 9192,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/social-default.png",
+      "url": "https://brooks-photonics.com/assets/images/social-default.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0bd76f3684b81bd69764291435ec5e28093c49de611beec06caac8fe8038c5fd",
+      "bytes": 114103,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/sr830-front.jpg",
+      "url": "https://brooks-photonics.com/assets/images/sr830-front.jpg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "dd5bf3a3c966101b0f339dbf8ffd87c26cc9a28a6e7826ef4d52d716f737f91e",
+      "bytes": 1041479,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/sr830-front.svg",
+      "url": "https://brooks-photonics.com/assets/images/sr830-front.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "3483485015e16958933ec1f8318dfb52a30f3bff0a72c0e17ec11ea13b7b1563",
+      "bytes": 373,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/todelete",
+      "url": "https://brooks-photonics.com/assets/images/todelete",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/two-frequency-noise-ratio-social.png",
+      "url": "https://brooks-photonics.com/assets/images/two-frequency-noise-ratio-social.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b1eab1a3e4564100ac00025ce50971dfcb86c7b61fb8de9dcfd5e9e10ec948c2",
+      "bytes": 67676,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "assets/images/two-frequency-noise-ratio.svg",
+      "url": "https://brooks-photonics.com/assets/images/two-frequency-noise-ratio.svg",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "4d3cfa0891262acabdf24b1a7a1c8ef6597ccae8e1110b66523e010aaa8601df",
+      "bytes": 6113,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "case-studies/wfc3-ir-ramp/index.html",
+      "url": "https://brooks-photonics.com/case-studies/wfc3-ir-ramp/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "eba3e95a7019a398fc1f61fe1b12888bdb304e4e92d38840e947b09d83c6a50c",
+      "bytes": 14674,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "case-study-wfc3-ir-ramp.html",
+      "url": "https://brooks-photonics.com/case-study-wfc3-ir-ramp.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c59a01c03e1b902b17d9ec8c3b51341f14a80fc0dce977608bbc0d4ecb87da8d",
+      "bytes": 709,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "class-confirmation.html",
+      "url": "https://brooks-photonics.com/class-confirmation.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e1c8c45b3750022a8f6ba4f2090afba2bfb16e46494a1916efa23dd214a47770",
+      "bytes": 663,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "class.html",
+      "url": "https://brooks-photonics.com/class.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c5242c94d0b8cdfa74990261b0738805509b72285510f6d6dfcafd41447d2191",
+      "bytes": 590,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "class/confirmation/index.html",
+      "url": "https://brooks-photonics.com/class/confirmation/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b2e1b6b7d227e8abf401eccbf5474f3f6f2aa956e40a21d488bdf802d9fe23e5",
+      "bytes": 4785,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "class/index.html",
+      "url": "https://brooks-photonics.com/class/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "992ebacca2bb674f04e3815b3aa3de04711ef9e0e9f15fc0dc49d70d04e949fb",
+      "bytes": 6291,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "contact.html",
+      "url": "https://brooks-photonics.com/contact.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "afa7fd66b8a17215713a15caf0e625b899fe380a4d9206f7761e5eb2fec51d83",
+      "bytes": 598,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "contact/index.html",
+      "url": "https://brooks-photonics.com/contact/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "70da63104c19cec4a0baeb95a55463e3b946d491c5b79ac790dc58026a5ce59a",
+      "bytes": 7113,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "favicon-16x16.png",
+      "url": "https://brooks-photonics.com/favicon-16x16.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "df4c630793401004bd1c9c4f4fa70263f50fe86d34d3e81302155220a06ca416",
+      "bytes": 859,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "favicon-32x32.png",
+      "url": "https://brooks-photonics.com/favicon-32x32.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "6460f104e81b28233a25bd835acb3a7c8bc55aae2ef3237d548624403360483b",
+      "bytes": 2415,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "favicon-96x96.png",
+      "url": "https://brooks-photonics.com/favicon-96x96.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "4c4d75485913b0a57dcd5f220a71d073fdc8ef6b854bc3dd844f075787d85fb1",
+      "bytes": 11606,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "favicon.ico",
+      "url": "https://brooks-photonics.com/favicon.ico",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "6a466a38cdb68982ab24e598de10aaf7e710316c72897877e3a3a0e1da6f4342",
+      "bytes": 7765,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "index.html",
+      "url": "https://brooks-photonics.com/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "859443cf5cb1a382d8a72bf53a0ff6a45335748ba01c8dcccb212c2c93dba8be",
+      "bytes": 8536,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "mct_webinar_toy_sim.pptx",
+      "url": "https://brooks-photonics.com/mct_webinar_toy_sim.pptx",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0459c0286701cb1e6a9aa4b91d0ca6daeb51ea8eb92d05c6f4ab692f2bc24145",
+      "bytes": 388202,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts.html",
+      "url": "https://brooks-photonics.com/posts.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e88697729a79caf349aa8bd32619cd5cd3f18c52582ee1d6d1d620503769b653",
+      "bytes": 586,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/carrier-lifetime-bandwidth-rise-time.html",
+      "url": "https://brooks-photonics.com/posts/carrier-lifetime-bandwidth-rise-time.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cc383673a8b9cedacb1497cd84b525c045bbe5474f00f7d980deae490082c140",
+      "bytes": 785,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/carrier-lifetime-bandwidth-rise-time/index.html",
+      "url": "https://brooks-photonics.com/posts/carrier-lifetime-bandwidth-rise-time/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "1e9e32d738a25c5db1b3567925a3cae6e65d3a50bf2100688cd477dfb3a1b548",
+      "bytes": 29760,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/how-to-read-photodetector-noise-spectrum.html",
+      "url": "https://brooks-photonics.com/posts/how-to-read-photodetector-noise-spectrum.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "56507125f58f4cab50b4bace945df60d790b9b604b14e4d0d5e8f58c2250d330",
+      "bytes": 792,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/how-to-read-photodetector-noise-spectrum/index.html",
+      "url": "https://brooks-photonics.com/posts/how-to-read-photodetector-noise-spectrum/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "7693592af35c087b046e5b561377507c254321b2c808844ad5e616bc54fbe682",
+      "bytes": 28551,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/index.html",
+      "url": "https://brooks-photonics.com/posts/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c0e42cce7da0f2f554d82292c396645ae882f0706958fe8830083f873e6e3ab9",
+      "bytes": 8199,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/lock-in-noise-enbw.html",
+      "url": "https://brooks-photonics.com/posts/lock-in-noise-enbw.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f3b200357a3fc25424d8e1b7e23437457807b16bee5ed59ed9a169ce1d497d1b",
+      "bytes": 721,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/lock-in-noise-enbw/index.html",
+      "url": "https://brooks-photonics.com/posts/lock-in-noise-enbw/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "537e039b42d4a5208a8b6a4398837a9cf51474f23c5f6fbe793f5db647f8fb3f",
+      "bytes": 28711,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/photoconductor-noise-ratio.html",
+      "url": "https://brooks-photonics.com/posts/photoconductor-noise-ratio.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "89612fde8e2e02d38490bfbf71bdb989afe452abce41e54ced6d42d7956e4218",
+      "bytes": 760,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/photoconductor-noise-ratio/index.html",
+      "url": "https://brooks-photonics.com/posts/photoconductor-noise-ratio/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0078234f9b13d2c351f2f58cde383d81e015e57b5926aaab68f92441637ce8df",
+      "bytes": 31148,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/posts.json",
+      "url": "https://brooks-photonics.com/posts/posts.json",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d5a6e199d9175eb9d86fe5ad4e37ddb2264a14ad9a22a74c5412fc512b2094f6",
+      "bytes": 3248,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/radiometry-source-radiance-to-detector-signal.html",
+      "url": "https://brooks-photonics.com/posts/radiometry-source-radiance-to-detector-signal.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "422dfdb2c03191bdad6402a5877d356cab4e790b879e98975b5a04e54b7d200b",
+      "bytes": 803,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "posts/radiometry-source-radiance-to-detector-signal/index.html",
+      "url": "https://brooks-photonics.com/posts/radiometry-source-radiance-to-detector-signal/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "32003b03b3247e73669a4c23e7f77926985250f0dbdcbeb51abb4aed5cc70884",
+      "bytes": 43035,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://brooks-photonics.com/robots.txt",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "34db597895a10b067d151ae26b9883cb77eef7993dd18b66ed700087c564eb9d",
+      "bytes": 74,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "services.html",
+      "url": "https://brooks-photonics.com/services.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "55b7e6d4c67c02e66d6570f1a70ed722d2c0578f492e348421868b3c56c193f7",
+      "bytes": 604,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "services/index.html",
+      "url": "https://brooks-photonics.com/services/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ab22ad91244ef21b12b0265adfadc29959ed7b1b16c26ce0190bd08f06f868e2",
+      "bytes": 10259,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://brooks-photonics.com/sitemap.xml",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d557889ca8bdadabc9cbc7ebaa43dc6983596ca69d5ca51b4f57c72b2343c838",
+      "bytes": 1434,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "thanks.html",
+      "url": "https://brooks-photonics.com/thanks.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "179aeb6bbbdf775518b60b81afe9902bcc4735f964fb671dbbb09ed801b51494",
+      "bytes": 609,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "thanks/index.html",
+      "url": "https://brooks-photonics.com/thanks/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "37fe09c2a8acc945307257878175bb57df7502f1025233f8ca4d6c1b04c9c67f",
+      "bytes": 4113,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities.html",
+      "url": "https://brooks-photonics.com/utilities.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f47a8b108579b1cec2cec0e104ac6cd2f988b19d09ad70322b841b562f32a99c",
+      "bytes": 610,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/index.html",
+      "url": "https://brooks-photonics.com/utilities/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "00101ec529c35f5b4cccaa26d3d568a932546921d355cbce5d73cefc142b60b3",
+      "bytes": 6637,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-B9H7PfEF.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-B9H7PfEF.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "eaa359090ead25588e8030203dc6602c6841af759b0b2f8530ac7db13f0ec727",
+      "bytes": 7096,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-BoK9qQU3.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-BoK9qQU3.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "9915ab94a12a2e0ac63caed88e7a8b1d2dbb26442ef2dcf1438e6e9ddb2fc24c",
+      "bytes": 2510,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-CFlD6IsL.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-CFlD6IsL.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "a3d267ea389d7f55929c5c14030a41a41b5c9f81b9312c0c15f87609301b42d3",
+      "bytes": 3200,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-D2XJ4w1f.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-D2XJ4w1f.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "7b602e235c046a5ba5f604ac4fc22c00010ff36ebc6c3cbf3084c13b743a757b",
+      "bytes": 6818,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-bmMHUkQr.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-bmMHUkQr.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "20bf3fa8d771fc33bce4d7b4aeb4ee99d76f85af8d6d03a08c63325d2e8221ba",
+      "bytes": 4563,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/controller-qV7DpZJq.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/controller-qV7DpZJq.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "9ea312adf5aa378b0c1af9ee65df12c89c25f93403cac2ae77b3c3b2b1c22607",
+      "bytes": 5622,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/main-BA6aLjLy.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/main-BA6aLjLy.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "93b8c3b8784b83a2217f3f405cefefa96ba6b02e15e649e740a1c53a85af3aa5",
+      "bytes": 601926,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/process-4qZ9l0-u.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/process-4qZ9l0-u.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "9c18ff4a3e441f55d0ed0d995975975c5c755813b5cd1779a4454e4eed8be4a0",
+      "bytes": 1832,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/process-CxUEz70t.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/process-CxUEz70t.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "183ae04afcba62c88f1bb71e2652433e34a078df6fd43ba1940503cf26dc7896",
+      "bytes": 5255,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-BQVfSCjZ.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-BQVfSCjZ.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "3cc93070bbc313f95a066897e7e2aab59df2b1f259833a2016ad0755a92bee64",
+      "bytes": 10669,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-C-gTmm5N.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-C-gTmm5N.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "304db4ba44cc5439f469f379984731457a6aef364a87e8f3b5848ce7b0e9b0aa",
+      "bytes": 13443,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-ChROO2UY.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-ChROO2UY.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f488d2bc21c937a9b01077b849cbe3354ae28130f7ef704b060ee0c9955e01e5",
+      "bytes": 9409,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-D5gYE_5o.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-D5gYE_5o.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "9f3a7d175b7d484831cae2d39f3b81cca11506b79ca7baa98d034db7048dcd77",
+      "bytes": 16292,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-D63tIg60.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-D63tIg60.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0495e71f586dfd3860842652ead455a983c25053c34d0b0c11439257fb90e0e2",
+      "bytes": 5535,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/assets/scene-eeeEf7HE.js",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/assets/scene-eeeEf7HE.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "67b1da21888d8e6687401ad21e02386b165841666b4e582e12f4a0ec4283d0fc",
+      "bytes": 10879,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/index.html",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "238726de0c703025744a3f90b4634fe2c98e9279ce4afabf0476535f03455d5d",
+      "bytes": 24276,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/mbe.css",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/mbe.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "1ab0847e4b6fa9d5f31f323fd78d3837bafb1c24c8835dd31dad8c0f6877cbc3",
+      "bytes": 6172,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/mbe.html",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/mbe.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e8b3a507bcbd06bbc181d75950cb1e1718a88fff3a78725ed9d526e6d0f4abc5",
+      "bytes": 435,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/lpe-reactor/styles.css",
+      "url": "https://brooks-photonics.com/utilities/lpe-reactor/styles.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "581babec61abc34d3cdd0cdc22abc19103bfc43119b4851e10f82e45a2e72fbc",
+      "bytes": 24836,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/accessibility.js",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/accessibility.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "857430d72198ee079213203b8f38d99d714836289449bb22ad3bf3799b0434f2",
+      "bytes": 968,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/assets/index-RaWInJ7U.css",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/assets/index-RaWInJ7U.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "50842189fbed157cbd8d951820f4b6e489854ff47bf214fae66a35463e71997a",
+      "bytes": 19965,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/assets/index-p8Ngi3oG.js",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/assets/index-p8Ngi3oG.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d7f12838f695d56ba1381dd7051f952979c3eb65465ffa56e1595f962e2b37a1",
+      "bytes": 250958,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/assets/physics.worker-4rB9ZqiI.js",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/assets/physics.worker-4rB9ZqiI.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0af57a876f392e7c3d3403d841b047138e41fe5b4070569b5b5cee225f901b69",
+      "bytes": 9957,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/index.html",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c164c4557412f50a4b7b17c78a6b9f5266dec7966546408646846e578547df8d",
+      "bytes": 1742,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/physics.worker.source.js",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/physics.worker.source.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0af57a876f392e7c3d3403d841b047138e41fe5b4070569b5b5cee225f901b69",
+      "bytes": 9957,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/test-measurement-sim/polish.css",
+      "url": "https://brooks-photonics.com/utilities/test-measurement-sim/polish.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "8e9abb42d634375ac3b159bb8f12211cd3e8bbc84c7244e76eaf5bb8bf87b72f",
+      "bytes": 12827,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/webinar-access.css",
+      "url": "https://brooks-photonics.com/utilities/webinar-access.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "7454b05b96f3db90bf83d4a465a07cec2f330379bfe8cf4243fe6084b2437919",
+      "bytes": 2414,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/worksheet/index.html",
+      "url": "https://brooks-photonics.com/utilities/worksheet/",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "18b3da1228c3d09f2ede617b103efb4e11688b9e7a927c3fb19133b0b36e29e3",
+      "bytes": 33872,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/worksheet/worksheet.css",
+      "url": "https://brooks-photonics.com/utilities/worksheet/worksheet.css",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cbb27d9a9d3db69cd10200134230657ad3043b33953ea774d417cc565ce51ad1",
+      "bytes": 9772,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    },
+    {
+      "path": "utilities/worksheet/worksheet.js",
+      "url": "https://brooks-photonics.com/utilities/worksheet/worksheet.js",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "fde8cfd19a3e3f202c4d085ad982b28989f2034e91d039e41d2f0f9c163c18c0",
+      "bytes": 4292,
+      "last_modified": "Sun, 29 Nov 2026 17:09:41 GMT"
+    }
+  ],
+  "exclusions": [
+    {
+      "path": "/AGENTS.md",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/_config.yml",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/docs/refinement/README.md",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/docs/refinement/evidence/final/home-1440.png",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/docs/refinement/evidence/lighthouse-full-reports.tar.gz",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/scripts/check_site.py",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/scripts/qa/package.json",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/scripts/qa/node_modules/playwright/package.json",
+      "status": 404,
+      "excluded": true
+    },
+    {
+      "path": "/.git/config",
+      "status": 404,
+      "excluded": true
+    }
+  ],
+  "errors": [],
+  "clean_url_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "matches_source": true
+    },
+    {
+      "path": "/utilities/",
+      "status": 200,
+      "matches_source": true
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "matches_source": true
+    },
+    {
+      "path": "/case-studies/wfc3-ir-ramp/",
+      "status": 200,
+      "matches_source": true
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "matches_source": true
+    }
+  ],
+  "pass": true
+}

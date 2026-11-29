@@ -1,0 +1,23 @@
+{
+  "merged_sha": "9d43176235948c0d47a7fd08312011023d6d43d1",
+  "production_url": "https://brooks-photonics.com/",
+  "verified_at": "2026-11-29T17:11:25.960244+00:00",
+  "deployment_run": "https://github.com/Kajin-0/brooks-photonics/actions/runs/46287978246",
+  "deployment_status": "success",
+  "public_files_matching_merged_source": 125,
+  "exclusion_probes_404": 9,
+  "live_desktop_mobile_captures": 12,
+  "live_document_overflows": 0,
+  "live_critical_axe_findings": 0,
+  "live_page_errors": 0,
+  "functional_smoke_checks_passed": 7,
+  "deterministic_worker_parity_cases": 36,
+  "rollback_sha": "dc1f01536deb2a791f780765ed8111e6c6b6e37c",
+  "source_preservation": "78 scientific assets remain byte-identical; case text/source-link revision has explicit provenance; five article bodies retained",
+  "limits": [
+    "Automated checks are not full WCAG conformance.",
+    "Numerical regression parity is not experimental model validation.",
+    "Contact POST was intercepted; downstream email delivery was not live-tested.",
+    "Historical publication dates remain source assertions."
+  ]
+}
