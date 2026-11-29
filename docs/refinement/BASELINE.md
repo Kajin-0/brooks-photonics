@@ -74,7 +74,7 @@ axe-core 4.11.0 WCAG 2 A/AA and 2.1 A/AA at 375 and 1440 px; all violations and 
 
 ## Performance baseline
 
-[Lighthouse run summaries, settings and metrics](evidence/lighthouse-before.json). Lighthouse 13.0.1, Chromium 156, headless Linux, mobile 360×640 DPR 1, simulated standard mobile throttling / 4× CPU slowdown, fresh storage; **three sequential cold runs per page on loopback with browser captures finished**. These are laboratory tests, not real-user metrics. No production score is inferred. External Google font requests remain live and introduce variation. Full LHRs were retained in the task QA directory; summaries include configuration, FCP, LCP, speed index, TBT and CLS for each run.
+[Lighthouse run summaries, settings and metrics](evidence/lighthouse-before.json). Lighthouse 13.0.1, Chromium 156, headless Linux, mobile 360×640 DPR 1, simulated standard mobile throttling / 4× CPU slowdown, fresh storage; **three sequential cold runs per page on loopback with browser captures finished**. These are laboratory tests, not real-user metrics. No production score is inferred. External Google font requests remain live and introduce variation. Full LHRs are also retained in the [before/after archive](evidence/lighthouse-full-reports.tar.gz); summaries include configuration, FCP, LCP, speed index, TBT and CLS for each run.
 
 | Page | Performance runs | Median | Accessibility runs |
 | --- | --- | ---: | --- |

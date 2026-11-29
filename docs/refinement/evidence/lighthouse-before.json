@@ -1128,5 +1128,5 @@
       }
     }
   ],
-  "conditions": "Lighthouse 13.0.1; Chromium 150; mobile simulated throttling; 360x640 DPR 1; CPU slowdown 4; cold storage; sequential 3 runs per page; local HTTP; headless Linux. Laboratory evidence, not field data."
+  "conditions": "Lighthouse 13.0.1; Chromium 156 (exact build in userAgent); mobile simulated throttling; 360x640 DPR 1; CPU slowdown 4; cold storage; sequential 3 runs per page; local HTTP; headless Linux. Laboratory evidence, not field data."
 }

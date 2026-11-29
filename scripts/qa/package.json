@@ -1,0 +1,10 @@
+{
+  "name": "brooks-photonics-qa",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "4.11.0",
+    "lighthouse": "13.0.1",
+    "playwright": "1.61.1"
+  }
+}

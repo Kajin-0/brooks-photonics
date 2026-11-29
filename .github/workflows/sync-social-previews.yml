@@ -8,6 +8,7 @@ on:
       - "posts/posts.json"
       - "posts/*/index.html"
       - "scripts/social_previews.py"
+      - "scripts/site_discovery.py"
       - "scripts/generate_social_default.py"
   workflow_dispatch:
 
@@ -38,6 +39,9 @@ jobs:
       - name: Sync social metadata from posts.json
         run: python scripts/social_previews.py --fix
 
+      - name: Generate complete static discovery
+        run: python scripts/site_discovery.py --write
+
       - name: Commit synchronized metadata if needed
         shell: bash
         run: |
@@ -48,6 +52,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posts/*/index.html assets/images/social-default.png assets/images/radiometry-source-to-detector-social.png
+          git add posts/index.html sitemap.xml posts/*/index.html assets/images/social-default.png assets/images/radiometry-source-to-detector-social.png
           git commit -m "Sync social preview metadata"
           git push
