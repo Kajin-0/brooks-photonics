@@ -121,7 +121,7 @@ function stress(){
   if(/[?~]/.test(traits))ambiguous++
   for(const word of traits.split(' '))prefs[word.replace(/^[?~]/,'')]=word.startsWith('?')?0:word.startsWith('~')?.5:1
   for(;;){
-   const r=advise(a)
+   const r=interview(a)
    if(!r.q){
     const id=r.opts[0]?.key||'none'
     if(!expected.split(' ').includes(id))fails.push([title,id,Object.keys(a).join(' ')])
@@ -259,10 +259,10 @@ function report(rows){
  console.log(result)
  return result
 }
-    const sample=simulate(advise);return {...report(sample),doubleCorrect:sample.filter(x=>x.ok&&x.errors.length===2).length}
+    const core=simulate(advise),sample=simulate(interview);return {coreQuestions:report(core).questions,same:core.every((x,i)=>x.id===sample[i].id),checks:sample.filter(x=>"photons" in x.a).length,...report(sample),doubleCorrect:sample.filter(x=>x.ok&&x.errors.length===2).length}
    })
    console.log('Live 1000',JSON.stringify(score))
-   assert(score.total===1000&&score.correct>=486&&score.doubleCorrect>=82&&score.questions<=6982&&score.wrong<=353&&score.unresolved<=161)
+   assert(score.total===1000&&score.correct>=486&&score.doubleCorrect>=82&&score.same&&score.coreQuestions<=6982&&score.questions===score.coreQuestions+score.checks&&score.checks<=78&&score.wrong<=353&&score.unresolved<=161)
   }
   for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
   await button('Review answers').click()
@@ -322,6 +322,28 @@ function report(rows){
   await button('Yes').click()
   assert.match(await page.locator('section a.source').first().innerText(),/Basler/)
   await fit()
+  await button('Start over').click()
+  for(const answer of ['No','No','Yes','No','No','No'])await button(answer).click()
+  assert.match(await page.locator('h1').innerText(),/single photons/i)
+  const links=page.locator('section a.source')
+  assert.equal(await links.count(),0)
+  for(const answer of ['Yes','Yes'])await button(answer).click()
+  assert.match(await links.first().innerText(),/SPCM-AQRH/)
+  for(const answer of ['Back','No','Yes'])await button(answer).click()
+  assert.match(await links.first().innerText(),/ID Qube/)
+  await fit()
+  await button('Start over').click()
+  for(const answer of ['No','No','Yes','No','No','No','No','Yes'])await button(answer).click()
+  assert.match(await links.first().innerText(),/VEML7700/)
+  assert.match(await links.nth(1).innerText(),/LT300/)
+  for(let i=0;i<5;i++){
+   await button('Keep going').click()
+   if(await button('Find by application').count())break
+   await button('No').click()
+  }
+  await button('Find by application').waitFor()
+  await button('Back').click()
+  await links.first().waitFor()
   await button('Start over').click()
   for(let n=0;n<16&&await button('Yes').count();n++)await button('Yes').click()
   await page.locator('section a.source').first().waitFor()
