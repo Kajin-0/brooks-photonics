@@ -36,7 +36,7 @@ def directory(posts):
     return '\n'.join(lines + [END])
 
 def sitemap(posts):
-    routes = ['/', '/about/', '/services/', '/case-studies/wfc3-ir-ramp/', '/class/', '/utilities/', '/utilities/test-measurement-sim/', '/utilities/worksheet/', '/utilities/lpe-reactor/', '/posts/', '/contact/']
+    routes = ['/', '/about/', '/services/', '/case-studies/wfc3-ir-ramp/', '/class/', '/utilities/', '/utilities/photon-genie/', '/utilities/test-measurement-sim/', '/utilities/worksheet/', '/utilities/lpe-reactor/', '/posts/', '/contact/']
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     # No inferred lastmod: commits from synchronization do not establish content dates.
     for route in routes: lines.append(f'  <url><loc>{SITE}{route}</loc></url>')
