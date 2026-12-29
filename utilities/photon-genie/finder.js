@@ -136,7 +136,7 @@ function guideScreen(){
   expression(opts.length?2:1)
   panel.classList.add('results')
   const title=cautious?'A close call':opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
-  const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':r.key==='gas'?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
+  const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':['gas','uvCamera'].includes(r.key)?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
   screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
   if(extra&&opts.length)act('Keep going',()=>change(()=>{state.more=true}))
   if(!state.deep)act(opts.length?'Try another approach':'Keep going',()=>change(()=>{

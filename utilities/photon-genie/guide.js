@@ -1,7 +1,7 @@
 // Application guide. A route selects the relevant tasks before ranking.
 // Each question describes a decision a person can make about their project.
 const prompts={
- picture:'Do you need a picture or video?',
+ picture:'Do you need an image or video of the scene?',
  night:'Does your sensor need to see at night?',
  heat:'Are you trying to see where things are hot or cold?',
  dark:'Could it be completely dark, with no light at all?',
@@ -25,8 +25,14 @@ const prompts={
  temperature:'Do you want to measure temperature?',
  air:'Is it the temperature of the air around you?',
  spot:'Is a single surface temperature enough?',
- light:'Are you measuring light or color?',
- uv:'Do you want to measure ultraviolet light from the sun or a lamp?',
+ light:'Are you measuring light, including ultraviolet (UV), brightness or color?',
+ uv:'Do you need to detect ultraviolet (UV) light itself?',
+ uvImage:'Do you need a UV image showing where the light falls?',
+ uvLamp:'Are you measuring a UV-C source, such as a germicidal lamp?',
+ uv254:'Is the lamp rated at 254 nm?',
+ uvIndex:'Do you want the UV Index, like the number in a weather forecast?',
+ uvRetry:'Are you checking UV exposure from sunlight or a lamp?',
+ ordinary:'Would an ordinary photo in visible light show what you need?',
  color:'Do you need to tell colors apart?',
  object:'Are you checking the color of an object rather than a light source?',
  airQuality:'Do you want to check air quality or detect a gas?',
@@ -76,6 +82,8 @@ product('lux','Extech LT300','https://www.flir.com/globalassets/imported-assets/
 product('ambient','Adafruit VEML7700',4162,true,'Logs brightness in lux or helps automate a lamp as daylight changes.','Needs a controller. A tinted cover changes the reading.')
 product('rgb','Adafruit TCS34725',1334,true,'Its built-in white light helps compare the colors of nearby objects.','Keep distance and lighting consistent. Glossy surfaces can reflect the lamp.')
 product('spectrum','Adafruit AS7341',4698,true,'Separates light into several color bands for comparing lamps or materials.','Needs controlled lighting and a controller. It does not provide a continuous spectrum.')
+product('uvCamera','Basler ace 2 X a2A2840-48umUV','https://www.baslerweb.com/en/shop/a2a2840-48umuv/',false,'Captures a UV image with a Sony IMX487 sensor over USB 3.0.','Needs UV-transmitting optics and suitable filters. Check the response at your wavelength.')
+product('uvc','Solarmeter Model 8.0-RP','https://www.solarmeter.com/wp-content/uploads/solarmeter-8.0-rp-01252023.pdf#page=2',false,'Measures UV-C irradiance near 254 nm with a remote probe.','Its response spans 246–262 nm. Check the lamp spectrum before choosing this meter.')
 product('uvi','Solarmeter Model 6.5','https://www.solarmeter.com/wp-content/uploads/Solarmeter-Model-6.5-UV-Index-01252023.pdf#page=2',false,'Displays the UV index directly for quick comparisons.','Use a different meter if you need power at a specific wavelength.')
 product('uv','Adafruit LTR390',4831,true,'Logs changes in ultraviolet and ambient light over time.','Needs code and calibration for quantitative UV readings.')
 product('mag','Adafruit LIS3MDL',4479,true,'Measures magnetic fields along three axes for compass projects.','Nearby steel and motors distort readings. Calibrate after installation.')
@@ -93,6 +101,24 @@ Object.assign(prompts,{
  sunlight:'Could bright sunlight shine directly on the sensor?',
  fine:'Do you need to tell apart very similar shades?',
 })
+// Imaging and wavelength are independent. A person may also mean a
+// screen showing one reading when they say they need a picture.
+function ultraviolet(a){
+ if(a.picture>=0){
+  if(!('uvImage' in a))return {q:'uvImage',hint:'Choose No if a single reading or a graph over time is enough.'}
+  if(a.uvImage>0)return recommend('UV imaging',a)
+  if(a.uvImage===0)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
+ }
+ if(!('uvLamp' in a))return {q:'uvLamp'}
+ if(a.uvLamp>0){
+  if(!('uv254' in a))return {q:'uv254',hint:'Check the wavelength on the lamp or its data sheet.'}
+  if(a.uv254<=0)return {task:'UV-C measurement',opts:[],note:'Match the meter to the wavelength listed for your source. I can’t confirm a suitable UV-C meter for this lamp.'}
+  return recommend('UV-C measurement',a)
+ }
+ if(!('uvIndex' in a))return {q:'uvIndex'}
+ if(a.uvIndex>0)return recommend('UV Index',a)
+ return {task:'UV light',required:['build'],extra:['readout']}
+}
 function route(a){
  const yes=k=>a[k]>0, no=k=>a[k]<0
  const ask=(...keys)=>keys.find(k=>k&&!(k in a))
@@ -100,12 +126,16 @@ function route(a){
  const choose=(name,requiredKeys,extraKeys=[])=>{task=name;required=requiredKeys;extra=extraKeys}
  let q=ask('picture')
  if(q)return {q}
+ if(yes('uv'))return ultraviolet(a)
  if(yes('picture')){
   q=ask('night','heat',no('night')&&no('heat')&&'leak',yes('leak')&&'methane')
   if(q)return {q}
   if(yes('leak')&&!yes('methane'))return {task:'Leak detection',note:'The material matters. A camera for methane may miss other gases. Identify the substance before choosing a detector.',opts:[]}
   if(yes('methane'))choose('Gas imaging',[])
   else if(yes('heat'))choose('Heat maps',['glass',!yes('glass')&&'build',!yes('glass')&&'phone'],['fixed','detail'])
+  else if(!('uv' in a))return {q:'uv',hint:'A regular camera can photograph a visible glow under a black light. Recording UV itself takes a different sensor.'}
+  else if(a.uv===0&&no('night')&&!('ordinary' in a))return {q:'ordinary'}
+  else if(a.uv===0&&no('night')&&!yes('ordinary'))return {task:'Imaging',opts:[],note:'I need to know what light reaches the camera. Choose Back to revisit UV, or try the technical questions.'}
   else choose('Cameras',[!no('night')&&'dark',!no('night')&&'allow',!no('night')&&'glass','detail','build'],[no('night')&&'fast','outside'])
  }else{
   for(const key of ['presence','temperature','light','airQuality','magnet','wireless','touch']){
@@ -124,8 +154,7 @@ function route(a){
     else choose('Surface temperature',['spot','glass',!yes('glass')&&'build'],yes('spot')?['manual']:['phone'])
    }else if(key==='light'){
     if(ask('uv',!yes('uv')&&'color'))return {q:ask('uv',!yes('uv')&&'color')}
-    if(yes('uv'))choose('UV light',['build'],['readout'])
-    else if(yes('color'))choose('Color',['object','build'],['fine'])
+    if(yes('color'))choose('Color',['object','build'],['fine'])
     else if(a.uv===0&&a.color===0)choose('Measuring light',['build'])
     else choose('Brightness',['build'],['readout','fixed'])
    }else if(key==='airQuality'){
@@ -209,7 +238,14 @@ function recommend(task,a){
    offer(yes('build')?'ambient':'lux',5);offer('spectrum',4);offer(yes('build')?'uv':'uvi',3);break
   case 'Brightness':offer('lux',5+2*v('readout'));offer('ambient',5+2*v('fixed'));break
   case 'Color':offer('rgb',5+2*v('object')-v('fine'));offer('spectrum',5-v('object')+2*v('fine'));break
-  case 'UV light':offer('uvi',5+v('readout'));offer('uv',5-v('readout'));break
+  case 'UV imaging':offer('uvCamera',5);break
+  case 'UV-C measurement':offer('uvc',5);break
+  case 'UV Index':offer('uvi',5);break
+  case 'UV light':
+   if(a.uvLamp===0)note='These suggestions assume a non-UV-C source. Check your source wavelength.'
+   offer('uv',5-v('readout'))
+   if(!no('uvIndex'))offer('uvi',5+v('readout'))
+   break
   case 'Indoor air':
    if(!yes('co2')&&!yes('particles')){note='These compare indoor air trends. They cannot identify an unknown gas.';offer('voc',4)}
    offer('air',4+4*v('particles')+v('readout'))
@@ -275,6 +311,7 @@ Object.assign(prompts,{
 // has no supported task or the user explicitly dismisses a suggestion.
 const rescue=[
  ['warmth',{picture:-1,presence:-1,temperature:1,air:-1}],
+ ['uvRetry',{picture:0,uv:1}],
  ['scene',{picture:1,night:1}],
  ['opening',{picture:-1,presence:1}],
  ['brightness',{picture:-1,presence:-1,temperature:-1,light:1,uv:-1,color:-1}],
