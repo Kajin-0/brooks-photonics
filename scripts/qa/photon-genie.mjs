@@ -254,7 +254,7 @@ function report(rows){
     const sample=simulate(advise);return {...report(sample),doubleCorrect:sample.filter(x=>x.ok&&x.errors.length===2).length}
    })
    console.log('Live 1000',JSON.stringify(score))
-   assert(score.total===1000&&score.correct>=430&&score.doubleCorrect>=50&&score.questions<=7000&&score.wrong<=405&&score.unresolved<=165)
+   assert(score.total===1000&&score.correct>=441&&score.doubleCorrect>=61&&score.questions<=6995&&score.wrong<=394&&score.unresolved<=165)
   }
   for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
   await button('Review answers').click()
