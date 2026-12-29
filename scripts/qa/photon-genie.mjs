@@ -262,7 +262,7 @@ function report(rows){
     const sample=simulate(advise);return {...report(sample),doubleCorrect:sample.filter(x=>x.ok&&x.errors.length===2).length}
    })
    console.log('Live 1000',JSON.stringify(score))
-   assert(score.total===1000&&score.correct>=475&&score.doubleCorrect>=75&&score.questions<=6988&&score.wrong<=360&&score.unresolved<=165)
+   assert(score.total===1000&&score.correct>=486&&score.doubleCorrect>=82&&score.questions<=6982&&score.wrong<=353&&score.unresolved<=161)
   }
   for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
   await button('Review answers').click()
@@ -314,6 +314,13 @@ function report(rows){
   await button('Don’t know').click()
   for(const answer of ['No','Yes','No','Yes','No','Yes'])await button(answer).click()
   assert.match(await page.locator('section a.source').first().innerText(),/TSOP38238/)
+  await fit()
+  await button('Start over').click()
+  for(const answer of ['No','Back','Yes','No','Back','Yes','Yes'])await button(answer).click()
+  assert.match(await page.locator('h1').innerText(),/pattern of UV/)
+  assert.equal(await page.locator('section a.source').count(),0)
+  await button('Yes').click()
+  assert.match(await page.locator('section a.source').first().innerText(),/Basler/)
   await fit()
   await button('Start over').click()
   for(let n=0;n<16&&await button('Yes').count();n++)await button('Yes').click()
