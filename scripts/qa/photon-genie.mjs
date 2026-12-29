@@ -167,6 +167,104 @@ return stress()
   assert.match(await page.locator('section a.source').innerText(),/LTR390/)
   await fit()
   await button('Start over').click()
+  if(width===360){
+   const score=await page.evaluate(()=>{
+const tasks=`Record daylight work|day|picture build detail
+Film fast machinery|speed|picture fast build
+Watch after hours|camera|picture night dark allow outside
+Make DIY IR video|noir|picture night dark allow build
+Locate heat loss with phone|phone|picture heat phone
+Inspect hot panels handheld|hand|picture heat
+Log a heat map continuously|array|picture heat fixed build
+Map reflected ultraviolet|uvCamera|picture uv uvImage
+Read sunlight UV index|uvi|light uv uvIndex
+Log UV intensity changes|uv|light uv build
+Check a labelled 254 nm source|uvc|light uv uvLamp uv254
+Compare light levels by hand|lux|light readout
+Automate lighting by brightness|ambient|light build fixed
+Sort items by color|rgb|light color object build
+Compare lamp color bands|spectrum|light color fine build
+Decode an optical remote|ir|light remote build
+Log air temperature|room|temperature air build
+Find hot surfaces by hand|thermo|temperature spot manual
+Automate surface readings|spot|temperature spot build
+Check whether door is open|open|presence door
+Wire a cabinet switch|contact|presence door build
+Count items through a slot|beam|presence cross gap build
+Track nearby objects|short|presence distance continuous close build
+Range across three meters|range|presence distance continuous build
+Measure wall separation|bosch|presence distance far manual
+Track objects beyond four meters|radar|presence distance continuous far build
+Trigger lights on motion|motion|presence
+Detect seated occupants|presence|presence still
+Log stationary presence DIY|stay radar|presence still build
+Monitor outdoor movement|outdoor|presence outside
+Monitor CO2 on a display|aranet air|airQuality co2 readout
+Wire a CO2 logger|co2|airQuality co2 build
+Track dust levels|air|airQuality particles
+Image escaping methane|gas|picture leak methane
+Measure compass heading|mag|magnet heading build
+Detect a magnetic marker|hall|magnet build
+Read contactless tags|nfc|wireless card
+Receive local broadcasts|sdr|wireless radio
+Read a handheld remote|ir|wireless remote
+Build a touch control|touch|touch build`.split('\n')
+const sites='school museum greenhouse warehouse farm studio workshop factory garage observatory laboratory library theater aquarium airport hotel stadium marina bakery office depot mill hangar campus makerspace'.split(' ')
+const roots='picture presence light temperature airQuality magnet wireless touch'.split(' ')
+function simulate(advise,clean=false){
+ let seed=9127
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const rows=[]
+ for(const line of tasks)for(const site of sites){
+  const [job,ids,list]=line.split('|'),yes=new Set(list.split(' '))
+  const truth=k=>yes.has(k)?1:-1
+  const prefs={surfaceCheck:-truth('air'),rangeCheck:truth('distance'),colorCheck:truth('color'),stillCheck:truth('still'),uvRetry:truth('uv'),warmCheck:truth('heat'),ordinary:truth('picture')}
+  const i=sites.indexOf(site),a={},errors=[],unsure=[]
+  const noise={}
+  for(const k of [...roots,...'night heat dark uv uvImage uvLamp fast door distance glass spot air remote color methane allow still build'.split(' ')]){
+   const n=random()
+   noise[k]=n<.07?0:n<.26?.5:1
+  }
+  // Misread the first two questions, confuse a display with a photo,
+  // miss the key signal or mistake a requirement for a preference.
+  const flips=i%5===0?[0,1]:i%5===1?[1,3]:i%5===2?[2]:[]
+  let r
+  for(let j=0;j<25;j++){
+   r=advise(a)
+   if(!r.q)break
+   const k=r.q
+   if(k in a)throw Error(k)
+   let v=prefs[k]??truth(k)
+   if(!clean&&flips.includes(j)){v=-v;errors.push(k)}
+   else if(!clean&&k in noise){v*=noise[k];if(Math.abs(v)<1)unsure.push(k)}
+   a[k]=v
+  }
+  if(r.q)throw Error('loop')
+  const id=r.opts[0]?.key
+  rows.push({job,site,a,errors,unsure,id,ok:ids.split(' ').includes(id)})
+ }
+ return rows
+}
+function report(rows){
+ const result={total:rows.length,correct:rows.filter(x=>x.ok).length,wrong:rows.filter(x=>x.id&&!x.ok).length,unresolved:rows.filter(x=>!x.id).length,questions:rows.reduce((n,x)=>n+Object.keys(x.a).length,0),multiple:rows.filter(x=>x.errors.length>=2).length}
+ console.log(result)
+ return result
+}
+
+    return report(simulate(advise))
+   })
+   console.log('Live 1000',JSON.stringify(score))
+   assert(score.total===1000&&score.correct>=366&&score.questions<=7006)
+  }
+  for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
+  await button('Review answers').click()
+  await fit()
+  for(const index of [0,1])await page.locator('#edits select').nth(index).selectOption({label:'No'})
+  await button('Apply changes').click()
+  assert.match(await page.locator('h1').innerText(),/movement/)
+  await button('Back').click()
+  assert.match(await page.locator('section a.source').innerText(),/Basler/)
+  await button('Start over').click()
   const overlaps=[[{"picture":1,"night":1,"uv":1,"uvImage":1},"uvCamera"],[{"picture":1,"night":1,"leak":1,"methane":1},"gas"],[{"light":1,"wireless":1,"remote":1},"ir"],[{"presence":1,"light":1,"uv":1},"uv"],[{"light":1,"uv":0,"color":-1,"uvRetry":0},"Measuring light"],[{"picture":1,"night":1,"dark":1,"allow":1,"fast":1,"build":1},"speed"],[{"picture":1,"uv":1,"uvImage":0,"uvLamp":1,"uv254":1},"uvc"]]
   for(const prefs of [{light:1,uv:1,uvLamp:1,uv254:.5},{light:1,uv:1,uvLamp:0},{picture:1,leak:1,methane:.5},{airQuality:1,methane:0,particles:0,co2:0},{temperature:1,air:0,surfaceCheck:0,spot:0}])overlaps.push([prefs,'withhold'])
   for(const [prefs,expected] of overlaps){
