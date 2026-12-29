@@ -251,10 +251,10 @@ function report(rows){
  console.log(result)
  return result
 }
-    return report(simulate(advise))
+    const sample=simulate(advise);return {...report(sample),doubleCorrect:sample.filter(x=>x.ok&&x.errors.length===2).length}
    })
    console.log('Live 1000',JSON.stringify(score))
-   assert(score.total===1000&&score.correct>=371&&score.questions<=7006)
+   assert(score.total===1000&&score.correct>=397&&score.doubleCorrect>=26&&score.questions<=7001&&score.wrong<=438)
   }
   for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
   await button('Review answers').click()
