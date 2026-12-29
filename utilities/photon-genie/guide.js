@@ -107,7 +107,8 @@ function ultraviolet(a){
  if(a.picture>=0){
   if(!('uvImage' in a))return {q:'uvImage',hint:'Choose No if a single reading or a graph over time is enough.'}
   if(a.uvImage>0)return recommend('UV imaging',a)
-  if(a.uvImage===0)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
+  if(a.uvImage===0&&!('uvLamp' in a))return {q:'uvLamp'}
+  if(a.uvImage===0&&a.uvLamp<=0)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
  }
  if(!('uvLamp' in a))return {q:'uvLamp'}
  if(a.uvLamp>0){
@@ -119,6 +120,40 @@ function ultraviolet(a){
  if(a.uvIndex>0)return recommend('UV Index',a)
  return {task:'UV light',required:['build'],extra:['readout']}
 }
+// Relative application probabilities. Each row links a candidate to its
+// primary question and optional supporting or opposing clues. A definite
+// match multiplies odds by exp(weight), tentative evidence uses half the log.
+const applications=[
+ ['picture',1.6,{heat:3,night:1}],
+ ['light',1.25,{color:4,remote:-3}],
+ ['presence',1.3,{distance:4,door:2,cross:3}],
+ ['temperature',1.2,{air:3,spot:2}],
+ ['airQuality',1.1,{co2:3,particles:2}],
+ ['magnet',1,{heading:4}],
+ ['wireless',.95,{remote:6,radio:4,card:4}],
+ ['touch',.9,{}],
+ ['uv',.6,{picture:.3,light:1}],
+ ['methane',.45,{picture:.6,airQuality:1,leak:3}]
+]
+function posterior(a){
+ const rows=applications.map(([key,prior,traits])=>{
+  const log=(key==='uv'||key==='methane'?10:4)*(a[key]||0)+
+   Object.entries(traits).reduce((sum,[q,w])=>sum+w*(a[q]||0),0)
+  return {key,mass:prior*Math.exp(log)}
+ })
+ const total=rows.reduce((n,r)=>n+r.mass,0)
+ return rows.map(r=>({key:r.key,p:r.mass/total})).sort((x,y)=>y.p-x.p)
+}
+function selectApplication(a){
+ const ranked=posterior(a)
+ const available=ranked.filter(r=>!['uv','methane'].includes(r.key))
+ const leader=ranked.find(r=>a[r.key]>0||r.key==='wireless'&&a.remote>0)
+ const next=available.find(r=>!(r.key in a))
+ if(!leader)return {q:next?.key}
+ // Resolve tentative leads when a competing application has similar support.
+ if(next&&!('uv' in a)&&a[leader.key]===.5&&leader.p<.55&&next.p>leader.p*.35&&!('night' in a))return {q:next.key}
+ return {key:leader.key}
+}
 function route(a){
  const yes=k=>a[k]>0, no=k=>a[k]<0
  const ask=(...keys)=>keys.find(k=>k&&!(k in a))
@@ -126,36 +161,52 @@ function route(a){
  const choose=(name,requiredKeys,extraKeys=[])=>{task=name;required=requiredKeys;extra=extraKeys}
  let q=ask('picture')
  if(q)return {q}
- if(yes('uv'))return ultraviolet(a)
- if(yes('picture')){
-  q=ask('night','heat',no('night')&&no('heat')&&'leak',yes('leak')&&'methane')
+ const pick=selectApplication(a)
+ if(pick.q)return pick
+ if(pick.key==='uv'){
+  const result=ultraviolet(a)
+  if(yes('presence')&&!result.q&&result.opts)result.note='These measure UV. Use a separate sensor to detect motion.'
+  return result
+ }
+ if(pick.key==='methane')return recommend('Gas imaging',a)
+ if(pick.key==='picture'){
+  if(!('uv' in a)&&!yes('heat'))return {q:'uv',hint:'Choose Yes to detect UV itself. An ordinary camera can photograph a visible glow under a black light.'}
+  if(!no('night')&&'night' in a&&!yes('heat')){
+   q=ask('uv','methane')
+   if(q)return {q}
+  }
+  q=ask('heat',!yes('heat')&&'night',no('night')&&no('heat')&&'leak',yes('leak')&&'methane')
   if(q)return {q}
   if(yes('leak')&&!yes('methane'))return {task:'Leak detection',note:'The material matters. A camera for methane may miss other gases. Identify the substance before choosing a detector.',opts:[]}
   if(yes('methane'))choose('Gas imaging',[])
   else if(yes('heat'))choose('Heat maps',['glass',!yes('glass')&&'build',!yes('glass')&&'phone'],['fixed','detail'])
-  else if(!('uv' in a))return {q:'uv',hint:'A regular camera can photograph a visible glow under a black light. Recording UV itself takes a different sensor.'}
-  else if(a.uv===0&&no('night')&&!('ordinary' in a))return {q:'ordinary'}
-  else if(a.uv===0&&no('night')&&!yes('ordinary'))return {task:'Imaging',opts:[],note:'I need to know what light reaches the camera. Choose Back to revisit UV, or try the technical questions.'}
-  else choose('Cameras',[!no('night')&&'dark',!no('night')&&'allow',!no('night')&&'glass','detail','build'],[no('night')&&'fast','outside'])
+  else if(a.uv===0&&!('ordinary' in a))return {q:'ordinary'}
+  else if(a.uv===0&&!yes('ordinary'))return {task:'Imaging',opts:[],note:'I need to know what light reaches the camera. Choose Back to revisit UV, or try the technical questions.'}
+  else choose('Cameras',[!no('night')&&'dark',!no('night')&&'allow',!no('night')&&'glass','detail','build'],['fast','outside'])
  }else{
-  for(const key of ['presence','temperature','light','airQuality','magnet','wireless','touch']){
-   if(!(key in a))return {q:key}
-   if(!yes(key))continue
+  const key=pick.key
+  if(key){
    if(key==='presence'){
     q=ask('distance',!yes('distance')&&'door',!yes('distance')&&!yes('door')&&'cross')
     if(q)return {q}
     if(yes('distance'))choose('Distance',['far',!yes('far')&&'close','continuous','build'],['sunlight',!yes('continuous')&&'manual'])
     else if(yes('door'))choose('Door state',['build'],['tag'])
     else if(yes('cross'))choose('Counting passes',['gap','build'],['sunlight','close'])
+    else if(!('uv' in a))return {q:'uv',hint:'Does the moving object also need a UV reading?'}
     else choose('Motion and presence',['still','outside','build'],yes('outside')?[]:['zone'])
    }else if(key==='temperature'){
     if(ask('air'))return {q:'air'}
     if(yes('air'))choose('Room temperature',['build'],['readout','particles'])
     else choose('Surface temperature',['spot','glass',!yes('glass')&&'build'],yes('spot')?['manual']:['phone'])
    }else if(key==='light'){
-    if(ask('uv',!yes('uv')&&'color'))return {q:ask('uv',!yes('uv')&&'color')}
+    q=ask('uv','remote','color')
+    if(q)return {q}
+    if(a.uv===0&&!yes('color')){
+     if(!('uvRetry' in a))return {q:'uvRetry',review:true,hint:'A visible brightness reading cannot measure UV exposure.'}
+     if(a.uvRetry!==0)return route({...a,uv:a.uvRetry})
+    }
     if(yes('color'))choose('Color',['object','build'],['fine'])
-    else if(a.uv===0&&a.color===0)choose('Measuring light',['build'])
+    else if(a.uv===0&&!yes('color'))choose('Measuring light',['build'])
     else choose('Brightness',['build'],['readout','fixed'])
    }else if(key==='airQuality'){
     if(ask('methane'))return {q:'methane'}
@@ -163,10 +214,10 @@ function route(a){
     else choose('Indoor air',['co2','particles','build'],['readout'])
    }else if(key==='magnet')choose('Magnetic sensing',['heading','build'],yes('heading')?[]:['door'])
    else if(key==='wireless'){
+    if(yes('remote'))return recommend('Wireless signals',a)
     if(ask('card',!yes('card')&&'remote',!yes('card')&&!yes('remote')&&'radio'))return {q:ask('card',!yes('card')&&'remote',!yes('card')&&!yes('remote')&&'radio')}
     if(yes('card')||yes('remote')||yes('radio'))choose('Wireless signals',['build'])
    }else choose('Touch sensing',['build'])
-   break
   }
  }
  if(!task)return {miss:true}
@@ -180,6 +231,11 @@ function recommend(task,a){
  switch(task){
   case 'Cameras':{
    const unlit=yes('dark')&&no('allow')
+   if(!unlit&&yes('fast')&&!no('night')){
+    offer('speed',10,'Check available light and exposure time for the moving subject.')
+    note='Fast motion needs short exposures. Confirm adequate lighting at night.'
+    break
+   }
    if(!unlit){
     offer('camera',5+v('night')+v('outside'),yes('glass')?'Place the camera outside the window.':'')
     if(!no('night'))offer('noir',3+3*v('night')-v('outside'),yes('outside')?'Add a weatherproof housing.':'')
@@ -234,6 +290,7 @@ function recommend(task,a){
    if(yes('far'))note='Check your maximum distance. A room measurement and continuous tracking need different equipment.'
    break
   case 'Measuring light':
+   if(a.uv===0&&!yes('color'))return {task,opts:[],note:'A brightness meter cannot tell you the UV level. Check whether you need visible light or UV before choosing.'}
    note='The choice depends on whether you want brightness, color or ultraviolet light.'
    offer(yes('build')?'ambient':'lux',5);offer('spectrum',4);offer(yes('build')?'uv':'uvi',3);break
   case 'Brightness':offer('lux',5+2*v('readout'));offer('ambient',5+2*v('fixed'));break
@@ -242,7 +299,8 @@ function recommend(task,a){
   case 'UV-C measurement':offer('uvc',5);break
   case 'UV Index':offer('uvi',5);break
   case 'UV light':
-   if(a.uvLamp===0)note='These suggestions assume a non-UV-C source. Check your source wavelength.'
+   if(yes('presence'))note='This measures UV. Use a separate sensor for motion.'
+   else if(a.uvLamp===0)note='These suggestions assume a non-UV-C source. Check your source wavelength.'
    offer('uv',5-v('readout'))
    if(!no('uvIndex'))offer('uvi',5+v('readout'))
    break
@@ -348,6 +406,8 @@ function advise(raw,more=false,deep=false){
   if(!('mountCheck' in a))return check('mountCheck','Ordinary glass blocks the heat signal these sensors use.')
   if(a.mountCheck>0)return advise({...a,glass:-1},more,false)
  }
+ if(task==='Cameras'&&!('fast' in a)&&!(a.dark>0&&a.allow<0)&&
+   (a.night<0||('dark' in a&&'allow' in a)))return {q:'fast'}
  if(task==='Cameras'&&a.dark>0&&a.allow<0&&a.heat<=0&&a.glass<=0){
   if(!('lightCheck' in a))return check('lightCheck','Without any light, a normal camera can’t show fine details.')
   if(a.lightCheck>0){a.detail=-1;a.heat=1}
