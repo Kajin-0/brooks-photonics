@@ -34,7 +34,7 @@ $('#help').onclick=()=>$('#about').showModal()
 for(const btn of document.querySelectorAll('.close'))btn.onclick=()=>btn.closest('dialog').close()
 $('#export').textContent='Catalog CSV';$('#export').href='Photon-Genie.csv'
 let state,undo=[]
-function start(technical=false){state={technical,clues:{},more:false,deep:false,checked:[],history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
+function start(technical=false){state={technical,clues:{},revisions:[],prior:{},more:false,deep:false,checked:[],history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
 $('#restart').onclick=()=>start(state.technical)
 modeButton.onclick=()=>change(()=>{state.technical=!state.technical})
 function change(fn){undo.push(structuredClone(state));fn();draw()}
@@ -138,7 +138,8 @@ function reviewAnswers(){
  act('Apply changes',()=>{
   if(Object.keys(draft).every(k=>draft[k]===state.clues[k]))return draw()
   change(()=>{
-   state.clues=replayClues(draft,state.deep)
+   recordRevisions(state.revisions,state.clues,draft)
+   state.clues=replayClues(draft,state.deep,state.revisions)
    state.more=false
   })
  })
@@ -146,7 +147,7 @@ function reviewAnswers(){
 }
 function guideScreen(){
  const {clues,more}=state
- const {q,task,opts,note,extra,review,hint:context,cautious}=advise(clues,more,state.deep)
+ const {q,task,opts,note,extra,review,hint:context,cautious}=advise(clues,more,state.deep,state.revisions)
  const n=Object.keys(clues).length
  if(q){
   expression(n%3===0?0:1)
@@ -155,7 +156,7 @@ function guideScreen(){
   const summary=goal&&n>1?goals[goal]+' · Use Review answers to change direction.':''
   const hint=context||(n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':summary)
   screen(review?'Let me check':'Question '+(n+1),prompts[q],(hint?'<p class="hint">'+hint+'</p>':'')+'<div class="choices"></div>')
-  answers.forEach((label,a)=>act(label,()=>change(()=>{clues[q]=scale[a];state.more=false}),$('.choices')))
+  answers.forEach((label,a)=>act(label,()=>change(()=>{recordRevisions(state.revisions,state.prior,{[q]:scale[a]});delete state.prior[q];clues[q]=scale[a];state.more=false}),$('.choices')))
  }else{
   expression(opts.length?2:1)
   panel.classList.add('results')
@@ -174,6 +175,14 @@ function guideScreen(){
 
  }
  if(n)act('Review answers',reviewAnswers)
- if(undo.length)act('Back',()=>{state=undo.pop();draw()})
+ if(undo.length)act('Back',()=>{
+  const last=state
+  state=undo.pop()
+  if(!state.technical&&state.deep===last.deep){
+   state.prior={...last.prior,...last.clues}
+   state.revisions=[...last.revisions]
+  }
+  draw()
+ })
 }
 start()
