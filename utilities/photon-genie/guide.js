@@ -1,6 +1,8 @@
 // Application guide. A route selects the relevant tasks before ranking.
 // Each question describes a decision a person can make about their project.
 const prompts={
+ command:'Should pressing a button on an infrared handset trigger your circuit?',
+ shut:'Would you like to know if something is still open after it stops moving?',
  picture:'Do you need an image or video of the scene?',
  night:'Does your sensor need to see at night?',
  heat:'Are you trying to see where things are hot or cold?',
@@ -168,6 +170,23 @@ function route(a){
  if(q)return {q}
  // A tentative identification cannot establish instrument compatibility.
  if(a.methane===.5)return {task:'Leak detection',opts:[],note:'Confirm the gas first. A camera selected for methane may miss other gases.'}
+ // Use the output the user recognizes when a broad term is unfamiliar.
+ if(a.picture>0&&a.heat===0&&a.uv<0){
+  if(!('warmCheck' in a))return {q:'warmCheck',review:true}
+  if(a.warmCheck!==0)a.heat=a.warmCheck
+ }
+ if(a.picture>0&&a.uv===0&&a.ordinary>0){
+  if(!('uvRetry' in a))return {q:'uvRetry',review:true}
+  if(a.uvRetry!==0)a.uv=a.uvRetry
+ }
+ if(a.light>0&&a.remote===0&&a.color<0&&a.uv<=0){
+  if(!('command' in a))return {q:'command',review:true}
+  if(a.command>0)return recommend('Wireless signals',{...a,remote:1})
+ }
+ if(a.presence>0&&a.door===0&&a.cross<0){
+  if(!('shut' in a))return {q:'shut',review:true}
+  if(a.shut>0)a.door=1
+ }
  const pick=selectApplication(a)
  if(pick.q)return pick
  if(pick.key==='uv'){
