@@ -129,7 +129,7 @@ function ultraviolet(a){
 }
 // Relative application probabilities. Each row links a candidate to its
 // primary question and optional supporting or opposing clues. A definite
-// match multiplies odds by exp(weight), tentative evidence uses half the log.
+// answer has full weight in the original score, tentative answers half.
 const applications=[
  ['picture',1.6,{heat:3,night:1}],
  ['light',1.25,{color:4,remote:-3}],
@@ -137,19 +137,56 @@ const applications=[
  ['temperature',1.2,{air:3,spot:2}],
  ['airQuality',1.1,{co2:3,particles:2}],
  ['magnet',1,{heading:4}],
- ['wireless',.95,{remote:6,radio:4,card:4}],
+ ['wireless',1.19,{remote:6,radio:4,card:4}],
  ['touch',.9,{}],
  ['uv',.6,{picture:.3,light:1}],
  ['methane',.45,{picture:.6,airQuality:1,leak:3}]
 ]
+// Marginalize over attentive and confused users. Each response may
+// disagree with the intended task, even when it was given firmly.
+// These priors are design assumptions, not measured population rates.
+const errorModes=[[.82,.045],[.18,.31]]
+function evidence(a,traits){
+ return errorModes.reduce((total,[prior,error])=>{
+  let likelihood=prior
+  for(const [key,expected] of Object.entries(traits)){
+   const answer=a[key]
+   if(!answer)continue
+   const reliability=(1-2*error)*Math.abs(answer)
+   likelihood*=(1+reliability*Math.sign(answer)*expected)/2
+  }
+  return total+likelihood
+ },0)
+}
+// Each task predicts noisy answers to the common intent questions.
+// Pool the original score (90%) with error-adjusted odds (10%).
 function posterior(a){
  const rows=applications.map(([key,prior,traits])=>{
-  const log=(key==='uv'||key==='methane'?10:4)*(a[key]||0)+
-   Object.entries(traits).reduce((sum,[q,w])=>sum+w*(a[q]||0),0)
-  return {key,mass:prior*Math.exp(log)}
+  // Log likelihood ratios relative to a negative answer, marginalized
+  // over an unknown error rate. Work in odds so unused traits cancel.
+  const features={...traits,[key]:key==='uv'||key==='methane'?10:4}
+  let mass=0
+  for(const [priorMode,error] of errorModes){
+   let log=0
+   for(const [q,w] of Object.entries(features)){
+    if(!a[q])continue
+    const p=error+(1-2*error)/(1+Math.exp(-w))
+    log+=a[q]*Math.log(p/(1-p))
+   }
+   mass+=priorMode*Math.exp(log)
+  }
+  return {key,mass:prior*Math.pow(mass,.1)*Math.exp(.9*Object.entries(features).reduce((sum,[q,w])=>sum+w*(a[q]||0),0))}
  })
  const total=rows.reduce((n,r)=>n+r.mass,0)
  return rows.map(r=>({key:r.key,p:r.mass/total})).sort((x,y)=>y.p-x.p)
+}
+// Compare a misread goal against equally likely subtypes of the goal.
+// Use equal prior odds for this local consistency check.
+function mismatch(a,goal,choices){
+ const absent=Object.fromEntries([goal,...choices].map(k=>[k,-1]))
+ const other=evidence(a,absent)
+ const matched=choices.reduce((v,k)=>v+evidence(a,{...absent,[goal]:1,[k]:1}),0)/choices.length
+ return other/(other+matched)
 }
 function selectApplication(a){
  const ranked=posterior(a)
@@ -423,6 +460,12 @@ function discover(raw,deep=false){
 }
 function advise(raw,more=false,deep=false){
  const {a,r}=discover(raw,deep)
+ if(r.miss&&!deep&&a.wireless>0&&a.card<0&&a.remote<0&&a.radio<0&&mismatch(a,'wireless',['card','remote','radio'])>.1){
+  if(!('rangeCheck' in a))return {q:'rangeCheck',review:true,hint:'A wireless device can also sense nearby objects.'}
+  if(a.rangeCheck>0)return advise({...a,wireless:-1,presence:1,distance:a.rangeCheck},more)
+  if(!('shut' in a))return {q:'shut',review:true}
+  if(a.shut>0)return advise({...a,wireless:-1,presence:1,distance:-1,door:1},more)
+ }
  if(r.miss&&!deep&&Object.values(a).some(v=>v<0)){
   for(const [key,alt] of [['light','uvRetry'],['temperature','warmth'],['presence','opening'],['wireless','signalCheck']]){
    if(a[key]!==0)continue
@@ -433,13 +476,20 @@ function advise(raw,more=false,deep=false){
  if(r.miss)return {task:'More clues needed',opts:[],retry:!deep,note:deep?'I’m still unsure. Try the technical finder or change a clue.':'I haven’t found a clear match yet. I can try a few everyday examples.'}
  if(r.q||r.opts)return r
  const {task,required,extra}=r
+ if(task==='Door state'&&a.shut>0&&a.build===0&&a.rangeCheck<0)return {task,opts:[],retry:true,note:'Would you prefer a complete alarm or a switch to wire into a project? Review your build preference.'}
  const check=(q,hint)=>({q,hint,review:true})
  // Clarifications replace the ambiguous interpretation for this turn.
  // Never multiply two answers about the same fact.
  if(task==='Surface temperature'&&a.picture<0&&a.spot<0){
   if(!('warmCheck' in a))return check('warmCheck','You can compare temperatures across a scene without a regular camera.')
   if(a.warmCheck>0)return advise({...a,picture:1,night:0,heat:1},more,false)
-  else if(a.warmCheck<0)return {task,opts:[],retry:true,note:'A spot reading and a heat map both seem unsuitable. Let’s try another way to describe the measurement.'}
+  else if(a.warmCheck<0&&mismatch(a,'temperature',['air','spot','warmCheck'])>.1){
+   if(!('rangeCheck' in a))return check('rangeCheck','A noncontact sensor can also measure distance.')
+   if(a.rangeCheck>0)return advise({...a,temperature:-1,presence:1,distance:a.rangeCheck},more)
+   if(!('shut' in a))return check('shut','A sensor can also track whether two surfaces are apart.')
+   if(a.shut>0)return advise({...a,temperature:-1,presence:1,distance:-1,door:1},more)
+  }
+  if(a.warmCheck<0)return {task,opts:[],retry:true,note:'A spot reading and a heat map both seem unsuitable. Let’s try another way to describe the measurement.'}
  }
  if((task==='Surface temperature'||task==='Heat maps')&&a.glass>0){
   if(!('mountCheck' in a))return check('mountCheck','Ordinary glass blocks the heat signal these sensors use.')
@@ -478,7 +528,11 @@ function advise(raw,more=false,deep=false){
  const {next,stability}=lookAhead(task,a,keys)
  const uncertain=Object.values(raw).filter(x=>x===0||x===.5).length
  const cutoff=uncertain>=2 ? .96 : .85
- if(next&&(more||stability<cutoff))return {q:next}
+ // Optional refinements can wait until Keep going when the leading
+ // choice fits and the remaining preferences can refine the shortlist.
+ const optional=(['fine','door'].includes(next)||(task==='Brightness'&&(next==='fixed'||next==='readout'&&a.build<0)))||(task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
+  (task==='Motion and presence'&&next==='zone'&&a.build>0)
+ if(next&&(more||(!optional&&stability<cutoff)))return {q:next}
  if(uncertain>=3&&result.opts.length>1&&result.opts[0].score-result.opts[1].score<=1)
   result.cautious=true
  return {...result,extra:!!next,stability}
@@ -495,3 +549,4 @@ function replayClues(values,deep=false){
  }
  return active
 }
+
