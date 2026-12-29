@@ -206,11 +206,6 @@ function selectApplication(a){
  const leader=ranked.find(r=>a[r.key]>0||r.key==='wireless'&&a.remote>0)
  const next=available.find(r=>!(r.key in a))
  if(!leader)return {q:next?.key}
- // Prefer concrete follow-ups over scanning unrelated categories.
- // Check the concrete distance requirement before comparing a tentative
- // presence goal with nearby alternatives.
- if(next&&a.distance<0&&leader.key==='presence'&&a.presence===.5&&!('temperature' in a)&&
-    !('uv' in a)&&!('night' in a)&&leader.p<.55&&next.p>leader.p*.35)return {q:next.key}
  return {key:leader.key}
 }
 function route(a){
@@ -243,6 +238,14 @@ function route(a){
  if(a.distance>0&&a.far<0&&a.continuous<0){
   if(!('shut' in a))return {q:'shut',review:true}
   if(a.shut>0){a.distance=-1;a.door=1}
+  if(a.shut<0&&a.presence===1){
+   if(!('cross' in a))return {q:'cross',review:true}
+   if(a.cross>0){a.distance=-1;a.door=-1}
+  }
+ }
+ if(a.presence===.5&&a.distance<0&&'cross' in a){
+  if(!('rangeCheck' in a))return {q:'rangeCheck',review:true}
+  if(a.rangeCheck>0)a.distance=a.rangeCheck
  }
  const pick=selectApplication(a)
  if(pick.q)return pick
@@ -338,7 +341,7 @@ function recommend(task,a){
    if(!unlit){
     offer('camera',5+v('night')+v('outside'),yes('glass')?'Place the camera outside the window.':'')
     if(!no('night'))offer('noir',3+3*v('night')-v('outside'),yes('outside')?'Add a weatherproof housing.':'')
-    if(no('night')){offer('day',6+v('detail'));offer('speed',3+5*v('fast'))}
+    if(no('night')){offer('day',6+v('detail'));offer('speed',3+7*v('fast'))}
    }
    if(!no('night')&&!yes('glass')&&(unlit||(!yes('detail')&&!no('heat')))){
     offer('phone',3+2*v('dark')-v('detail'),'For warm outlines only.')
@@ -588,13 +591,17 @@ function evaluate(raw,more=false,deep=false){
  const check=(q,hint)=>({q,hint,review:true})
  // Clarifications replace the ambiguous interpretation for this turn.
  // Never multiply two answers about the same fact.
- if(task==='Surface temperature'&&a.picture<0&&a.spot<0){
+ if(task==='Surface temperature'&&a.picture<=0&&a.spot<0){
   if(!('warmCheck' in a))return check('warmCheck','You can compare temperatures across a scene without a regular camera.')
   if(a.warmCheck>0)return evaluate({...a,picture:1,night:0,heat:1},more,false)
   else if(a.warmCheck<0&&mismatch(a,'temperature',['air','spot','warmCheck'])>.1){
    if(!('rangeCheck' in a))return check('rangeCheck','A noncontact sensor can also measure distance.')
    if(a.rangeCheck>0)return evaluate({...a,temperature:-1,presence:1,distance:a.rangeCheck},more)
    if(!('shut' in a))return check('shut','A sensor can also track whether two surfaces are apart.')
+   if(a.shut<0&&a.spot===-1){
+    if(!('cross' in a))return check('cross','Is the goal an alert rather than a temperature reading?')
+    if(a.cross>0)return evaluate({...a,temperature:-1,presence:1,distance:-1,door:-1},more)
+   }
    if(a.shut>0)return evaluate({...a,temperature:-1,presence:1,distance:-1,door:1},more)
   }
   if(a.warmCheck<0)return {task,opts:[],retry:true,note:'A spot reading and a heat map both seem unsuitable. Let’s try another way to describe the measurement.'}
@@ -639,7 +646,7 @@ function evaluate(raw,more=false,deep=false){
  const cutoff=uncertain>=2 ? .96 : .85
  // Optional refinements can wait until Keep going when the leading
  // choice fits and the remaining preferences can refine the shortlist.
- const optional=(task==='Cameras'&&a.night<0&&(a.fast<=0||a.fast===1)&&next==='build')||
+ const optional=(task==='Cameras'&&(a.night<0||a.dark<0||a.lightCheck>0)&&next==='build')||
   (task==='Motion and presence'&&a.outside>0&&next==='build')||
   (task==='Room temperature'&&next==='build')||
   (task==='Cameras'&&next==='detail'&&a.build<0&&a.night<0)||(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&Math.abs(a.fixed)>0))||
@@ -655,9 +662,49 @@ function evaluate(raw,more=false,deep=false){
 
 // Keep the retry transcript distinct so Review and Back can replay the
 // original path. Never count a corrected goal twice or start a third pass.
+// Check the requested output independently of the original terminology.
+// A confirmation keeps the existing shortlist and its compatibility checks.
+// A rejection enters the same bounded alternative-goal search as manual retry.
+Object.assign(prompts,{
+ mapGoal:'Do you want a picture that shows warmer and cooler areas?',
+ airGoal:'Do you need a reading of the air temperature?',
+ surfaceGoal:'Do you need the temperature at one spot on an object?',
+ countGoal:'Do you want to count objects as they pass a particular point?',
+ colorGoal:'Do you need to tell colors or shades apart?',
+ qualityGoal:'Do you need a reading of a gas or particles in the air?',
+ gasGoal:'Do you need to see where methane is escaping?',
+ fieldGoal:'Is the result a compass direction or a response to a magnet?',
+ receiverGoal:'Do you need to receive a transmission from a tag, remote or radio?',
+ touchGoal:'Should touching a surface trigger an action?',
+ uvMapGoal:'Do you want to see the pattern of UV across a surface?',
+ indexGoal:'Do you want a UV Index reading like the one in a weather report?',
+ lampGoal:'Are you checking the output of a UV-C lamp?'
+})
+const outputChecks={
+ ...Object.fromEntries(Object.entries(rechecks).map(([task,[key]])=>[task,key])),
+ 'Heat maps':'mapGoal','Room temperature':'airGoal','Surface temperature':'surfaceGoal',
+ 'Counting passes':'countGoal','Color':'colorGoal','Indoor air':'qualityGoal',
+ 'Gas imaging':'gasGoal','Magnetic sensing':'fieldGoal','Wireless signals':'receiverGoal',
+ 'Touch sensing':'touchGoal','UV imaging':'uvMapGoal','UV light':'exposureCheck',
+ 'UV measurement':'exposureCheck','UV Index':'indexGoal','UV-C measurement':'lampGoal'
+}
+const intentKeys=new Set('picture ordinary presence distance door cross still light uv uvImage uvLamp uvIndex color remote temperature air spot heat airQuality co2 particles methane magnet heading wireless card radio touch'.split(' '))
+function recordRevisions(history,before,after){
+ for(const key of Object.keys(after)){
+  if(intentKeys.has(key)&&before[key]*after[key]<0&&!history.includes(key))history.push(key)
+ }
+}
+function disputedGoal(a,revisions){
+ // Setup preferences never count as a change of sensing goal.
+ const checks=['ordinary','warmCheck','shut','rangeCheck','uvRetry','colorCheck','surfaceCheck','command','stillCheck']
+ const unclear=checks.filter(k=>a[k]===0).length
+ const goals=applications.filter(([key])=>key!=='uv'&&key!=='methane'&&a[key]>0)
+ return revisions.length>=2||unclear>=2||unclear===1&&(revisions.length>0||goals.length>1)
+}
 const retryPrefix='retry_'
 for(const [key,label] of Object.entries(prompts))prompts[retryPrefix+key]=label
-function advise(raw,more=false,deep=false){
+prompts.retry_exposureCheck='Do you need a single ultraviolet exposure reading instead of an image?'
+function advise(raw,more=false,deep=false,revisions=[]){
  if(deep)return evaluate(raw,more,deep)
  const first={},second={}
  for(const [k,v] of Object.entries(raw)){
@@ -679,24 +726,29 @@ function advise(raw,more=false,deep=false){
   first.presence>0&&first.door===0&&first.cross<0||
   first.light>0&&first.remote===0&&first.color<0||
   first.temperature>0&&first.air===0&&first.spot<=0
- if(!uncertain||!conflict)return evaluate(first,more)
+ if(!(uncertain&&conflict)&&!disputedGoal(first,revisions))return evaluate(first,more)
  // Evaluate the first shortlist without requesting more refinements. A
  // Keep going click here belongs to the recovered branch.
  const result=evaluate(first,false)
  if(!result.opts?.length)return more?evaluate(first,true):result
+ const confirmation=outputChecks[result.task]
+ if(confirmation){
+  if(!(confirmation in second))return {q:retryPrefix+confirmation,review:true,hint:'Before I suggest a sensor, let’s check what you need it to do.'}
+  if(second[confirmation]>0)return more?evaluate(first,true):result
+ }
  const setup=Object.fromEntries(Object.entries(first).filter(([k])=>['build','outside','glass','phone','night','dark','allow','detail'].includes(k)))
- const retry=retryGuide({...setup,...second},more,result.task)
+ const retry=retryGuide({...setup,...second},more,confirmation===rechecks[result.task]?.[0]?result.task:'')
  return retry.q?{...retry,q:retryPrefix+retry.q,review:true,hint:retry.hint||'Let’s verify the measurement before choosing a device.'}:retry
 }
 
 // Replay only reachable questions. Editing a broad goal must invalidate
 // stale answers from its abandoned branch. Retain shared setup preferences.
-function replayClues(values,deep=false){
+function replayClues(values,deep=false,revisions=[]){
  const active={}
  for(let i=0;i<=Object.keys(values).length;i++){
-  const step=advise(active,false,deep)
+  const step=advise(active,false,deep,revisions)
   const {q}=step.extra&&('uvIndex' in values||'retry_uvIndex' in values)
-   ?advise(active,true,deep):step
+   ?advise(active,true,deep,revisions):step
   if(!q||!(q in values)||q in active)break
   active[q]=values[q]
  }
