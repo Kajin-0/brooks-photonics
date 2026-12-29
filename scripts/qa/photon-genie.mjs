@@ -217,6 +217,7 @@ function simulate(advise,clean=false){
  const rows=[]
  for(const line of tasks)for(const site of sites){
   const [job,ids,list]=line.split('|'),yes=new Set(list.split(' '))
+  if(yes.has("door"))yes.add("shut");if(yes.has("remote"))yes.add("command")
   const truth=k=>yes.has(k)?1:-1
   const prefs={surfaceCheck:-truth('air'),rangeCheck:truth('distance'),colorCheck:truth('color'),stillCheck:truth('still'),uvRetry:truth('uv'),warmCheck:truth('heat'),ordinary:truth('picture')}
   const i=sites.indexOf(site),a={},errors=[],unsure=[]
@@ -250,11 +251,10 @@ function report(rows){
  console.log(result)
  return result
 }
-
     return report(simulate(advise))
    })
    console.log('Live 1000',JSON.stringify(score))
-   assert(score.total===1000&&score.correct>=366&&score.questions<=7006)
+   assert(score.total===1000&&score.correct>=371&&score.questions<=7006)
   }
   for(const answer of ['Yes','Yes','Yes'])await button(answer).click()
   await button('Review answers').click()
