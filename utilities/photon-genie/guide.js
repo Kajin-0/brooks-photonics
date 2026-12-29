@@ -108,12 +108,13 @@ function ultraviolet(a){
   if(!('uvImage' in a))return {q:'uvImage',hint:'Choose No if a single reading or a graph over time is enough.'}
   if(a.uvImage>0)return recommend('UV imaging',a)
   if(a.uvImage===0&&!('uvLamp' in a))return {q:'uvLamp'}
-  if(a.uvImage===0&&a.uvLamp<=0)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
+  if(a.uvImage===0&&a.uvLamp===-1)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
  }
  if(!('uvLamp' in a))return {q:'uvLamp'}
+ if(a.uvLamp===0||a.uvLamp===-.5)return {task:'UV source',opts:[],note:'Check the source label for UV-C or a wavelength in nm. A UV Index meter cannot establish the output of an unidentified lamp.'}
  if(a.uvLamp>0){
   if(!('uv254' in a))return {q:'uv254',hint:'Check the wavelength on the lamp or its data sheet.'}
-  if(a.uv254<=0)return {task:'UV-C measurement',opts:[],note:'Match the meter to the wavelength listed for your source. I can’t confirm a suitable UV-C meter for this lamp.'}
+  if(a.uv254!==1)return {task:'UV-C measurement',opts:[],note:'Match the meter to the wavelength listed for your source. I can’t confirm a suitable UV-C meter for this lamp.'}
   return recommend('UV-C measurement',a)
  }
  if(!('uvIndex' in a))return {q:'uvIndex'}
@@ -161,6 +162,8 @@ function route(a){
  const choose=(name,requiredKeys,extraKeys=[])=>{task=name;required=requiredKeys;extra=extraKeys}
  let q=ask('picture')
  if(q)return {q}
+ // A tentative identification cannot establish instrument compatibility.
+ if(a.methane===.5)return {task:'Leak detection',opts:[],note:'Confirm the gas first. A camera selected for methane may miss other gases.'}
  const pick=selectApplication(a)
  if(pick.q)return pick
  if(pick.key==='uv'){
@@ -211,6 +214,12 @@ function route(a){
    }else if(key==='airQuality'){
     if(ask('methane'))return {q:'methane'}
     if(yes('methane'))choose('Gas imaging',[])
+    else if(a.methane===0){
+     q=ask('particles','co2')
+     if(q)return {q}
+     if(!yes('particles')&&!yes('co2'))return {task:'Air quality',opts:[],note:'Identify the gas or pollutant first. A general air monitor cannot confirm an unknown gas.'}
+     choose('Indoor air',['build'],['readout'])
+    }
     else choose('Indoor air',['co2','particles','build'],['readout'])
    }else if(key==='magnet')choose('Magnetic sensing',['heading','build'],yes('heading')?[]:['door'])
    else if(key==='wireless'){
@@ -428,6 +437,8 @@ function advise(raw,more=false,deep=false){
   if(!(q in a))return check(q,'This could change which sensor I suggest.')
   if(a[q]!==0)return advise({...a,[key]:sign*Math.sign(a[q])},more,false)
  }
+ if(task==='Surface temperature'&&a.air===0&&a.surfaceCheck===0)
+  return {task,opts:[],note:'Decide whether you want the air temperature or the temperature of a surface. A spot thermometer reads the surface.'}
  const keys=[...new Set([...required,...extra])].filter(k=>!(k in a))
  const hard=required.find(k=>!(k in a)&&['glass','dark','allow','outside','continuous','far','gap','spot'].includes(k))
  if(hard)return {q:hard}
