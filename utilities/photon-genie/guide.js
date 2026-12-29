@@ -27,7 +27,7 @@ const prompts={
  temperature:'Do you want to measure temperature?',
  air:'Is it the temperature of the air around you?',
  spot:'Is a single surface temperature enough?',
- light:'Are you measuring light, including ultraviolet (UV), brightness or color?',
+ light:'Are you measuring light, including ultraviolet (UV), brightness, color or individual photons?',
  uv:'Do you need to detect ultraviolet (UV) light itself?',
  uvImage:'Do you need a UV image showing where the light falls?',
  uvLamp:'Are you measuring a UV-C source, such as a germicidal lamp?',
@@ -654,7 +654,7 @@ function evaluate(raw,more=false,deep=false){
   (task==='Brightness'&&(next==='fixed'||next==='readout'&&Math.abs(a.build)>0))||
   (task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
   (task==='Motion and presence'&&next==='zone'&&a.build>0)
- if(next&&(more||(!optional&&stability<cutoff)))return {q:next}
+ if(next&&(more||(!optional&&stability<cutoff)))return {q:next,task}
  if(uncertain>=3&&result.opts.length>1&&result.opts[0].score-result.opts[1].score<=1)
   result.cautious=true
  return {...result,extra:!!next,stability}
@@ -741,14 +741,62 @@ function advise(raw,more=false,deep=false,revisions=[]){
  return retry.q?{...retry,q:retryPrefix+retry.q,review:true,hint:retry.hint||'Let’s verify the measurement before choosing a device.'}:retry
 }
 
+// The application ranker identifies the general use. Before presenting a
+// lux meter, establish whether the output must resolve photon arrivals.
+Object.assign(prompts,{
+ photons:'Do you need to count single photons?',
+ pulses:'Do you need a separate pulse or timestamp for each detected photon?',
+ siliconBand:'Is the light between 400 and 1064 nm?',
+ telecomBand:'Is the wavelength above 1064 nm and up to 1700 nm?',
+ uvBand:'Is the wavelength from 230 nm up to, but below, 400 nm?'
+})
+const counters=[
+ {key:'spcm',name:'Excelitas SPCM-AQRH',url:'https://www.excelitas.com/product/spcm-aqrh',
+  why:'Counts individual detections from 400 to 1064 nm using a silicon avalanche photodiode.',
+  limit:'Use a pulse counter or time tagger. Check detection efficiency at your wavelength and allow for dead time.'},
+ {key:'idqube',name:'ID Quantique ID Qube NIR Free-Running',url:'https://www.idquantique.com/quantum-detection-systems/products/id-qube-nir-free-running/',
+  why:'Counts near-infrared photons from 900 to 1700 nm, including 1310 and 1550 nm.',
+  limit:'Check fiber coupling, dark counts and the tradeoff between dead time and afterpulsing.'},
+ {key:'pmt',name:'Hamamatsu H10682-210',url:'https://www.hamamatsu.com/eu/en/product/optical-sensors/pmt/pmt-module/photon-counting-head/H10682-210.html',
+  why:'Counts UV and visible photons from 230 to 700 nm with a photomultiplier head.',
+  limit:'Check transmission through your optics and sensitivity at the target wavelength. Protect the detector from excess light.'}
+].map(row=>({...row,professional:true}))
+function photonGuide(a){
+ const task='Single-photon counting'
+ const bands=['siliconBand','telecomBand','uvBand']
+ const hints=['This includes most visible light and common 850 nm sources.','Examples include 1310 and 1550 nm fiber signals.','This includes many ultraviolet sources.']
+ const choices=[]
+ for(const [i,key] of bands.entries()){
+  if(!(key in a))return {q:key,hint:hints[i]+' Choose Don’t know if you’re unsure.'}
+  if(a[key]>0)return {task,opts:[counters[i]],cautious:a[key]<1,note:'Check the source wavelength before choosing. These modules count detection events, not the number of photons arriving simultaneously.'}
+  if(a[key]!==-1)choices.push(counters[i])
+ }
+ return {task,opts:choices,cautious:true,note:choices.length?
+  'These are possibilities by wavelength. Check your source before choosing. A lux meter cannot count individual photons.':
+  'No confirmed match in these wavelength ranges. Try the technical finder for other detectors.'}
+}
+function interview(raw,more=false,deep=false,revisions=[]){
+ const {photons,pulses,siliconBand,telecomBand,uvBand,...general}=raw
+ const step=advise(general,more,deep,revisions)
+ if(step.task!=='Brightness')return step
+ if(photons===undefined)return {q:'photons',hint:'Choose Yes to detect individual arrivals of light, even from a very faint source. Choose No for everyday brightness in lux.'}
+ if(photons>0)return photonGuide(raw)
+ if(photons===0||photons===-.5){
+  if(pulses===undefined)return {q:'pulses',review:true,hint:'For example, a lab experiment might record when individual particles of light arrive.'}
+  if(pulses>0)return photonGuide(raw)
+  if(pulses===0)return {task:'Light measurement',opts:[],note:'A lux meter averages light. A photon counter records individual detections. Review your answers or try the technical finder.'}
+ }
+ return step
+}
+
 // Replay only reachable questions. Editing a broad goal must invalidate
 // stale answers from its abandoned branch. Retain shared setup preferences.
 function replayClues(values,deep=false,revisions=[]){
  const active={}
  for(let i=0;i<=Object.keys(values).length;i++){
-  const step=advise(active,false,deep,revisions)
-  const {q}=step.extra&&('uvIndex' in values||'retry_uvIndex' in values)
-   ?advise(active,true,deep,revisions):step
+  const step=interview(active,false,deep,revisions)
+  const {q}=step.extra&&!step.q
+   ?interview(active,true,deep,revisions):step
   if(!q||!(q in values)||q in active)break
   active[q]=values[q]
  }
