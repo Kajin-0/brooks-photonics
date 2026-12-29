@@ -34,7 +34,7 @@ const prompts={
  uv254:'Is the lamp rated at 254 nm?',
  uvIndex:'Do you want the UV Index, like the number in a weather forecast?',
  uvRetry:'Are you checking UV exposure from sunlight or a lamp?',
- ordinary:'Would an ordinary photo in visible light show what you need?',
+ ordinary:'Do you need to see an image of the scene, even if it uses invisible light?',
  color:'Do you need to tell colors apart?',
  object:'Are you checking the color of an object rather than a light source?',
  airQuality:'Do you want to check air quality or detect a gas?',
@@ -194,8 +194,11 @@ function selectApplication(a){
  const leader=ranked.find(r=>a[r.key]>0||r.key==='wireless'&&a.remote>0)
  const next=available.find(r=>!(r.key in a))
  if(!leader)return {q:next?.key}
- // Resolve tentative leads when a competing application has similar support.
- if(next&&!('uv' in a)&&a[leader.key]===.5&&leader.p<.55&&next.p>leader.p*.35&&!('night' in a))return {q:next.key}
+ // Prefer concrete follow-ups over scanning unrelated categories.
+ // Presence covers several different outputs. For a tentative match,
+ // compare nearby alternatives only through the temperature question.
+ if(next&&leader.key==='presence'&&a.presence===.5&&!('temperature' in a)&&
+    !('uv' in a)&&!('night' in a)&&leader.p<.55&&next.p>leader.p*.35)return {q:next.key}
  return {key:leader.key}
 }
 function route(a){
@@ -224,6 +227,11 @@ function route(a){
   if(!('shut' in a))return {q:'shut',review:true}
   if(a.shut>0)a.door=1
  }
+ // A short, non-tracking measurement may be an open/closed indication.
+ if(a.distance>0&&a.far<0&&a.continuous<0){
+  if(!('shut' in a))return {q:'shut',review:true}
+  if(a.shut>0){a.distance=-1;a.door=1}
+ }
  const pick=selectApplication(a)
  if(pick.q)return pick
  if(pick.key==='uv'){
@@ -243,9 +251,9 @@ function route(a){
   if(yes('leak')&&!yes('methane'))return {task:'Leak detection',note:'The material matters. A camera for methane may miss other gases. Identify the substance before choosing a detector.',opts:[]}
   if(yes('methane'))choose('Gas imaging',[])
   else if(yes('heat'))choose('Heat maps',['glass',!yes('glass')&&'build',!yes('glass')&&'phone'],['fixed','detail'])
-  else if(a.uv===0&&!('ordinary' in a))return {q:'ordinary'}
+  else if(a.uv===0&&!('ordinary' in a))return {q:'ordinary',hint:'I’ll check the type of light separately.'}
   else if(a.uv===0&&!yes('ordinary'))return {task:'Imaging',opts:[],note:'I need to know what light reaches the camera. Choose Back to revisit UV, or try the technical questions.'}
-  else choose('Cameras',[!no('night')&&'dark',!no('night')&&'allow',!no('night')&&'glass','detail','build'],['fast','outside'])
+  else choose('Cameras',[!no('night')&&'dark',!no('night')&&!no('dark')&&'allow',!no('night')&&'glass','detail','build'],['fast','outside'])
  }else{
   const key=pick.key
   if(key){
@@ -256,6 +264,8 @@ function route(a){
     else if(yes('door'))choose('Door state',['build'],['tag'])
     else if(yes('cross'))choose('Counting passes',['gap','build'],['sunlight','close'])
     else if(!('uv' in a))return {q:'uv',hint:'Does the moving object also need a UV reading?'}
+    else if([a.distance,a.door,a.uv].some(v=>Math.abs(v)<1)&&!('ordinary' in a))return {q:'ordinary',review:true,hint:'Do you need to see the scene, or just detect activity?'}
+    else if(yes('ordinary')){a.picture=1;a.presence=-1;return route(a)}
     else choose('Motion and presence',['still','outside','build'],yes('outside')?[]:['zone'])
    }else if(key==='temperature'){
     if(ask('air'))return {q:'air'}
@@ -496,7 +506,7 @@ function advise(raw,more=false,deep=false){
   if(a.mountCheck>0)return advise({...a,glass:-1},more,false)
  }
  if(task==='Cameras'&&!('fast' in a)&&!(a.dark>0&&a.allow<0)&&
-   (a.night<0||('dark' in a&&'allow' in a)))return {q:'fast'}
+   (a.night<0||('dark' in a&&(a.dark<0||'allow' in a))))return {q:'fast'}
  if(task==='Cameras'&&a.dark>0&&a.allow<0&&a.heat<=0&&a.glass<=0){
   if(!('lightCheck' in a))return check('lightCheck','Without any light, a normal camera can’t show fine details.')
   if(a.lightCheck>0){a.detail=-1;a.heat=1}
@@ -521,6 +531,7 @@ function advise(raw,more=false,deep=false){
  if(task==='Surface temperature'&&a.air===0&&a.surfaceCheck===0)
   return {task,opts:[],note:'Decide whether you want the air temperature or the temperature of a surface. A spot thermometer reads the surface.'}
  const keys=[...new Set([...required,...extra])].filter(k=>!(k in a))
+ if(task==='Heat maps'&&a.glass<0&&a.phone<0&&!('fixed' in a))return {q:'fixed'}
  const hard=required.find(k=>!(k in a)&&['glass','dark','allow','outside','continuous','far','gap','spot'].includes(k))
  if(hard)return {q:hard}
  const result=recommend(task,a)
@@ -530,7 +541,10 @@ function advise(raw,more=false,deep=false){
  const cutoff=uncertain>=2 ? .96 : .85
  // Optional refinements can wait until Keep going when the leading
  // choice fits and the remaining preferences can refine the shortlist.
- const optional=(['fine','door'].includes(next)||(task==='Brightness'&&(next==='fixed'||next==='readout'&&a.build<0)))||(task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
+ const optional=(task==='Heat maps'&&a.phone<0&&a.fixed<0&&next==='build')||
+  (next==='sunlight'&&task==='Distance')||['fine','door'].includes(next)||
+  (task==='Brightness'&&(next==='fixed'||next==='readout'&&a.build<0))||
+  (task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
   (task==='Motion and presence'&&next==='zone'&&a.build>0)
  if(next&&(more||(!optional&&stability<cutoff)))return {q:next}
  if(uncertain>=3&&result.opts.length>1&&result.opts[0].score-result.opts[1].score<=1)
