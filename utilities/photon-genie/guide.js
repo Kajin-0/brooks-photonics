@@ -110,6 +110,11 @@ function ultraviolet(a){
   if(!('uvImage' in a))return {q:'uvImage',hint:'Choose No if a single reading or a graph over time is enough.'}
   if(a.uvImage>0)return recommend('UV imaging',a)
   if(a.uvImage===0&&!('uvLamp' in a))return {q:'uvLamp'}
+  // Separate a map from a scalar reading when "UV image" was unclear.
+  if(a.uvImage===0&&a.uvLamp===-1){
+   if(!('ordinary' in a))return {q:'ordinary',review:true,hint:'Think about the output. Would a single number miss where the UV falls?'}
+   if(a.ordinary<0)return ultraviolet({...a,uvImage:-1})
+  }
   if(a.uvImage===0&&a.uvLamp===-1)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
  }
  if(!('uvLamp' in a))return {q:'uvLamp',hint:'I’m looking for a UV reading. If you meant a different measurement, review your answers.'}
@@ -202,9 +207,9 @@ function selectApplication(a){
  const next=available.find(r=>!(r.key in a))
  if(!leader)return {q:next?.key}
  // Prefer concrete follow-ups over scanning unrelated categories.
- // Presence covers several different outputs. For a tentative match,
- // compare nearby alternatives only through the temperature question.
- if(next&&leader.key==='presence'&&a.presence===.5&&!('temperature' in a)&&
+ // Check the concrete distance requirement before comparing a tentative
+ // presence goal with nearby alternatives.
+ if(next&&a.distance<0&&leader.key==='presence'&&a.presence===.5&&!('temperature' in a)&&
     !('uv' in a)&&!('night' in a)&&leader.p<.55&&next.p>leader.p*.35)return {q:next.key}
  return {key:leader.key}
 }
@@ -260,7 +265,7 @@ function route(a){
   else if(yes('heat'))choose('Heat maps',['glass',!yes('glass')&&'build',!yes('glass')&&'phone'],['fixed','detail'])
   else if(a.uv===0&&!('ordinary' in a))return {q:'ordinary',hint:'I’ll check the type of light separately.'}
   else if(a.uv===0&&!yes('ordinary'))return {task:'Imaging',opts:[],note:'I need to know what light reaches the camera. Choose Back to revisit UV, or try the technical questions.'}
-  else choose('Cameras',[!no('night')&&'dark',!no('night')&&!no('dark')&&'allow',!no('night')&&'glass','detail','build'],['fast','outside'])
+  else choose('Cameras',[!no('night')&&'dark',!no('night')&&!no('dark')&&'allow',!no('night')&&(!no('heat')||yes('dark')&&!yes('allow'))&&'glass','detail','build'],['fast','outside'])
  }else{
   const key=pick.key
   if(key){
@@ -279,13 +284,15 @@ function route(a){
     else if(!('uv' in a))return {q:'uv',hint:'Does the moving object also need a UV reading?'}
     else if([a.distance,a.door,a.uv].some(v=>Math.abs(v)<1)&&!('ordinary' in a))return {q:'ordinary',review:true,hint:'Do you need to see the scene, or just detect activity?'}
     else if(yes('ordinary')){a.picture=1;a.presence=-1;return route(a)}
+    else if(a.distance<0&&!('rangeCheck' in a))return {q:'rangeCheck',review:true,hint:'You mentioned movement but haven’t identified the kind of alert. Let’s check if you need a measurement.'}
+    else if(yes('rangeCheck')){a.distance=a.rangeCheck;return route(a)}
     else choose('Motion and presence',['still','outside','build'],yes('outside')?[]:['zone'])
    }else if(key==='temperature'){
     if(ask('air'))return {q:'air'}
     if(yes('air'))choose('Room temperature',['build'],['readout','particles'])
     else choose('Surface temperature',['spot','glass',!yes('glass')&&'build'],yes('spot')?['manual']:['phone'])
    }else if(key==='light'){
-    q=ask('uv','remote','color')
+    q=ask('uv','color',!yes('color')&&'remote')
     if(q)return {q}
     if(a.uv===0&&!yes('color')){
      if(!('uvRetry' in a))return {q:'uvRetry',review:true,hint:'A visible brightness reading cannot measure UV exposure.'}
@@ -340,6 +347,7 @@ function recommend(task,a){
    if(unlit)note=yes('detail')?'Fine markings need reflected light. These alternatives show only heat patterns.':'With no light, these options show heat patterns. They need a temperature difference.'
    if(!no('night')&&!yes('dark')&&no('allow'))note='These cameras need enough existing light. Disable built-in lighting if it is not permitted.'
    if(!unlit&&yes('dark')&&a.allow===0)note='For fine detail in complete darkness, plan for an infrared light. A heat image alone won’t show markings.'
+   if(!no('night')&&!('glass' in a))note+=' If filming through glass, keep the infrared light outside to avoid glare.'
    if(yes('glass'))note=unlit?'Ordinary glass blocks thermal imaging. Move the sensor outside or add light outside the window.':'Keep infrared lights outside the window to avoid glare. Thermal cameras see the glass surface.'
    break
   }
@@ -352,7 +360,7 @@ function recommend(task,a){
    }else{
     offer('hand',5-3*v('phone')-v('fixed'))
     if(a.phone!==-1)offer('phone',5+3*v('phone')+v('detail')-v('fixed'))
-    offer('array',4+3*v('fixed')-v('detail'))
+    offer('array',4+6*v('fixed')-v('detail'))
    }
    break
   case 'Room temperature':offer('room',5);offer('aranet',4+v('readout'));offer('air',3+3*v('particles'));break
@@ -481,7 +489,75 @@ function discover(raw,deep=false){
  }
  return {a,r:{miss:true}}
 }
+// A rejected suggestion calls for a check of the disputed output first.
+// These checks are phrased in terms of the result, not the sensor technology.
+Object.assign(prompts,{
+ exposureCheck:'Is it ultraviolet exposure or a UV image that you need to measure?',
+ contactCheck:'If the door stayed open for an hour, would you want the sensor to report “open” the entire time?',
+ lengthCheck:'Do you want the answer in units of length, like feet or centimeters?',
+ sceneCheck:'Would you need to see where things are in an image or video?',
+ activityCheck:'Would you want an alert when a person or object moves or stays nearby?',
+ levelCheck:'Do you want to know how bright the light is?',
+ eventOutput:'Is the goal to detect an action, an object nearby, or a signal from another device?',
+ objectOutput:'Are you sensing where something is, whether it moves, or whether it is open?',
+ deviceOutput:'Do you want to read a tag, a remote control, or a radio transmission?',
+ environmentOutput:'Are you checking temperature, air quality, or a gas?',
+ lightOutput:'Do you want a reading of brightness, color, or ultraviolet light?'
+})
+const rechecks={
+ 'Door state':['contactCheck',{presence:1,distance:-1,door:1}],
+ 'Distance':['lengthCheck',{presence:1,distance:1}],
+ 'Motion and presence':['activityCheck',{presence:1,distance:-1,door:-1,cross:-1}],
+ 'Cameras':['sceneCheck',{picture:1}],
+ 'Brightness':['levelCheck',{light:1,uv:-1,color:-1,remote:-1}]
+}
+function retryGuide(raw,more,previous){
+ const ask=q=>({q,review:true,hint:'Let’s check the result you need.'})
+ const check=previous.startsWith('UV ')?['exposureCheck',{picture:0,uv:1}]:rechecks[previous]
+ // Build the effective answers again on every turn. A correction supersedes
+ // the old interpretation. Unknown does not exclude a candidate.
+ const a={picture:-1,...raw}
+ const follow=goal=>advise({...a,...goal},more,false)
+ if(check){
+  const [q,goal]=check
+  if(!(q in raw))return ask(q)
+  if(raw[q]>0)return follow(goal)
+  if(raw[q]<0){
+   if(q==='exposureCheck')a.uv=-1
+   if(q==='contactCheck')a.door=-1
+   if(q==='lengthCheck')a.distance=-1
+  }
+ }
+ if(!('eventOutput' in raw))return ask('eventOutput')
+ if(raw.eventOutput>0){
+  if(!('objectOutput' in raw))return ask('objectOutput')
+  if(raw.objectOutput>0)return follow({presence:1})
+  if(!('deviceOutput' in raw))return ask('deviceOutput')
+  if(raw.deviceOutput>0)return follow({wireless:1})
+  if(!('touch' in raw))return ask('touch')
+  if(raw.touch>0)return follow({touch:1})
+  if(raw.objectOutput<0)a.presence=-1
+  if(raw.deviceOutput<0)a.wireless=-1
+  if(!('magnet' in raw))return ask('magnet')
+  if(raw.magnet>0)return follow({magnet:1})
+ }else if(raw.eventOutput<0){
+  if(!('ordinary' in raw))return ask('ordinary')
+  if(raw.ordinary>0)return follow({picture:1})
+  if(!('environmentOutput' in raw))return ask('environmentOutput')
+  if(raw.environmentOutput>0){
+   if(!('temperature' in raw))return ask('temperature')
+   if(raw.temperature>0)return follow({temperature:1})
+   if(raw.temperature<0)return follow({airQuality:1})
+  }
+  if(!('lightOutput' in raw))return ask('lightOutput')
+  if(raw.lightOutput>0)return follow({light:1})
+ }
+ // No definite split: let the ordinary guide ask the remaining goals.
+ if(!('picture' in raw)&&!(raw.ordinary<0))delete a.picture
+ return advise(a,more,false)
+}
 function advise(raw,more=false,deep=false){
+ if(typeof deep==='string')return retryGuide(raw,more,deep)
  const {a,r}=discover(raw,deep)
  if(more&&r.task==='UV light'&&r.extra&&!('uvIndex' in a))return {q:'uvIndex'}
  if(r.miss&&!deep&&a.wireless>0&&a.card<0&&a.remote<0&&a.radio<0&&mismatch(a,'wireless',['card','remote','radio'])>.1){
@@ -490,12 +566,11 @@ function advise(raw,more=false,deep=false){
   if(!('shut' in a))return {q:'shut',review:true}
   if(a.shut>0)return advise({...a,wireless:-1,presence:1,distance:-1,door:1},more)
  }
- if(r.miss&&!deep&&Object.values(a).some(v=>v<0)){
-  for(const [key,alt] of [['light','uvRetry'],['temperature','warmth'],['presence','opening'],['wireless','signalCheck']]){
-   if(a[key]!==0)continue
-   if(!(alt in a))return {q:alt,review:true}
-   if(a[alt]>0)return advise({...a,...rescue.find(([name])=>name===alt)[1]},more)
-  }
+ // Keep the UV safety check automatic. Other unconfirmed goals can
+ // be revisited through the existing second pass when no task matches.
+ if(r.miss&&!deep&&a.light===0&&Object.values(a).some(v=>v<0)){
+  if(!('uvRetry' in a))return {q:'uvRetry',review:true}
+  if(a.uvRetry>0)return advise({...a,picture:0,uv:1},more)
  }
  if(r.miss)return {task:'More clues needed',opts:[],retry:!deep,note:deep?'I’m still unsure. Try the technical finder or change a clue.':'I haven’t found a clear match yet. I can try a few everyday examples.'}
  if(r.q||r.opts)return r
@@ -526,7 +601,7 @@ function advise(raw,more=false,deep=false){
   if(a.lightCheck>0){a.detail=-1;a.heat=1}
   if(a.lightCheck<0){
    if(!('motionOnly' in a))return check('motionOnly','You can detect movement in darkness without making a picture.')
-   if(a.motionOnly>0)return advise({...a,picture:-1,presence:1,distance:-1,door:-1,cross:-1},more,false)
+   if(a.motionOnly>0)return advise({...a,ordinary:-1,picture:-1,presence:1,distance:-1,door:-1,cross:-1},more,false)
    return {task,opts:[],retry:true,note:'These cameras need light or a heat pattern. Change the lighting or reconsider what you need to see.'}
   }
  }
@@ -555,7 +630,7 @@ function advise(raw,more=false,deep=false){
  const cutoff=uncertain>=2 ? .96 : .85
  // Optional refinements can wait until Keep going when the leading
  // choice fits and the remaining preferences can refine the shortlist.
- const optional=(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&a.fixed<0))||
+ const optional=(task==='Cameras'&&next==='detail'&&a.build<0&&a.night<0)||(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&Math.abs(a.fixed)>0))||
   ['sunlight','fine','door'].includes(next)||
   (task==='Brightness'&&(next==='fixed'||next==='readout'&&Math.abs(a.build)>0))||
   (task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
