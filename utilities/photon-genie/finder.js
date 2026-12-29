@@ -178,7 +178,8 @@ function guideScreen(){
  if(undo.length)act('Back',()=>{
   const last=state
   state=undo.pop()
-  if(!state.technical&&state.deep===last.deep){
+  if(!state.technical&&state.deep===last.deep&&
+     Object.keys(state.clues).every(k=>state.clues[k]===last.clues[k])){
    state.prior={...last.prior,...last.clues}
    state.revisions=[...last.revisions]
   }
