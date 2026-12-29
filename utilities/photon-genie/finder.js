@@ -164,7 +164,7 @@ function guideScreen(){
   screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
   if(extra&&opts.length)act('Keep going',()=>change(()=>{state.more=true}))
   if(!state.deep)act(opts.length?'Try another approach':'Keep going',()=>change(()=>{
-   state.deep=true
+   state.deep=opts.length?task:true
    state.more=false
    // Retain practical constraints but let the new task replace a mistaken branch.
    const retain=['build','outside','glass','phone','night','dark','allow','detail']
