@@ -123,19 +123,43 @@ function draw(){
  }
  if(undo.length)act('Back',()=>{state=undo.pop();draw()})
 }
+function reviewAnswers(){
+ const draft={...state.clues}
+ screen('Review answers','What should I change?','<p>Change any answers below. I’ll keep the ones that still apply.</p><div id="edits"></div>')
+ for(const [key,v] of Object.entries(draft)){
+  const label=document.createElement('label')
+  label.textContent=prompts[key]
+  const field=document.createElement('select')
+  answers.forEach((name,i)=>field.add(new Option(name,i,false,scale[i]===v)))
+  field.onchange=()=>{draft[key]=scale[Number(field.value)]}
+  label.append(field)
+  $('#edits').append(label)
+ }
+ act('Apply changes',()=>{
+  if(Object.keys(draft).every(k=>draft[k]===state.clues[k]))return draw()
+  change(()=>{
+   state.clues=replayClues(draft,state.deep)
+   state.more=false
+  })
+ })
+ act('Cancel',draw)
+}
 function guideScreen(){
  const {clues,more}=state
  const {q,task,opts,note,extra,review,hint:context,cautious}=advise(clues,more,state.deep)
  const n=Object.keys(clues).length
  if(q){
   expression(n%3===0?0:1)
-  const hint=context||(n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':'')
+  const goal=Object.keys(clues).find(k=>clues[k]>0&&['picture','presence','temperature','light','airQuality','wireless','magnet','touch'].includes(k))
+  const goals={picture:'Imaging',presence:'Motion or distance',light:'Light measurement',temperature:'Temperature',airQuality:'Air or gas',wireless:'Wireless signals',magnet:'Magnetic sensing',touch:'Touch sensing'}
+  const summary=goal&&n>1?goals[goal]+' · Use Review answers to change direction.':''
+  const hint=context||(n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':summary)
   screen(review?'Let me check':'Question '+(n+1),prompts[q],(hint?'<p class="hint">'+hint+'</p>':'')+'<div class="choices"></div>')
   answers.forEach((label,a)=>act(label,()=>change(()=>{clues[q]=scale[a];state.more=false}),$('.choices')))
  }else{
   expression(opts.length?2:1)
   panel.classList.add('results')
-  const title=cautious?'A close call':opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
+  const title=cautious?'Let’s check the fit':opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
   const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':['gas','uvCamera'].includes(r.key)?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
   screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
   if(extra&&opts.length)act('Keep going',()=>change(()=>{state.more=true}))
@@ -149,6 +173,7 @@ function guideScreen(){
   if(!opts.length||state.deep&&!extra)act('Try technical questions',()=>change(()=>{state.technical=true}))
 
  }
+ if(n)act('Review answers',reviewAnswers)
  if(undo.length)act('Back',()=>{state=undo.pop();draw()})
 }
 start()
