@@ -1,0 +1,24 @@
+name: Verify guide recovery
+on:
+  push:
+    branches: [qa/genie-error-ci]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/check_site.py --integrity && python3 scripts/site_discovery.py --check && python3 scripts/social_previews.py --check
+      - run: npm ci --prefix scripts/qa --ignore-scripts
+      - run: scripts/qa/node_modules/.bin/playwright install chromium
+      - run: |
+          python3 -m http.server 8784 --bind 127.0.0.1 &
+          node scripts/qa/photon-genie.mjs http://127.0.0.1:8784
