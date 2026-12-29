@@ -119,6 +119,13 @@ function ultraviolet(a){
   if(a.uv254!==1)return {task:'UV-C measurement',opts:[],note:'Match the meter to the wavelength listed for your source. I can’t confirm a suitable UV-C meter for this lamp.'}
   return recommend('UV-C measurement',a)
  }
+ // Check a common invisible-light alternative only after ruling out
+ // UV imaging and UV-C. Keep both scalar UV options on the shortlist.
+ if(a.picture>0&&a.uvImage<0&&a.uv===1&&!('uvIndex' in a)){
+  if(!('command' in a))return {q:'command',review:true,hint:'A handheld remote typically uses infrared, a different signal from UV.'}
+  if(a.command>0)return recommend('Wireless signals',{...a,remote:1})
+  return {...recommend('UV light',a),extra:true,cautious:true,note:'For a single reading, choose UV intensity or the weather-style UV Index. Neither produces an image. Choose Keep going to narrow the options.'}
+ }
  if(!('uvIndex' in a))return {q:'uvIndex'}
  if(a.uvIndex>0)return recommend('UV Index',a)
  if(a.picture>0&&a.uvImage<0){
@@ -261,7 +268,13 @@ function route(a){
     q=ask('distance',!yes('distance')&&'door',!yes('distance')&&!yes('door')&&'cross')
     if(q)return {q}
     if(yes('distance'))choose('Distance',['far',!yes('far')&&'close','continuous','build'],['sunlight',!yes('continuous')&&'manual'])
-    else if(yes('door'))choose('Door state',['build'],['tag'])
+    else if(yes('door')){
+     if(a.picture===0&&!('shut' in a)){
+      if(!('warmCheck' in a))return {q:'warmCheck',review:true,hint:'Checking for heat loss around a door needs a different sensor from checking whether it is open.'}
+      if(yes('warmCheck')){a.heat=a.warmCheck;a.picture=1;a.presence=-1;return route(a)}
+     }
+     choose('Door state',['build'],['tag'])
+    }
     else if(yes('cross'))choose('Counting passes',['gap','build'],['sunlight','close'])
     else if(!('uv' in a))return {q:'uv',hint:'Does the moving object also need a UV reading?'}
     else if([a.distance,a.door,a.uv].some(v=>Math.abs(v)<1)&&!('ordinary' in a))return {q:'ordinary',review:true,hint:'Do you need to see the scene, or just detect activity?'}
@@ -470,6 +483,7 @@ function discover(raw,deep=false){
 }
 function advise(raw,more=false,deep=false){
  const {a,r}=discover(raw,deep)
+ if(more&&r.task==='UV light'&&r.extra&&!('uvIndex' in a))return {q:'uvIndex'}
  if(r.miss&&!deep&&a.wireless>0&&a.card<0&&a.remote<0&&a.radio<0&&mismatch(a,'wireless',['card','remote','radio'])>.1){
   if(!('rangeCheck' in a))return {q:'rangeCheck',review:true,hint:'A wireless device can also sense nearby objects.'}
   if(a.rangeCheck>0)return advise({...a,wireless:-1,presence:1,distance:a.rangeCheck},more)
@@ -541,9 +555,9 @@ function advise(raw,more=false,deep=false){
  const cutoff=uncertain>=2 ? .96 : .85
  // Optional refinements can wait until Keep going when the leading
  // choice fits and the remaining preferences can refine the shortlist.
- const optional=(task==='Heat maps'&&a.phone<0&&a.fixed<0&&next==='build')||
-  (next==='sunlight'&&task==='Distance')||['fine','door'].includes(next)||
-  (task==='Brightness'&&(next==='fixed'||next==='readout'&&a.build<0))||
+ const optional=(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&a.fixed<0))||
+  ['sunlight','fine','door'].includes(next)||
+  (task==='Brightness'&&(next==='fixed'||next==='readout'&&Math.abs(a.build)>0))||
   (task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
   (task==='Motion and presence'&&next==='zone'&&a.build>0)
  if(next&&(more||(!optional&&stability<cutoff)))return {q:next}
@@ -557,7 +571,9 @@ function advise(raw,more=false,deep=false){
 function replayClues(values,deep=false){
  const active={}
  for(let i=0;i<=Object.keys(values).length;i++){
-  const {q}=advise(active,false,deep)
+  const step=advise(active,false,deep)
+  const {q}=step.task==='UV light'&&step.extra&&'uvIndex' in values
+   ?advise(active,true,deep):step
   if(!q||!(q in values)||q in active)break
   active[q]=values[q]
  }
