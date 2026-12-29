@@ -511,13 +511,22 @@ const rechecks={
  'Cameras':['sceneCheck',{picture:1}],
  'Brightness':['levelCheck',{light:1,uv:-1,color:-1,remote:-1}]
 }
-function retryGuide(raw,more,previous){
+function retryGuide(raw,more,previous,imageFirst=false){
  const ask=q=>({q,review:true,hint:'Let’s check the result you need.'})
  const check=previous.startsWith('UV ')?['exposureCheck',{picture:0,uv:1}]:rechecks[previous]
  // Build the effective answers again on every turn. A correction supersedes
  // the old interpretation. Unknown does not exclude a candidate.
  const a={picture:-1,...raw}
- const follow=goal=>advise({...a,...goal},more,false)
+ const follow=goal=>evaluate({...a,...goal},more,false)
+ // The automatic pass can enter at the image split when all the
+ // specific motion outputs have been rejected. A negative leaves the
+ // original motion route available instead of forcing a new category.
+ const imageSplit=()=>{
+  if(!('ordinary' in raw))return {...ask('ordinary'),hint:'Would a simple alert leave out something you need to see?'}
+  if(raw.ordinary>0)return follow({picture:1,presence:-1})
+  return null
+ }
+ if(imageFirst)return imageSplit()
  if(check){
   const [q,goal]=check
   if(!(q in raw))return ask(q)
@@ -541,8 +550,8 @@ function retryGuide(raw,more,previous){
   if(!('magnet' in raw))return ask('magnet')
   if(raw.magnet>0)return follow({magnet:1})
  }else if(raw.eventOutput<0){
-  if(!('ordinary' in raw))return ask('ordinary')
-  if(raw.ordinary>0)return follow({picture:1})
+  const image=imageSplit()
+  if(image)return image
   if(!('environmentOutput' in raw))return ask('environmentOutput')
   if(raw.environmentOutput>0){
    if(!('temperature' in raw))return ask('temperature')
@@ -554,23 +563,23 @@ function retryGuide(raw,more,previous){
  }
  // No definite split: let the ordinary guide ask the remaining goals.
  if(!('picture' in raw)&&!(raw.ordinary<0))delete a.picture
- return advise(a,more,false)
+ return evaluate(a,more,false)
 }
-function advise(raw,more=false,deep=false){
+function evaluate(raw,more=false,deep=false){
  if(typeof deep==='string')return retryGuide(raw,more,deep)
  const {a,r}=discover(raw,deep)
  if(more&&r.task==='UV light'&&r.extra&&!('uvIndex' in a))return {q:'uvIndex'}
  if(r.miss&&!deep&&a.wireless>0&&a.card<0&&a.remote<0&&a.radio<0&&mismatch(a,'wireless',['card','remote','radio'])>.1){
   if(!('rangeCheck' in a))return {q:'rangeCheck',review:true,hint:'A wireless device can also sense nearby objects.'}
-  if(a.rangeCheck>0)return advise({...a,wireless:-1,presence:1,distance:a.rangeCheck},more)
+  if(a.rangeCheck>0)return evaluate({...a,wireless:-1,presence:1,distance:a.rangeCheck},more)
   if(!('shut' in a))return {q:'shut',review:true}
-  if(a.shut>0)return advise({...a,wireless:-1,presence:1,distance:-1,door:1},more)
+  if(a.shut>0)return evaluate({...a,wireless:-1,presence:1,distance:-1,door:1},more)
  }
  // Keep the UV safety check automatic. Other unconfirmed goals can
  // be revisited through the existing second pass when no task matches.
  if(r.miss&&!deep&&a.light===0&&Object.values(a).some(v=>v<0)){
   if(!('uvRetry' in a))return {q:'uvRetry',review:true}
-  if(a.uvRetry>0)return advise({...a,picture:0,uv:1},more)
+  if(a.uvRetry>0)return evaluate({...a,picture:0,uv:1},more)
  }
  if(r.miss)return {task:'More clues needed',opts:[],retry:!deep,note:deep?'I’m still unsure. Try the technical finder or change a clue.':'I haven’t found a clear match yet. I can try a few everyday examples.'}
  if(r.q||r.opts)return r
@@ -581,18 +590,18 @@ function advise(raw,more=false,deep=false){
  // Never multiply two answers about the same fact.
  if(task==='Surface temperature'&&a.picture<0&&a.spot<0){
   if(!('warmCheck' in a))return check('warmCheck','You can compare temperatures across a scene without a regular camera.')
-  if(a.warmCheck>0)return advise({...a,picture:1,night:0,heat:1},more,false)
+  if(a.warmCheck>0)return evaluate({...a,picture:1,night:0,heat:1},more,false)
   else if(a.warmCheck<0&&mismatch(a,'temperature',['air','spot','warmCheck'])>.1){
    if(!('rangeCheck' in a))return check('rangeCheck','A noncontact sensor can also measure distance.')
-   if(a.rangeCheck>0)return advise({...a,temperature:-1,presence:1,distance:a.rangeCheck},more)
+   if(a.rangeCheck>0)return evaluate({...a,temperature:-1,presence:1,distance:a.rangeCheck},more)
    if(!('shut' in a))return check('shut','A sensor can also track whether two surfaces are apart.')
-   if(a.shut>0)return advise({...a,temperature:-1,presence:1,distance:-1,door:1},more)
+   if(a.shut>0)return evaluate({...a,temperature:-1,presence:1,distance:-1,door:1},more)
   }
   if(a.warmCheck<0)return {task,opts:[],retry:true,note:'A spot reading and a heat map both seem unsuitable. Let’s try another way to describe the measurement.'}
  }
  if((task==='Surface temperature'||task==='Heat maps')&&a.glass>0){
   if(!('mountCheck' in a))return check('mountCheck','Ordinary glass blocks the heat signal these sensors use.')
-  if(a.mountCheck>0)return advise({...a,glass:-1},more,false)
+  if(a.mountCheck>0)return evaluate({...a,glass:-1},more,false)
  }
  if(task==='Cameras'&&!('fast' in a)&&!(a.dark>0&&a.allow<0)&&
    (a.night<0||('dark' in a&&(a.dark<0||'allow' in a))))return {q:'fast'}
@@ -601,7 +610,7 @@ function advise(raw,more=false,deep=false){
   if(a.lightCheck>0){a.detail=-1;a.heat=1}
   if(a.lightCheck<0){
    if(!('motionOnly' in a))return check('motionOnly','You can detect movement in darkness without making a picture.')
-   if(a.motionOnly>0)return advise({...a,ordinary:-1,picture:-1,presence:1,distance:-1,door:-1,cross:-1},more,false)
+   if(a.motionOnly>0)return evaluate({...a,ordinary:-1,picture:-1,presence:1,distance:-1,door:-1,cross:-1},more,false)
    return {task,opts:[],retry:true,note:'These cameras need light or a heat pattern. Change the lighting or reconsider what you need to see.'}
   }
  }
@@ -615,7 +624,7 @@ function advise(raw,more=false,deep=false){
   if(task!==topic||!(key in a)||Math.abs(a[key])===1)continue
   if(a[key]===-.5)continue
   if(!(q in a))return check(q,'This could change which sensor I suggest.')
-  if(a[q]!==0)return advise({...a,[key]:sign*Math.sign(a[q])},more,false)
+  if(a[q]!==0)return evaluate({...a,[key]:sign*Math.sign(a[q])},more,false)
  }
  if(task==='Surface temperature'&&a.air===0&&a.surfaceCheck===0)
   return {task,opts:[],note:'Decide whether you want the air temperature or the temperature of a surface. A spot thermometer reads the surface.'}
@@ -630,7 +639,10 @@ function advise(raw,more=false,deep=false){
  const cutoff=uncertain>=2 ? .96 : .85
  // Optional refinements can wait until Keep going when the leading
  // choice fits and the remaining preferences can refine the shortlist.
- const optional=(task==='Cameras'&&next==='detail'&&a.build<0&&a.night<0)||(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&Math.abs(a.fixed)>0))||
+ const optional=(task==='Cameras'&&a.night<0&&(a.fast<=0||a.fast===1)&&next==='build')||
+  (task==='Motion and presence'&&a.outside>0&&next==='build')||
+  (task==='Room temperature'&&next==='build')||
+  (task==='Cameras'&&next==='detail'&&a.build<0&&a.night<0)||(task==='Heat maps'&&next==='build'&&(a.phone>0||a.phone<0&&Math.abs(a.fixed)>0))||
   ['sunlight','fine','door'].includes(next)||
   (task==='Brightness'&&(next==='fixed'||next==='readout'&&Math.abs(a.build)>0))||
   (task==='Distance'&&['close','build'].includes(next)&&a.continuous<0)||
@@ -641,13 +653,49 @@ function advise(raw,more=false,deep=false){
  return {...result,extra:!!next,stability}
 }
 
+// Keep the retry transcript distinct so Review and Back can replay the
+// original path. Never count a corrected goal twice or start a third pass.
+const retryPrefix='retry_'
+for(const [key,label] of Object.entries(prompts))prompts[retryPrefix+key]=label
+function advise(raw,more=false,deep=false){
+ if(deep)return evaluate(raw,more,deep)
+ const first={},second={}
+ for(const [k,v] of Object.entries(raw)){
+  if(k.startsWith(retryPrefix))second[k.slice(retryPrefix.length)]=v
+  else first[k]=v
+ }
+ const motion=first.presence>0&&first.distance<0&&first.door<0&&first.cross<0&&
+  first.rangeCheck<0&&first.uv<=0&&first.picture<=0
+ if(motion&&!('ordinary' in first)&&!('still' in first))return {q:'still'}
+ if(motion&&first.still===-1&&first.ordinary!==0){
+  const alt=retryGuide(first,more,'Motion and presence',true)
+  if(alt)return alt
+ }
+ // Unresolved clarification plus a second conflicting or missing clue:
+ // verify the leading task before showing a product. Unknown alone is neutral.
+ const unanswered=['ordinary','warmCheck','shut','rangeCheck','uvRetry','colorCheck','surfaceCheck','command','stillCheck']
+ const uncertain=unanswered.some(k=>first[k]===0)
+ const conflict=motion||first.picture>0&&first.uv>0&&first.uvImage<0||
+  first.presence>0&&first.door===0&&first.cross<0||
+  first.light>0&&first.remote===0&&first.color<0||
+  first.temperature>0&&first.air===0&&first.spot<=0
+ if(!uncertain||!conflict)return evaluate(first,more)
+ // Evaluate the first shortlist without requesting more refinements. A
+ // Keep going click here belongs to the recovered branch.
+ const result=evaluate(first,false)
+ if(!result.opts?.length)return more?evaluate(first,true):result
+ const setup=Object.fromEntries(Object.entries(first).filter(([k])=>['build','outside','glass','phone','night','dark','allow','detail'].includes(k)))
+ const retry=retryGuide({...setup,...second},more,result.task)
+ return retry.q?{...retry,q:retryPrefix+retry.q,review:true,hint:retry.hint||'Let’s verify the measurement before choosing a device.'}:retry
+}
+
 // Replay only reachable questions. Editing a broad goal must invalidate
 // stale answers from its abandoned branch. Retain shared setup preferences.
 function replayClues(values,deep=false){
  const active={}
  for(let i=0;i<=Object.keys(values).length;i++){
   const step=advise(active,false,deep)
-  const {q}=step.task==='UV light'&&step.extra&&'uvIndex' in values
+  const {q}=step.extra&&('uvIndex' in values||'retry_uvIndex' in values)
    ?advise(active,true,deep):step
   if(!q||!(q in values)||q in active)break
   active[q]=values[q]
