@@ -17,7 +17,7 @@ let limited=null
 function search(){
  const terms=input.value.toLowerCase().trim().split(/\s+/)
  const hits=rows.filter(r=>(limited===null||limited===r.i)&&(!filter.value||filter.value===r.b)&&terms.every(t=>[r.b,r.f,r.m,r.id,r.t,r.s,summary(r.d),r.m.includes('VIGO')?'MCT HgCdTe':'',r.f.includes('MPPC')?'SiPM':''].join(' ').toLowerCase().includes(t)))
- const boardHits=limited===null&&!filter.value?Object.values(guides).filter(r=>terms.every(t=>[r.name,r.why,r.limit].join(' ').toLowerCase().includes(t))):[]
+ const boardHits=limited===null&&!filter.value?[...Object.values(guides),...counters].filter(r=>terms.every(t=>[r.name,r.why,r.limit].join(' ').toLowerCase().includes(t))):[]
  $('.strip span').textContent=hits.length+' catalog · '+boardHits.length+' guide'
  const products=boardHits.map(r=>link(r,r.name+'<span>'+r.why+'</span>')).join('')
  $('.rows').innerHTML=products+hits.map(r=>link(r,r.m+' '+r.id+'<span>'+r.b+' · '+r.f+(r.s?' · '+r.s:'')+(Object.keys(r.d).length?'<br>'+summary(r.d):'')+'</span>')).join('')||'<p>No matches.</p>'
@@ -147,7 +147,7 @@ function reviewAnswers(){
 }
 function guideScreen(){
  const {clues,more}=state
- const {q,task,opts,note,extra,review,hint:context,cautious}=advise(clues,more,state.deep,state.revisions)
+ const {q,task,opts,note,extra,review,hint:context,cautious}=interview(clues,more,state.deep,state.revisions)
  const n=Object.keys(clues).length
  if(q){
   expression(n%3===0?0:1)
@@ -161,9 +161,13 @@ function guideScreen(){
   expression(opts.length?2:1)
   panel.classList.add('results')
   const title=cautious?'Let’s check the fit':opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
-  const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':['gas','uvCamera'].includes(r.key)?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
-  screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
-  if(extra&&opts.length)act('Keep going',()=>change(()=>{state.more=true}))
+  const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':r.professional||['gas','uvCamera'].includes(r.key)?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
+  const continuation=!extra&&(opts.length||state.deep)?'<p class="limit">Keep going opens the technical finder. Back returns here.</p>':''
+  screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':'')+continuation)
+  if(opts.length||state.deep)act('Keep going',()=>change(()=>{
+   if(extra)state.more=true
+   else state.technical=true
+  }))
   if(!state.deep)act(opts.length?'Try another approach':'Keep going',()=>change(()=>{
    state.deep=opts.length?task:true
    state.more=false
@@ -171,7 +175,7 @@ function guideScreen(){
    const retain=['build','outside','glass','phone','night','dark','allow','detail']
    state.clues=Object.fromEntries(Object.entries(clues).filter(([k])=>retain.includes(k)))
   }))
-  if(!opts.length||state.deep&&!extra)act('Try technical questions',()=>change(()=>{state.technical=true}))
+  if(!opts.length&&!state.deep)act('Try technical questions',()=>change(()=>{state.technical=true}))
 
  }
  if(n)act('Review answers',reviewAnswers)
