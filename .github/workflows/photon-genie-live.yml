@@ -1,0 +1,25 @@
+name: Photon Genie live verification
+on:
+  push:
+    branches: [qa/photon-genie-live-uv]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare public scripts to source
+        run: |
+          for file in guide.js finder.js; do
+            curl -fsSL "https://brooks-photonics.com/utilities/photon-genie/$file?v=b9bbcbe" | cmp - "utilities/photon-genie/$file"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/qa --ignore-scripts
+      - run: scripts/qa/node_modules/.bin/playwright install chromium
+      - run: node scripts/qa/photon-genie.mjs https://brooks-photonics.com
