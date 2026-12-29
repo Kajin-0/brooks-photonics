@@ -1,0 +1,29 @@
+name: Check global guide
+on:
+  push:
+    branches: [qa/global-sensor-live]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify public release files
+        run: |
+          set -eo pipefail
+          for f in index.html utilities/index.html utilities/photon-genie/*; do
+            url="https://brooks-photonics.com/$f?v=86e5e78"
+            curl --retry 2 -fsSL "$url" | cmp - "$f"
+            echo "$f passed"
+          done
+      - run: npm ci --prefix scripts/qa --ignore-scripts
+      - run: scripts/qa/node_modules/.bin/playwright install chromium
+      - run: node scripts/qa/photon-genie.mjs https://brooks-photonics.com
