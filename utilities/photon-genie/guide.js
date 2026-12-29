@@ -110,7 +110,7 @@ function ultraviolet(a){
   if(a.uvImage===0&&!('uvLamp' in a))return {q:'uvLamp'}
   if(a.uvImage===0&&a.uvLamp===-1)return {task:'UV measurement',opts:[guides.uvCamera,guides.uv,guides.uvi],cautious:true,note:'Only the camera makes an image. The other devices give individual readings. Check the source wavelength first.'}
  }
- if(!('uvLamp' in a))return {q:'uvLamp'}
+ if(!('uvLamp' in a))return {q:'uvLamp',hint:'I’m looking for a UV reading. If you meant a different measurement, review your answers.'}
  if(a.uvLamp===0||a.uvLamp===-.5)return {task:'UV source',opts:[],note:'Check the source label for UV-C or a wavelength in nm. A UV Index meter cannot establish the output of an unidentified lamp.'}
  if(a.uvLamp>0){
   if(!('uv254' in a))return {q:'uv254',hint:'Check the wavelength on the lamp or its data sheet.'}
@@ -119,6 +119,10 @@ function ultraviolet(a){
  }
  if(!('uvIndex' in a))return {q:'uvIndex'}
  if(a.uvIndex>0)return recommend('UV Index',a)
+ if(a.picture>0&&a.uvImage<0){
+  const result=recommend('UV light',a)
+  return {...result,cautious:true,note:'You asked for a picture but ruled out UV imaging. This sensor gives readings only. If you need a picture, review the first two answers.'}
+ }
  return {task:'UV light',required:['build'],extra:['readout']}
 }
 // Relative application probabilities. Each row links a candidate to its
@@ -400,6 +404,13 @@ function discover(raw,deep=false){
 }
 function advise(raw,more=false,deep=false){
  const {a,r}=discover(raw,deep)
+ if(r.miss&&!deep&&Object.values(a).some(v=>v<0)){
+  for(const [key,alt] of [['light','uvRetry'],['temperature','warmth'],['presence','opening'],['wireless','signalCheck']]){
+   if(a[key]!==0)continue
+   if(!(alt in a))return {q:alt,review:true}
+   if(a[alt]>0)return advise({...a,...rescue.find(([name])=>name===alt)[1]},more)
+  }
+ }
  if(r.miss)return {task:'More clues needed',opts:[],retry:!deep,note:deep?'I’m still unsure. Try the technical finder or change a clue.':'I haven’t found a clear match yet. I can try a few everyday examples.'}
  if(r.q||r.opts)return r
  const {task,required,extra}=r
@@ -434,6 +445,7 @@ function advise(raw,more=false,deep=false){
  ]
  for(const [topic,key,q,sign] of clarify){
   if(task!==topic||!(key in a)||Math.abs(a[key])===1)continue
+  if(a[key]===-.5)continue
   if(!(q in a))return check(q,'This could change which sensor I suggest.')
   if(a[q]!==0)return advise({...a,[key]:sign*Math.sign(a[q])},more,false)
  }
@@ -445,10 +457,22 @@ function advise(raw,more=false,deep=false){
  const result=recommend(task,a)
  if(!result.opts.length)return {...result,retry:true}
  const {next,stability}=lookAhead(task,a,keys)
- const uncertain=Object.values(raw).filter(x=>Math.abs(x)<1).length
+ const uncertain=Object.values(raw).filter(x=>x===0||x===.5).length
  const cutoff=uncertain>=2 ? .96 : .85
  if(next&&(more||stability<cutoff))return {q:next}
  if(uncertain>=3&&result.opts.length>1&&result.opts[0].score-result.opts[1].score<=1)
   result.cautious=true
  return {...result,extra:!!next,stability}
+}
+
+// Replay only reachable questions. Editing a broad goal must invalidate
+// stale answers from its abandoned branch. Retain shared setup preferences.
+function replayClues(values,deep=false){
+ const active={}
+ for(let i=0;i<=Object.keys(values).length;i++){
+  const {q}=advise(active,false,deep)
+  if(!q||!(q in values)||q in active)break
+  active[q]=values[q]
+ }
+ return active
 }
